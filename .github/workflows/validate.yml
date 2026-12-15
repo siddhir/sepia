@@ -18,9 +18,10 @@ jobs:
     name: Code checks
     runs-on: ubuntu-latest
     steps:
+      # The default ref: a pull request's merge commit, as the test job. A
+      # fork's branch name does not exist in this repository, so naming
+      # `pull_request.head.ref` here failed every fork pull request.
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.pull_request.head.ref }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
