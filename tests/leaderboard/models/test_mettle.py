@@ -131,7 +131,7 @@ class TestMettle:
 
 
 class _FakeMettleModel(torch.nn.Module):
-    """What `AutoModel.from_pretrained("slideflow-labs/Mettle")` returns."""
+    """What `AutoModel.from_pretrained("slideflow-labs/mettle-1")` returns."""
 
     def __init__(self, head=True, registers=4):
         super().__init__()
@@ -160,7 +160,7 @@ class TestBuild:
         seen = _fake_automodel(fake_transformers, _FakeMettleModel())
         backbone = mettle.build()
         assert isinstance(backbone, mettle.Mettle)
-        assert seen["repo"] == mettle.HF_REPO == "slideflow-labs/Mettle"
+        assert seen["repo"] == mettle.HF_REPO == "slideflow-labs/mettle-1"
         # `MettleModel.__init__` takes no `dynamic_img_size` and raises on
         # it; no revision either.
         assert seen["kwargs"] == {"trust_remote_code": True}

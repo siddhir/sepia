@@ -95,7 +95,7 @@ class _FakeHF(nn.Module):
 
 def _fake_automodel(repo: str) -> nn.Module:
     """What `AutoModel.from_pretrained(repo)` returns, by repository."""
-    if repo in ("slideflow-labs/Mettle", "slideflow-labs/mettle-1.5"):
+    if repo in ("slideflow-labs/mettle-1", "slideflow-labs/mettle-1.5"):
         model = nn.Module()
         model.backbone = _tiny_vit(reg_tokens=4)
         model.head = nn.Linear(16, 16)

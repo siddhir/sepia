@@ -1,5 +1,5 @@
-"""Mettle (slideflow-labs/Mettle): a timm ViT-g/14 reg4 and a CLS
-refinement head, in transformers remote code.
+"""Mettle 1, the pre-release (slideflow-labs/mettle-1): a timm ViT-g/14 reg4
+and a CLS refinement head, in transformers remote code.
 """
 
 import torch
@@ -8,8 +8,10 @@ from dotenv import load_dotenv
 from leaderboard.models.backbone import Backbone
 
 #: What `make setup` checks access to and downloads. Not gated
-#: (CC BY-NC-ND 4.0); the snapshot carries the remote code.
-HF_REPO = "slideflow-labs/Mettle"
+#: (CC BY-NC-ND 4.0); the snapshot carries the remote code. The Hub renamed
+#: it from `slideflow-labs/Mettle`, the id the committed results record:
+#: the same weights (model.safetensors sha256 7754ef46...).
+HF_REPO = "slideflow-labs/mettle-1"
 
 
 class Mettle(Backbone):
