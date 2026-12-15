@@ -45,12 +45,12 @@ extract:
   batch_size: 32
   num_workers: 16
   # "cls" is the refinement head's output, Mettle's
-  # `encode(x, feature_view="cls")`: the card's 1536-d "compatibility"
-  # embedding and the config's default_feature_view (like hoptimus0,
+  # `encode(x, feature_view="cls")`: the card's default output (1536-d)
+  # and the config's default_feature_view (like hoptimus0,
   # which also runs "cls"). "concat" would give
   # [refined CLS, mean of the patch tokens], which is exactly the card's
-  # `cls_mean` view (3072-d) -- the representation its own benchmarks
-  # report. Either way the head is applied, by `Mettle.embedding`
+  # optional `cls_mean` view (3072-d). Either way the head is
+  # applied, by `Mettle15.embedding`
   # (leaderboard/models/mettle15/model.py). The dense path
   # (layer_indices below) reads the backbone's raw block outputs, before
   # the final norm and before the head, which only sees the pooled CLS.

@@ -3,7 +3,7 @@ METTLE 1.5 (`leaderboard/models/mettle15/model.py`) without network or weights.
 
 The same checks as `test_mettle.py`, for the released model's own file.
 
-`Mettle` is run on a tiny REAL timm ViT, since what it must preserve is
+`Mettle15` is run on a tiny REAL timm ViT, since what it must preserve is
 timm's own token layout, beside a stand-in for the remote refinement head.
 `build()` is run against a fake `AutoModel` that returns a `MettleModel`
 shape: the ViT at `.backbone`, the head at `.head`. The real model was

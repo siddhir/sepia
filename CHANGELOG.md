@@ -8,8 +8,7 @@ All notable changes to this project are documented in this file.
 
 - `mettle15`: METTLE 1.5 (`slideflow-labs/mettle-1.5`, Slideflow Labs), the released
   successor of the Mettle pre-release, with the pre-release's architecture and loading
-  (own model file, client config, model facts, tests). No results committed: the
-  maintainers run the benchmark.
+  (own model file, client config, model facts, tests).
 
 ## [0.1.0] - 2026-12-15
 

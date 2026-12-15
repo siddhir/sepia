@@ -200,11 +200,11 @@ models:
     base_model_stain: H&E
     notes: 'CC BY-NC-ND 4.0, "prerelease"; no paper yet ("An arXiv preprint is forthcoming"). params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), the card''s "compatibility" output; the card''s own benchmarks use headed CLS + mean patch (3072-d).'
   mettle15:
-    display_name: METTLE 1.5 (H-optimus-0 scanner-robust fine-tune)
+    display_name: Mettle 1.5 (H-optimus-0 scanner-robust fine-tune)
     access: gated  # automatic approval after accepting the terms; CC BY-NC-ND 4.0
     organisation: Slideflow Labs
     architecture: ViT-g/14
-    method: tempering (LoRA fine-tuning on registered cross-scanner and cross-stain image pairs)
+    method: tempering (LoRA)
     method_evidence:
       quote: 'Here we introduce "tempering", a fine-tuning method for improving foundation-model consistency using spatially registered images of the same tissue acquired on different scanners'
       source: https://arxiv.org/abs/2611.31536
