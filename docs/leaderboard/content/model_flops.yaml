@@ -103,6 +103,15 @@ models:
     params_m: 1136.4
     floor_ratio: 1.033
     extract_mode: cls
+  mettle15:
+    gflops: 772.3
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 1136.4
+    floor_ratio: 1.033
+    extract_mode: cls
   midnight:
     gflops: 762.6
     input_side: 252

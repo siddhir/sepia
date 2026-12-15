@@ -199,6 +199,30 @@ models:
     base_model: hoptimus0
     base_model_stain: H&E
     notes: 'CC BY-NC-ND 4.0, "prerelease"; no paper yet ("An arXiv preprint is forthcoming"). params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), the card''s "compatibility" output; the card''s own benchmarks use headed CLS + mean patch (3072-d).'
+  mettle15:
+    display_name: METTLE 1.5 (H-optimus-0 scanner-robust fine-tune)
+    access: gated  # automatic approval after accepting the terms; CC BY-NC-ND 4.0
+    organisation: Slideflow Labs
+    architecture: ViT-g/14
+    method: tempering (LoRA fine-tuning on registered cross-scanner and cross-stain image pairs)
+    method_evidence:
+      quote: 'Here we introduce "tempering", a fine-tuning method for improving foundation-model consistency using spatially registered images of the same tissue acquired on different scanners'
+      source: https://arxiv.org/abs/2611.31536
+      note: 'The preprint names the tempered H-optimus-0 "Mettle-1.5".'
+    architecture_details: "4 registers (H-optimus-0's DINOv2 ViT) plus a CLS refinement head (16 rank-8 atoms, hidden 256)"
+    params_m: 1100
+    pretraining_corpus: 'Base: H-optimus-0 (>500,000 H&E WSIs). Tempering: public registered collections SCORPION, PLISM and ten prostate specimens from PAR (preprint, Results)'
+    stain: H&E
+    evidence: 'preprint: tempering of "H-optimus-0 on public registered collections, SCORPION, PLISM and ten prostate specimens from the PAR dataset"; all H&E, as the base.'
+    sources:
+    - https://huggingface.co/slideflow-labs/mettle-1.5
+    - https://arxiv.org/abs/2611.31536
+    - https://huggingface.co/bioptimus/H-optimus-0
+    paper: https://arxiv.org/abs/2611.31536
+    model_card: https://huggingface.co/slideflow-labs/mettle-1.5
+    base_model: hoptimus0
+    base_model_stain: H&E
+    notes: 'CC BY-NC-ND 4.0, gated with automatic approval. Successor of the Mettle pre-release (`mettle`); same architecture, new weights. params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), as for `mettle`. The preprint reports that PathoROB was used for checkpoint selection and that PLISM was in the tempering data.'
   h0_mini:
     display_name: H0-mini
     access: public

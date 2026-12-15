@@ -375,6 +375,13 @@ mettle:
     - !path models/mettle_client.yaml
     - !path fake/_model.yaml
 
+mettle15:
+  # METTLE 1.5, the released successor of the pre-release above: the same
+  # architecture (ViT-g/14 reg4, 1536-d, 1.6M-parameter CLS head), new weights.
+  configs:
+    - !path models/mettle15_client.yaml
+    - !path fake/_model.yaml
+
 omni_l:
   # ViT-L/14 width and depth (24 blocks, 1024-d); its MoE tail (5 experts
   # in the last 5 blocks, top-2) adds parameters (333M in all) but not
