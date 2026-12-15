@@ -1,0 +1,105 @@
+name: New model
+
+# A pull request that registers or changes a model runs that model on
+# synthetic data, on the CPU of a GitHub runner: one MIHIC pair through
+# master_fake.yaml, the dry run of the benchmark-model skill. It proves that
+# the model file, the weights and the transform reach a result file (tile
+# classification only); synthetic-benchmark.yml covers every task family
+# with `tiny_backbone`.
+#
+# Which models: .github/scripts/changed_models.py maps the diff to model keys
+# (the model's package, leaderboard/models/<key>/, and its client config).
+# More than four (a refactor) runs none.
+# Gated and internal models (`access` in model_facts.yaml) need
+# the HF_TOKEN secret, from an account that accepted their gates; when the
+# token cannot read the model (no secret, a fork's pull request, or a gate the
+# account has not passed) it is skipped with a notice, not failed.
+# The weights download on every run; a large backbone takes minutes.
+#
+# When: as synthetic-benchmark.yml, once the pull request is ready for review
+# and on every push to it; on demand for named keys:
+#   gh workflow run new-model.yml -f models="phikon uni"
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - leaderboard/models/**
+      - leaderboard/configs/models/**
+      - .github/workflows/new-model.yml
+      - .github/scripts/changed_models.py
+  workflow_dispatch:
+    inputs:
+      models:
+        description: Model keys, space-separated
+        required: true
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  new-model:
+    name: Changed models on synthetic data
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Which models
+        id: models
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          REQUESTED: ${{ inputs.models }}
+        run: |
+          if [ -n "$REQUESTED" ]; then
+            python .github/scripts/changed_models.py --keys $REQUESTED > "$RUNNER_TEMP/models.txt"
+          else
+            python .github/scripts/changed_models.py --base "$BASE" > "$RUNNER_TEMP/models.txt"
+          fi
+          cat "$RUNNER_TEMP/models.txt"
+          count=$(wc -l < "$RUNNER_TEMP/models.txt")
+          if [ "$count" -gt 4 ]; then
+            echo "::notice::$count models changed, more than four: none run."
+            count=0
+          fi
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+      - uses: astral-sh/setup-uv@v5
+        if: steps.models.outputs.count != '0'
+        with:
+          python-version: "3.12"
+      - name: make install
+        if: steps.models.outputs.count != '0'
+        run: make install
+      - name: Each model on synthetic data
+        if: steps.models.outputs.count != '0'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          status=0
+          while read -r key access; do
+            # The board's access is not the Hub's gate (hoptimus0 is "public"
+            # on the board but gated on the Hub), so ask the Hub: an ungated
+            # public repo runs; a gated or private one runs only when
+            # check_model_access says this token can read it.
+            hub=$(uv run --no-sync python .github/scripts/model_access.py "$key" 2>/dev/null | tail -n 1)
+            if [ "$hub" != run ]; then
+              echo "::notice::$key ($access) skipped: $hub."
+              continue
+            fi
+            echo "::group::$key ($access)"
+            if ! uv run --no-sync python leaderboard/benchmark.py \
+                --config_path leaderboard/configs/master_fake.yaml \
+                --dataset mihic --model "$key" --device cpu; then
+              echo "::error::$key failed on synthetic data."
+              status=1
+            fi
+            echo "::endgroup::"
+          done < "$RUNNER_TEMP/models.txt"
+          exit $status

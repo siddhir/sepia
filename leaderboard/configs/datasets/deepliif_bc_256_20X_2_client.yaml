@@ -1,0 +1,16 @@
+dataset:
+  # Tiles of the wearewaiv/deepliif_bc_256_20X Hub mirror, downloaded by
+  # scripts/download/deepliif.py.
+  data_dir: !output datasets/deepliif_bc_256_20X
+
+splits_provider:
+  path: !path ../../../data/in/deepliif_bc_256_20X/splits.json
+
+dataloader:
+  num_workers: 8
+  pin_memory: false
+  multiprocessing_context: 'spawn'
+
+runner:
+  save_checkpoint: true
+  verbose: true

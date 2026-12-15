@@ -1,0 +1,67 @@
+name: Validate Pull Request
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  code-check:
+    name: Code checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: make install-ci
+      - name: Run pre commit
+        run: uv run --no-sync pre-commit run --all --show-diff-on-failure
+
+  test:
+    name: Unit tests
+    runs-on: ubuntu-24.04
+    permissions:
+      id-token: write
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          lfs: true
+      - name: Pull LFS
+        run: git lfs pull
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install the latest version of uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # The `scripts` extra (opencv, openslide, ...) is part of what the
+      # suite needs: without it the tests under tests/scripts/ are skipped
+      # rather than run, so a green job would prove nothing about them.
+      - name: Install
+        run: make install-ci-test
+      - name: Unit tests
+        run: make test

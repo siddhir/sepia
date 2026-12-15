@@ -1,0 +1,178 @@
+# Adel Dataset Configuration for WSI Classification
+# Dataset: Multi-class IHC WSI classification (4 classes)
+# Image size: 256x256 RGB
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+max_tiles: &max_tiles 1000
+
+dataset:
+  source: sepia.datasets.adel
+  type: AdelDataset
+
+  metadata_name: "metadata.csv"
+
+  # Transforms.
+  #
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   (resize, padding…) applied before model_transform. Defined here for
+  #   feature extraction only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing
+  #   (Permute, label encoding). Defined here for feature extraction only;
+  #   overwritten by the Runner at benchmark time.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [256, 256]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+    label_processor:
+      source: sepia.transforms.label
+      type: LabelEncoderTransform
+      label_to_idx:
+        "0": 0
+        "1": 1
+        "2": 2
+        "3": 3
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+# Nested cross-validation: the 416 slides are split into 5 folds
+# stratified on HER2 score (data/in/adel/splits_nested.json, built by
+# scripts/build_nested_splits.py). Each fold is the test set once; inside
+# the other four, each is the validation set once. Every slide is tested
+# exactly once, by the 4 x 3 models of its outer fold. Each outer fold runs
+# its own lr search, on all four of its inner folds (best mean validation
+# score wins). `fold` in the results is the flat index over
+# the 20 assignments; task_metadata.nested_cv maps it to its outer fold.
+# her2match (master.yaml) is scored by all 60 models.
+folds_provider:
+  source: sepia.splits.provider
+  type: JsonFoldProvider
+  key_path: ["k_folds", "folds"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: KFoldBenchmarkDataset
+  dataset: {}
+  folds: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# MLP head for classification.
+head:
+  # in_features: to be overridden in model client config.
+  hidden_features: 256
+  nb_classes: 4
+  dropout: 0.5
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  source: sepia.tasks.wsi_classification
+  type: WSIClassificationTask
+  max_tiles: *max_tiles
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.00005
+  weight_decay: 0.001
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.001]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 300
+  nb_steps: 4800
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 30
+  n_models_per_split: 3

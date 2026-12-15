@@ -1,0 +1,214 @@
+# HER2-IHC-40x Dataset Configuration for Tile Classification
+# Dataset: HER2 IHC scoring at 40× magnification (4 classes: 0, 1+, 2+, 3+)
+# Image size: 1024×1024 RGB. Read at 256px via `tile_target_size` below;
+# `StructuralTransform` only pads, and the resize happens in each
+# model's own `ResizeToPatchGrid`.
+#
+# Source: https://zenodo.org/records/15179608 — WSI-based split variant
+# 107 WSIs, 9,940 patches (WSI-level 80/20 train/test split, no patch leakage).
+# Validation is carved from training data (class-stratified 20% split, seed=42).
+#
+# Split identity CONFIRMED BY COUNT, not just by the archive
+# layout: data/out/datasets/her2_ihc_40x/metadata.csv has exactly 9,940 rows,
+# with test = 1,847 and train+val = 6,474+1,619 = 8,093. Those are the paper's
+# WSI-based figures (86 WSI / 8,093 train patches, 21 WSI / 1,847 test), so
+# this is the CLEAN, WSI-disjoint release. The leaky patch-based variant would
+# be 10,997 patches with a 2,200-patch test set. Corroborating evidence: the
+# downloaded archive her2-ihc-40x-wsi.zip carries its content under a
+# top-level directory literally named "WSI-based-dataset/". The "-wsi" suffix
+# therefore means WSI-BASED (clean), not "the WSI variant" (leaky).
+#
+# Class balance is steep and worth knowing before reading any metric:
+#   0 -> 3,789 (38.1%) | 3+ -> 3,364 (33.8%) | 1+ -> 2,153 (21.7%)
+#   2+ ->   634 ( 6.4%)
+# 2+ is the clinically equivocal class and the rarest by a factor of five.
+#
+# ⚠ RESOLUTION TRAP. These tiles are ~0.125 um/px (~80x), i.e. 2x FINER than
+# both the "40x" in the dataset name and this repo's 0.25 um/px fallback for
+# undocumented cohorts -- a 1024 px patch spans ~128 um, not ~256 um.
+# Established by rendering against another cohort's tiles (0.49 um/px) at matched physical
+# size: nuclei agree only when this cohort is read at 0.125. No calibrated
+# figure is published upstream, so 0.125 is measured here, not documented.
+# This figure is LOAD-BEARING: `tile_target_size` below is 256 because
+# 1024 px at 0.125 um/px resamples to exactly 0.5 um/px. Under the 0.25
+# um/px fallback, the same 256 would read as 1.0 um/px and the cohort
+# would silently be benchmarked at half the intended
+# resolution. Anything else that resamples these tiles must read 0.125 here.
+
+# Read every model's tiles at 256px instead of at each backbone's own
+# `optimal_size`. These tiles are ~0.125 um/px (measured, not
+# documented upstream -- 2x finer than the "40x" in the dataset name and 2x
+# finer than this repo's 0.25 um/px fallback), so 256px of a 1024px tile is
+# 0.5 um/px exactly: one resolution for all models, against the ~1.0-1.1
+# um/px spread the per-backbone sizes would produce.
+#
+# Chosen over reading the tiles whole at native 0.125 um/px: both were
+# measured on 4 backbones. Whole-tile scored slightly better here (3 of 4
+# models) but costs 5-12x more to extract and lost on the other HER2 tile
+# cohort, and one resolution rule across both is
+# preferred to a per-cohort one. Patch-14 encoders floor to 252px.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.her2_ihc_40x
+  type: HER2IHC40xDataset
+
+  metadata_name: "metadata.csv"
+
+  # Transforms.
+  #
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   (resize, padding…) applied before model_transform. Defined here for
+  #   feature extraction only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing
+  #   (Permute, label encoding). Defined here for feature extraction only;
+  #   overwritten by the Runner at benchmark time.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [224, 224]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+    label_processor:
+      source: sepia.transforms.label
+      type: LabelEncoderTransform
+      label_to_idx:
+        "0": 0
+        "1+": 1
+        "2+": 2
+        "3+": 3
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+splits_provider:
+  source: sepia.splits.provider
+  type: DatasetSplitProvider
+  dataset: {}
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# MLP head for classification.
+head:
+  # in_features: to be overridden in model client config.
+  hidden_dims: []
+  nb_classes: 4
+  dropout: 0.0
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  source: sepia.tasks.tile_classification
+  type: TileClassificationTask
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 256
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  warmup_steps: 500
+  eta_min: 0.0
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  # Training stops at whichever limit is hit first:
+  #   max_epochs — hard ceiling on the number of full passes over the dataset.
+  #   nb_steps   — gradient-step budget (primary control), and the base of
+  #                the per-trial budget for hp_search (nb_steps // 5 per
+  #                trial). The scheduler's T_max is the effective budget,
+  #                min(nb_steps, max_epochs x steps per epoch).
+  # With batch_size=256 and ~6.5k train samples, 1 epoch ≈ 25 steps,
+  # so nb_steps=12500 ≈ 494 epochs — max_epochs prevents from training too long.
+  max_epochs: 100
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 20
+  monitor_metric: "loss"
+  monitor_mode: "min"  # "min" or "max"
+
+# Set to null to disable grid search.
+# Per-trial budget defaults to runner.nb_steps // 5 when nb_search_steps is unset.
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5

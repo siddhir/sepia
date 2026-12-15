@@ -1,0 +1,76 @@
+name: Documentation
+
+# The documentation site (mkdocs.yml): the guides under docs/ and the
+# leaderboard, the pre-rendered page committed under docs/leaderboard/
+# (`make page`, docs/leaderboard.md), which docs/hooks.py embeds.
+# A pull request only builds it, with --strict, so a broken link or anchor
+# fails before the merge. A push to `main` builds and deploys it to GitHub
+# Pages, so the leaderboard moves exactly when a reviewed merge says the
+# results are official.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "CONTRIBUTING.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/docs.yml"
+  pull_request:
+    paths:
+      - "docs/**"
+      - "mkdocs.yml"
+      - "CONTRIBUTING.md"
+      - "pyproject.toml"
+      - "uv.lock"
+      - ".github/workflows/docs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # `.gitattributes` keeps *.png and *.json in LFS; without this the
+          # favicon and the leaderboard's data would deploy as LFS pointer files.
+          lfs: true
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          python-version: "3.12"
+
+      # The `docs` dependency group alone (pyproject.toml), at the versions
+      # uv.lock pins; mkdocs writes the site to site/.
+      - name: Build the site
+        run: uv run --locked --only-group docs mkdocs build --strict
+
+      - name: Upload the site
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

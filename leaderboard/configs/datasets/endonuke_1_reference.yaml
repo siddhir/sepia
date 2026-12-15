@@ -1,0 +1,318 @@
+# EndoNuke Dataset Configuration for Point Detection
+# Dataset: EndoNuke (endometrium ER/PR IHC nuclei detection; 3 annotated
+# classes, 2 scored -- "other" is an ignore region, see
+# task.ignore_class_indices)
+# Image size: 200x200 RGB tiles at a fixed 100x100um field of view, i.e.
+# 0.5 um/px. The source release mixes 200x200 (0.5mpp) and 400x400
+# (0.25mpp) tiles; the 400x400 minority is downsampled to 200x200 when
+# the wearewaiv/endonuke Hub mirror is built, so
+# nucleus scale -- and therefore the single `task.mpp` below -- is uniform.
+# Model mode: online (OnlineModel) -- feature extraction made on-the-fly.
+#
+# UNLIKE the RUMC point-detection cohorts the annotation is 3-class
+# (0=stroma / 1=epithelium / 2=other) rather than 1-class nuclei or
+# PD-L1 tumour-cell classes. Only the first two are scored; class 2 is an
+# ignore region (task.ignore_class_indices), so `mf1` is a 2-class mean.
+#
+# ------------------------------------------------------------------------------
+# Why point detection, and not instance segmentation
+# ------------------------------------------------------------------------------
+# EndoNuke's ground truth
+# is a CLICK at each nucleus centre with a class label -- there is no
+# traced boundary anywhere in the release. endonuke.ispras.ru distributes
+# "annotated nuclei locations as keypoints", format
+# `x_coordinate, y_coordinate, class_label`, and ships no masks.
+#
+# Scoring mPQ against instance masks RECONSTRUCTED from those clicks by
+# the dataset authors' own watershed script (endoanalysis'
+# NucleiPropagator) is
+# not defensible as an evaluation:
+#
+#   - The authors generate those masks purely to measure per-nucleus DAB
+#     staining intensity (their README runs masks_full -> dab_values ->
+#     staining.ipynb), never as segmentation ground truth, and their
+#     README leaves it "up to a user to decide, whether to use them or to
+#     create the original methods". Their own agreement study scores
+#     annotators by KEYPOINT DISTANCE (endoanalysis/similarity.py's
+#     KPSimilarity), not mask IoU.
+#   - So the SQ half of PQ would have no human-drawn boundary to be right
+#     or wrong about: mPQ would measure agreement with a watershed script.
+#     A model recovering true nucleus boundaries would be penalised
+#     wherever that script leaks or falls back to a fixed disc.
+#
+# The reconstructed masks are not real nucleus shapes throughout. Measured
+# over 153,363 instances in the published mirror, 1.35% are EXACT 161-px
+# fallback discs and the propagator's own area_flags fire on roughly 5-8%
+# -- those are fixed discs stamped at a click location, and they sit on
+# empty background wherever the watershed found nothing. See
+# sepia/datasets/endonuke.py for the full measurement.
+
+# Read the tile at its native 200px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 200
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.endonuke
+  type: EndonukeDataset
+
+  # MUST equal head.nb_classes below. TWO, not three: "other" is stored in
+  # the parquet as class 2 but is scored as an ignore region rather than a
+  # trained class -- see task.ignore_class_indices.
+  nb_classes: 2
+  # hit_radius_px / 3, the same convention as both RUMC cohorts:
+  # (2.8 um / 0.5 um/px) / 3 = 1.87.
+  gaussian_sigma_px: 1.87
+  # Measured max is 329 points on one tile across the whole 1,780-tile
+  # corpus (mean 121.1, p99 266, 215,586 points total), so this truncates
+  # nothing. `preprocess` warns if a re-run ever exceeds it.
+  max_points: 512
+
+  initial_transform: null
+  model_transform: null  # To be overridden in model client config.
+  final_transform: null
+
+# The split is manual and case-level: with only 12 source cases, one of
+# them (case 21) holding 36% of the corpus, algorithmic stratified
+# splitting has no meaningful degrees of freedom. The case lists are fixed
+# by hand and materialised into splits.json, so the manifest-reading
+# provider is the matching one here. The split is a property of the
+# cohort, not of the task.
+#
+# The manifest carries all three splits: train = 6 cases / 1,163 tiles,
+# val = cases 7 and 2 / 264 tiles, test = 4 cases / 353 tiles (19.8%). Case
+# 7 was carved out of train as val because it is the closest distributional
+# proxy for test among the train cases (73.6% stroma / 24.7% epithelium /
+# 1.7% other vs. test's 73.4 / 25.3 / 1.3) and the only candidate with all
+# three classes meaningfully present. The distributional proxy matters:
+# `calibrate` fits one confidence threshold per SCORED class on
+# val, so val's stroma/epithelium mix has to resemble test's or both
+# thresholds are fitted on the wrong prior. ("other" is an ignore region,
+# task.ignore_class_indices, so a val case lacking it would cost nothing.)
+#
+# Case 2 joins case 7 so that val is not ONE case, 112 tiles from a
+# single patient, carrying the lr search, the best-epoch restore and two
+# threshold fits. Excluding cases 21 and 3 (each >= 20% of train), case 2
+# brings val's nucleus mix closest to test's (70.9 / 28.4 / 0.7, L1 6.35
+# pp).
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# No dataset_features -- inline model, images are fed directly to the backbone.
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+head:
+  # TWO channels, one per SCORED class -- no background and no boundary
+  # channel, and no channel for the ignored "other". Must equal
+  # dataset.nb_classes above and the length of task.class_names below.
+  nb_classes: 2
+
+model:
+  source: sepia.model.online
+  type: OnlineModel
+  task: {}
+  backbone: {}  # Overridden by cli.
+
+task:
+  source: sepia.tasks.point_detection
+  type: PointDetectionTask
+
+  # 2.8 um -- the authors' own measured mean nucleus radius, not a borrowed
+  # constant. Their notebooks/mean_radius.ipynb puts mean nucleus area at
+  # 163 px in a 256px/100um frame = 24.9 um^2, i.e. r ~ 2.8 um. So a hit
+  # counts only when the prediction lands within about one nucleus radius
+  # of the annotated centre, which is what "detected this nucleus" should
+  # mean on keypoint ground truth.
+  #
+  # Deliberately NOT 4.0 um (rumc_nuclei's value, from RUMC's own
+  # src/eval_utils.py). 4.0 um = 8 px here, wider than the average nucleus
+  # in this corpus, so it would score a prediction landing outside the
+  # nucleus as a hit. Cross-entry comparability was the only argument for
+  # 4.0 and it loses to being anchored in this dataset's own measurement --
+  # mean nucleus spacing is ~18 px = 9 um, so 2.8 um is comfortably clear
+  # of merging neighbours even before greedy_match_centroids' one-to-one
+  # matching prevents one prediction claiming two nuclei.
+  #
+  # Read alongside the rumc entries with that difference in mind: a lower
+  # mF1 here is partly a stricter radius, not only a harder cohort.
+  hit_radius_um: 2.8
+  # Exact, not measured: EndoNuke tiles are a fixed 100x100um field of
+  # view (stated on endonuke.ispras.ru and in the authors' own
+  # notebooks/mean_radius.ipynb as `tile_phys_size = 100`), and
+  # preprocessing normalises every tile to 200x200 px. 100/200 = 0.5.
+  mpp: 0.5
+
+  nms_kernel_size: 3
+  # STARTING POINT ONLY -- not a tuned constant. The runner calls
+  # `PointDetectionTask.calibrate` on the val split after early stopping
+  # and before test is touched, which replaces this with one threshold per
+  # class chosen to maximise that class's val F1. That matters here more
+  # than for either RUMC cohort: "other" is 0.8% of annotations, so its
+  # heatmap peaks sit far lower than stroma's and a single global value
+  # would score it near zero. 0.5 is the task's own neutral default;
+  # unlike rumc_nuclei's 0.6 there is no author value to inherit, because
+  # the authors do not do heatmap detection at all.
+  conf_threshold: 0.5
+
+  target_size: [200, 200]
+  # Names the SCORED classes in `points_class` order, so metric keys read
+  # f1_stroma / precision_stroma / recall_stroma and so on. Must have
+  # exactly `nb_classes` entries or the task raises at construction. There
+  # is deliberately no "other" entry -- see ignore_class_indices below, so
+  # `mf1` averages two classes.
+  class_names: ["stroma", "epithelium"]
+
+  # ---------------------------------------------------------------------
+  # "other" (stored as class 2) is an ignore region, not a scored class
+  # ---------------------------------------------------------------------
+  # Excluded on measured evidence rather than expectation.
+  # Scored as a third class (uni2h), "other" gets
+  # f1_other = 0.0 with precision AND recall both exactly zero, on val as
+  # well as test: `calibrate` swept val and could not find a confidence
+  # threshold yielding a single true positive. So a third of `mf1` would be
+  # a constant zero, costing ~0.25 mf1 flat and making the headline number
+  # mostly a statement about class prevalence.
+  #
+  # Prevalence is the cause, and the sibling cohort isolates it: at 0.82%
+  # of annotations (1,774 of 215,586; 150 val / 565 test points) "other"
+  # never produces a surviving heatmap peak, while pan_tumor_tlymph's
+  # equally residual `other_cell` scores 0.675 at 32% prevalence through
+  # the identical task, loop and backbone. This is not a wiring fault and
+  # not something threshold calibration can reach.
+  #
+  # `ignore_class_indices` requires an index >= nb_classes, which is why
+  # nb_classes drops to 2 rather than "other" staying a trained channel
+  # that is dropped from the average afterwards. The distinction is real
+  # and is the point of doing it this way:
+  #   - the head spends no capacity on an unlearnable channel, and those
+  #     points contribute no loss (`gaussian_heatmap` skips any class
+  #     outside [0, nb_classes));
+  #   - class-2 points are never selected as GT for a scored channel, so
+  #     they cannot become false negatives;
+  #   - `_drop_predictions_on_ignored` discards predictions landing within
+  #     hit_radius_px of a class-2 point, so a model that correctly fires
+  #     on an "other" nucleus is not charged a false positive against
+  #     stroma or epithelium. A 3-class scoring would charge one.
+  # That last point means stroma/epithelium precision is slightly higher
+  # than under a 3-class scoring, so the per-class numbers are NOT
+  # directly comparable with one.
+  #
+  # The parquet carries all three
+  # labels and the published Hub card describes three, which is
+  # accurate: three annotated classes, two scored. Same treatment, and
+  # same rationale, as pan_tumor_tlymph's `Diverse`.
+  ignore_class_indices: [2]
+
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.0003
+  weight_decay: 0.0
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+# CAVEAT: val here is two cases, 264 tiles from two patients, and already
+# carries the best-epoch restore plus two per-class threshold fits. A
+# 5-point lr search adds selection pressure a split this size can barely
+# support; forced on for uniformity. Discount the val number accordingly.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  # 3 seeds, the benchmark-wide floor. Measured on the
+  # committed multi-model results: seed noise is small against the spread
+  # across models (ratio 0.00-0.33) but LARGE against the gap between
+  # adjacent models -- 49-95% of adjacent pairs on cish / ftu / deepliif /
+  # her2 / lynsec / lysto sit inside seed noise, so a ranking is not
+  # readable without an error bar. 3 is the floor that produces one.
+  n_models_per_split: 3
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 10
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  # Early stopping is deliberately OFF for the point-detection entries. A
+  # patience of 20 with `max_epochs: 10` could never fire -- a stopper
+  # needs more epochs without improvement than the run has epochs -- so it
+  # would only look like a control; null says what the run does: train
+  # the whole budget, whichever of `max_epochs` and `nb_steps` binds
+  # first. Validation still selects: `EarlyStopper` restores the best
+  # `monitor_metric` epoch regardless of `patience`, so what is scored is
+  # the best validation epoch, not the last one.
+  early_stopping_patience: null
+  # Mean F1 over the scored classes, matching both RUMC entries.
+  monitor_metric: mf1
+  monitor_mode: max

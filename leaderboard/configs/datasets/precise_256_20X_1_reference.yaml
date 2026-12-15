@@ -1,0 +1,151 @@
+# PRECISE-256-20X Dataset Configuration for Tile Segmentation
+# Dataset: 4-class tissue segmentation of prostate needle biopsies,
+#   HMWCK-AMACR (CK HMW + racemase) IHC only. 25 patients, 27 slides,
+#   11,565 tiles (wearewaiv/precise_256_20X, built from Zenodo 20721779).
+# Image size: 256x256 RGB + raw 0-7 label mask, at 0.5 µm/px.
+# Model mode: online (OnlineModel) — feature extraction made on-the-fly.
+#
+# Scale. The IHC scans are 0.1766 µm/px (OME PhysicalSizeX on every IHC
+# file, cross-checked against the paired H&E sections), not the 0.243 the
+# source README states -- that is the H&E resolution. Tiles are cut from
+# 725 level-0 px, so 0.5 µm/px is the real tile scale. Declared for the
+# record only: nothing reads a top-level `mpp` (the point-detection
+# entries' `mpp` is a task parameter).
+mpp: 0.5
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.precise
+  type: PreciseDataset
+  # Raw mask label -> class. SegmentationTask has no ignore index, so every
+  # raw label is assigned. Classes: 0 background, 1 malignant, 2 benign
+  # gland, 3 stroma (sepia.datasets.precise.CLASS_NAMES). Artifact (0.53% of
+  # tissue) goes to background. HGPIN, intraductal carcinoma and atypical
+  # intraductal proliferation each cover ~0.1% of tissue in 2-3 patients,
+  # too few to score alone; all are AMACR-positive glands and go with
+  # tumour. HGPIN is not itself malignant -- read `malignant` as "tumour
+  # and AMACR-positive lesions", not as a diagnosis.
+  class_map:
+    0: 0  # background
+    3: 0  # artifact
+    1: 1  # tumor
+    4: 1  # HGPIN
+    5: 1  # intraductal carcinoma
+    6: 1  # atypical intraductal proliferation
+    2: 2  # benign gland
+    7: 3  # stroma
+
+  initial_transform: null
+  model_transform: null  # To be overridden in model client config.
+  final_transform: null
+
+# One patient-level train/val/test split, 15 / 5 / 5 of the 25 patients
+# (CISH's 60/20/20). Stratified on diagnosis x scanner,
+# then, among every assignment with that allocation, the one whose
+# scored-class pixel shares and tile shares are nearest the cohort's:
+# train sub-03 05 06 08 09 11 14 15 16 17 18 19 21 22 23 (6,919 tiles),
+# val sub-01 04 07 13 25 (2,338), test sub-02 10 12 20 24 (2,308). sub-01's
+# three slides stay together. The allocation and each split's make-up are
+# in the manifest's `metadata` block.
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# No dataset_features — inline model, images are fed directly to the backbone.
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# UNet decoder head for multi-class segmentation.
+head:
+  # encoder_channels: to be overridden in model client config.
+  # decoder_channels: to be overridden in model client config.
+  nb_classes: 4
+
+model:
+  source: sepia.model.online
+  type: OnlineModel
+  task: {}
+  backbone: {}  # Overridden by cli.
+
+task:
+  source: sepia.tasks.segmentation
+  type: SegmentationTask
+  target_size: [256, 256]
+  # CrossEntropy + Dice, unweighted. Pixel shares over the published tiles:
+  # background 13.4%, and of tissue stroma 73.8%, tumour-side 13.3%, benign
+  # gland 12.4%. Not reweighted for now -- the soft Dice term already
+  # weights each class's overlap equally.
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 16
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.0003
+  weight_decay: 0.0
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# Same 5-value lr ladder as every other entry (see
+# ftu_256_mpp1_hpa_1_reference.yaml for the evidence behind it), searched
+# on the validation split.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 100
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  # Off: the run is step-bound. 6,919 train tiles / batch 16 = 433 steps
+  # per epoch, so 12,500 steps is ~29 epochs of the nominal 100.
+  # The scored head is still the best validation epoch, which
+  # `EarlyStopper` restores regardless of patience.
+  early_stopping_patience: null
+  monitor_metric: "loss"
+  monitor_mode: "min"

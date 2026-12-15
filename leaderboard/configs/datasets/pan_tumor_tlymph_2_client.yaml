@@ -1,0 +1,20 @@
+dataset:
+  # 5,888 tiles / 92 ROIs. The parquets must carry the point-detection
+  # schema (points_x/points_y/points_class plus indication/annotation_source);
+  # a directory holding an instance_map/class_map schema fails on load.
+  data_dir: !output datasets/pan_tumor_tlymph
+
+splits_provider:
+  path: !path ../../../data/in/pan_tumor_tlymph/splits.json
+
+dataloader:
+  num_workers: 8
+  pin_memory: false
+  # No `multiprocessing_context: 'spawn'`: augmentation is on, so the
+  # train workers restart every epoch and under spawn each restart is a
+  # fresh interpreter. Forked like ftu_256_mpp1_hpa and cish; see
+  # ftu_256_mpp1_hpa_2_client.yaml for the measurement.
+
+runner:
+  save_checkpoint: true
+  verbose: true

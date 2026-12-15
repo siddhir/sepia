@@ -1,0 +1,29 @@
+# The default OUTPUT_DIR (sepia/utils.py:resolve_output_dir). Everything the
+# benchmark writes here is regenerated: never commit it.
+features
+features_fake/
+datasets/*_fake/
+results_fake/
+# The default HF_HOME that `make setup` writes to `.env`.
+hf_home/
+
+# results/ holds two things (docs/results_format.md):
+# - the committed results, tracked: results/<dataset>/<model>/
+#   {final_results.json,train_metrics.csv,val_metrics.csv} and the
+#   bootstrap reports under results/statistics/<date>/;
+# - the run outputs, with OUTPUT_DIR left at this default: one directory
+#   per run, results/<dataset>/<model>/[<extract_mode>/]<experiment_name>/
+#   <timestamp>/, always at least one level below the pair's directory,
+#   so every directory there is ignored.
+results/*/*/*/
+
+# Files written by the dataset download scripts.
+*.jpg
+*.jpeg
+*.png
+*.tiff
+*.tif
+*.parquet
+.done
+tiles.csv
+slide_info.csv

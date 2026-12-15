@@ -1,0 +1,2 @@
+dataset:
+  data_dir: !output datasets/her2_scanner_tiles

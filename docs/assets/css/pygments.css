@@ -1,0 +1,40 @@
+/* Code colours for Pygments (pymdownx.highlight), in Waiv's palette: the
+   highlights are darkened so every token keeps 4.5:1 on the light-grey
+   code background. */
+
+.highlight .hll { background: #d9daec; }
+.highlight .err { color: inherit; background: none; border: 0; }
+
+/* comments, the shell prompt */
+.highlight .c, .highlight .ch, .highlight .cm, .highlight .cp,
+.highlight .cpf, .highlight .c1, .highlight .cs { color: #6b6880; font-style: italic; }
+.highlight .gp { color: #6b6880; }
+
+/* keywords, names of things defined */
+.highlight .k, .highlight .kc, .highlight .kd, .highlight .kn,
+.highlight .kp, .highlight .kr, .highlight .kt { color: #1a094e; font-weight: 600; }
+.highlight .nc, .highlight .nn, .highlight .nf, .highlight .fm,
+.highlight .nd, .highlight .ne { color: #1a094e; }
+.highlight .nt { color: #1a094e; font-weight: 600; }
+
+/* builtins, attributes, variables, operators: dark lilac, darkened */
+.highlight .nb, .highlight .bp, .highlight .na, .highlight .nv,
+.highlight .vc, .highlight .vg, .highlight .vi, .highlight .vm,
+.highlight .o, .highlight .ow { color: #4d4f95; }
+
+/* strings: teal, darkened */
+.highlight .s, .highlight .sa, .highlight .sb, .highlight .sc,
+.highlight .dl, .highlight .sd, .highlight .s2, .highlight .se,
+.highlight .sh, .highlight .si, .highlight .sx, .highlight .sr,
+.highlight .s1, .highlight .ss { color: #0d6a74; }
+
+/* numbers: coral, darkened */
+.highlight .m, .highlight .mb, .highlight .mf, .highlight .mh,
+.highlight .mi, .highlight .mo, .highlight .il { color: #b8323a; }
+
+/* diffs and headings */
+.highlight .gd { color: #b8323a; }
+.highlight .gi { color: #0d6a74; }
+.highlight .gh, .highlight .gu { color: #1a094e; font-weight: 600; }
+.highlight .ge { font-style: italic; }
+.highlight .gs { font-weight: 600; }

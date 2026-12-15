@@ -1,0 +1,73 @@
+dataset:
+  # The whole cohort's parquets (the download keeps the Hub mirror's name).
+  # FTUDataset.list_samples() globs "*.parquet" non-recursively; `download`
+  # writes the patient parquets flat into this directory.
+  data_dir: !output datasets/ftu_256_mpp1_nolung
+
+splits_provider:
+  # HPA tiles only.
+  path: !path ../../../data/in/ftu_256_mpp1_hpa/splits.json
+
+# Reduce worker count for local runs — num_workers: 16 (model default) spawns
+# 16 forked processes each carrying a full copy of the model in RAM.
+# multiprocessing_context: 'spawn' ensures workers start fresh without the
+# backbone in memory (backbone runs in the main process for OnlineModel).
+extract:
+  num_workers: 8
+
+dataloader:
+  # NOTE: this value is overridden to 16 on a benchmark run -- the MODEL
+  # client config (e.g. leaderboard/configs/models/uni2h_client.yaml) sets
+  # `dataloader.num_workers` and merges AFTER this file, so a dataset
+  # cannot lower it. Kept for local runs, where this file is the last word.
+  num_workers: 8
+  pin_memory: false
+  # NO `multiprocessing_context: 'spawn'` -- measured.
+  #
+  # Spawned workers would not each hold a copy of the model in RAM, but
+  # they cost far more than they save: the augmentation seed has an epoch
+  # term, so `Runner._dataloader_kwargs` forces `persistent_workers=False`
+  # on any training loader that augments, workers respawn every epoch --
+  # and under `spawn` each respawn is a fresh Python interpreter
+  # re-importing torch. Measured at 119.8 s per epoch-iteration under
+  # `spawn`, still on HP-search trial 3 of 5 after 1h34, against ~24 min
+  # for the entire run forked.
+  #
+  # Forking is safe here for the same reason it is safe for `cish`, the
+  # only other augmenting entry: both are OnlineModel + SegmentationTask,
+  # the backbone lives in the MAIN process, and fork is copy-on-write. cish
+  # runs 16 forked workers on a cohort 5x larger (16,718 train tiles vs
+  # 3,261), finishes in 26 minutes, and gains +0.022 dice from the
+  # per-epoch augmentation this makes affordable.
+  #
+  # Do NOT "fix" a slowdown by restoring persistent_workers -- that
+  # introduces the silent image/instance-map desync the epoch term exists
+  # to prevent. The honest lever is `use_augmentations: false`.
+  #
+  # Patient-aware sampling is OFF, and stated here so a copy from another
+  # config cannot turn it on.
+  # It yields each donor's tiles as one
+  # contiguous block, so at batch_size 8, 96.5% of training batches would
+  # hold a single donor and the decoder's BatchNorm running statistics
+  # (momentum 0.1) would end each epoch tuned to whichever donor came last.
+  # Every other online entry shuffles iid too. FTUDataset keeps
+  # every parquet a worker has read (still PNG-encoded; ~129 MB for the 18
+  # train donors), so iid order costs one read per parquet per worker, not
+  # one per tile.
+  patient_aware_sampling: false
+
+runner:
+  save_checkpoint: true
+  # Sized for an 8,503-tile FTU pool; this HPA-only entry is 63% of
+  # that (5,360 tiles) and the epoch/step budget is not re-tuned for
+  # it -- keep that in mind before reading much into small gaps.
+  max_epochs: 40
+  nb_steps: 30000
+  early_stopping_patience: 15
+  # Opt into multi-seed variance reporting (online mode, full backbone
+  # forward pass per step -> 3 seeds, cheaper than the offline-head default).
+  n_models_per_split: 3
+
+# No task.loss_pos_weight override on purpose: the reference config's 5.5
+# matches this pool's measured (1-p)/p = 5.07. 2.0 would suit the mixed
+# HPA+HuBMAP pool, whose fg fraction is 0.217.

@@ -1,0 +1,170 @@
+# LysTo-256 Dataset Configuration for Tile-Level Lymphocyte Count Regression
+# Dataset: 256x256 IHC tiles (resized from native 299x299 at preprocessing
+# time), each labeled with a scalar lymphocyte count.
+#
+# Source: LysTo challenge (https://lysto.grand-challenge.org/) --
+# preprocessed from the challenge's training.h5 and published at
+# wearewaiv/lysto_256.
+#
+# Splits: prostate slides (12) held out entirely as test; colon/breast
+# slides (31) split ~80/20 by slide, stratified by organ type, for
+# train/val.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.lysto
+  type: Lysto256Dataset
+
+  # Transforms.
+  #
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   (resize, padding…) applied before model_transform. Defined here for
+  #   feature extraction only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing
+  #   (Permute). Defined here for feature extraction only; overwritten by
+  #   the Runner at benchmark time. No label_processor -- the target is
+  #   already a plain numeric count, no encoding needed.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [224, 224]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+splits_provider:
+  source: sepia.splits.provider
+  type: DatasetSplitProvider
+  dataset: {}
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# MLP head for regression (single continuous output, no activation).
+head:
+  # in_features: to be overridden in model client config.
+  hidden_dims: []
+  nb_classes: 1
+  dropout: 0.0
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  # % positivity and lymphocyte counts are bounded below by zero, so
+  # a negative prediction is not a near miss but an invalid output.
+  # softplus is applied in compute_loss as well as postprocess, so
+  # the head is trained in the bounded space -- clamping only at
+  # evaluation would flatter mae without the model being better.
+  output_activation: "softplus"
+  source: sepia.tasks.tile_regression
+  type: TileRegressionTask
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 256
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  warmup_steps: 500
+  eta_min: 0.0
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  # Training stops at whichever limit is hit first.
+  max_epochs: 100
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 20
+  monitor_metric: "mae"  # more interpretable than raw loss for regression.
+  monitor_mode: "min"
+
+# Set to null to disable grid search.
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5

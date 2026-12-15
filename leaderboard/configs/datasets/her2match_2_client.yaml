@@ -1,0 +1,9 @@
+dataset:
+  # data_dir: !output datasets/her2match_fake  # fake data for local testing
+  # The published cohort: 12,943 tiles, black tiles removed. A directory
+  # holding 15,216 tiles is an outdated tiling: download it again.
+  data_dir: !output datasets/her2match
+
+splits_provider:
+  path: !path ../../../data/in/her2match/splits.json
+  # path: !path ../../../data/in/fake/her2match/splits.json  # fake splits for local testing

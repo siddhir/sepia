@@ -1,0 +1,118 @@
+[project]
+name = "sepia"
+dynamic = ["version"]
+description = "A benchmark of frozen pathology foundation models on immunohistochemistry."
+license = {text = "CC-BY-NC-4.0"}
+requires-python = ">=3.10,<3.13"
+authors = [
+    { name = "Alexandre Filiot" },
+    { name = "Jean-François Reboud" }
+]
+
+dependencies = [
+    "numpy>=1.26.4,<3.0.0",
+    "pandas>=2.2.3,<3.0.0",
+    "torch>=2.8.0,<3.0.0",
+    "typer>=0.12.3,<1.0.0",
+    "tqdm>=4.66.4,<5.0.0",
+    "loguru>=0.7.2,<1.0.0",
+    "pydantic>=2.11.3,<3.0.0",
+    "pillow>=10.3.0,<12.0.0",
+    "matplotlib>=3.10.8,<4.0.0",
+    "scikit-learn>=1.6.0,<2.0.0",
+    "h5py>=3.12.1,<4.0.0",
+    "pyarrow>=23.0.1,<24.0.0",
+    "rich>=14.2.0",
+    "scikit-image>=0.22.0,<1.0.0",
+    "opencv-python-headless>=4.9.0,<5.0.0",
+    "openpyxl>=3.1.5,<4.0.0",
+    "pyyaml>=6.0.1,<7.0.0",
+    "python-dotenv>=1.1.1,<2.0.0",
+]
+
+[project.optional-dependencies]
+wandb = [
+    "wandb>=0.16.0,<1.0.0",
+]
+scripts = [
+    "datasets>=4.0.0,<5.0.0",
+    "gdown>=5.0.0,<6.0.0",
+    "huggingface_hub>=0.20.0,<1.0.0",
+    "tifffile>=2024.1.1",
+    "imagecodecs>=2024.1.1",
+    "openslide-bin>=4.0.0.6",
+    "openslide-python>=1.4.1",
+    "synapseclient>=4.0.0,<5.0.0",
+]
+huggingface = [
+    "timm>=1.0.0,<2.0.0",
+    "huggingface_hub>=0.20.0,<1.0.0",
+    "transformers>=4.57.1,<5.0.0",
+    "torchvision",
+]
+# CONCH v1.5: TITAN's remote modeling code imports einops.
+conch = [
+    "einops>=0.8.0,<1.0.0",
+    "einops-exts>=0.0.4,<1.0.0",
+]
+
+[dependency-groups]
+dev = [
+    "pre-commit>=4.0.0,<5.0.0",
+    # The ruff-pre-commit `rev` of .pre-commit-config.yaml: bump both together.
+    "ruff==0.11.2",
+    "pytest>=8.0.0,<9.0.0",
+]
+# The documentation site (mkdocs.yml), with the leaderboard as one of its
+# pages: `uv run --only-group docs mkdocs serve`. MkDocs's own readthedocs
+# theme, restyled by docs/assets/css/; pymdown-extensions for the Markdown
+# extensions and GitHub's heading anchors, Pygments for the code blocks.
+docs = [
+    "mkdocs==1.6.1",
+    "pymdown-extensions==12.3",
+    "pygments==2.20.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["sepia", "leaderboard", "scripts"]
+
+[tool.hatch.version]
+source = "regex"
+path = "sepia/__init__.py"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+markers = [
+    "network: needs the network or gated Hugging Face weights (left out of `make test`).",
+    "slow: a full benchmark run on synthetic data (tests/e2e); runs only under `-m slow`.",
+]
+
+[tool.mypy]
+plugins = ["pydantic.mypy"]
+ignore_missing_imports = true
+
+[tool.ruff]
+preview = true
+line-length = 80
+
+[tool.ruff.format]
+docstring-code-format = true
+
+[tool.ruff.lint]
+select = ["I", "D", "E", "W", "F", "N", "UP", "B", "FURB", "RET"]
+ignore = [
+    "E501",
+    "D100", "D101", "D102", "D103", "D104", "D105", "D107",
+    "D200", "D205", "D400", "D401",
+    "RET504",
+    "N806", "N812", "N817",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["D", "F401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"

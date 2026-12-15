@@ -1,0 +1,74 @@
+device: &device "cuda"  # Modify device here.
+
+# ------------------------------------------------------------------------------
+# Dataset.
+# ------------------------------------------------------------------------------
+
+dataset:
+  model_transform:
+    source: sepia.transforms.base
+    type: Compose
+    transforms:
+      # ResizeToPatchGrid, optimal_size 224: the model card's input
+      # (224 x 224 -> a 28x28 grid of 8 px patches, 784 tokens). Tiles
+      # under 224 px run at their own size snapped down to the 8 px grid;
+      # positions are 2D rotary, so there is no stored grid to interpolate
+      # and any multiple of 8 forwards. Probed on CPU with the S weights
+      # at 126/200/224/448 px: every forward finite.
+      - source: sepia.transforms.structural
+        type: ResizeToPatchGrid
+        patch_size: 8
+        optimal_size: 224
+      # From the repo's preprocessor_config.json (`image_mean` /
+      # `image_std`), which is what its AutoImageProcessor applies.
+      - source: sepia.transforms.photometric
+        type: Normalize
+        mean: [ 0.7072, 0.5787, 0.7036 ]
+        std: [ 0.2119, 0.2301, 0.1775 ]
+
+storage:
+  source: sepia.storage.hdf5
+  type: HDF5FeaturesStorage
+  path: ""  # Overridden by cli.
+  mode: "a"
+  compression: gzip
+  compression_opts: 4
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+extract:
+  device: *device
+  batch_size: 32
+  num_workers: 16
+  # CLS (`pooler_output`), as the model card recommends.
+  extract_mode: "cls"  # "cls" → 1536-d | "concat" → 3072-d
+  resume_mode: "resume"  # "resume" | "skip" | "overwrite"
+
+head:
+  in_features: 1536  # CLS only — set to 3072 if extract_mode is "concat".
+  # Block indices (40 blocks), hooked directly -- see
+  # `RudolfV2.block_tokens` in leaderboard/models/rudolfv2/model.py.
+  layer_indices: [ 9, 19, 29, 39 ]           # ViT Adapter.
+  encoder_channels: [ 96, 192, 384, 768 ]  # UNet decoder.
+  decoder_channels: [ 192, 384, 768 ]      # UNet decoder.
+
+task:
+  device: *device
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+dataloader:
+  pin_memory: true
+  num_workers: 16
+
+benchmark_logger:
+  experiment_name: "benchmark"
+  output_dir: ""  # Overridden by cli.
+
+runner:
+  device: *device
+  verbose: true

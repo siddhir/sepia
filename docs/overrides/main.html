@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{#-
+The readthedocs theme (mkdocs.yml, theme.custom_dir) with Sepia's own
+favicon and, at the top of the sidebar, its logo and wordmark in place of
+the site name. docs/assets/css/sepia.css styles them.
+-#}
+
+{%- block site_meta %}
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    {%- if page and page.is_homepage %}<meta name="description" content="{{ config.site_description }}" />{%- endif %}
+    {%- if config.site_author %}<meta name="author" content="{{ config.site_author }}" />{%- endif %}
+    {%- if page and page.canonical_url %}<link rel="canonical" href="{{ page.canonical_url }}" />{%- endif %}
+    <link rel="icon" type="image/png" href="{{ 'assets/logo.png'|url }}" />
+{%- endblock %}
+
+{%- block site_name %}
+        <a href="{{ nav.homepage.url|url }}" class="sepia-brand" aria-label="{{ config.site_name }}, documentation home">
+          <img src="{{ 'assets/logo.png'|url }}" class="sepia-logo" alt="" width="72" height="72" />
+          <span class="sepia-wordmark">{{ config.site_name }}</span>
+        </a>
+        <p class="sepia-tagline">IHC foundation-model benchmark</p>
+{%- endblock %}

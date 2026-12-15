@@ -1,0 +1,45 @@
+dataset:
+  # data_dir: !output datasets/cish_fake
+  data_dir: !output datasets/cish
+
+splits_provider:
+  #path: !path ../../../data/in/fake/cish/splits.json
+  path: !path ../../../data/in/cish/splits.json
+
+split_transform: &split_transform
+  source: sepia.splits.transform
+  type: SubsampleSplitUniform
+  max_samples:
+    train: 1000
+    val: 100
+    test: 200
+  seed: 42
+
+dataset_benchmark:
+  # Off. `*split_transform` caps the splits ("No-op when splits are
+  # smaller than the limits" holds only on the fake dataset): on the real
+  # manifest (16,718 / 5,987 / 5,739 tiles) it would train on 1,000 tiles,
+  # search the lr on 100 and score on 200. Same setting as the other
+  # real-path clients (mihic/her2_ihc_40x/lysto).
+  transform: null  # *split_transform -- fake/smoke runs only
+
+runner:
+  save_checkpoint: true
+  # Opt into multi-seed variance reporting: trains 3 independently-seeded
+  # models and reports per-seed test-metric mean/std (dice/iou), aliased
+  # under the bare keys since SegmentationTask doesn't support ensembling.
+  # 3 seeds since this is online-mode training (full backbone forward
+  # pass per step) -- more expensive to repeat than an offline head.
+  n_models_per_split: 3
+
+# LR-reduction override: val loss diverged from its best epoch on 17/20
+# models trained on this dataset (the `diverged` sanity flag over the
+# training curves).
+#
+# cish_1_reference.yaml runs the uniform 5-point lr grid, and
+# `Runner._apply_hp_search_results` replaces `optimizer.lr` with the grid
+# winner, so this value is only the FALLBACK used if hp_search is ever
+# disabled. Kept so that fallback is the reduced value rather than the
+# reference's 3e-4.
+optimizer:
+  lr: 0.00003

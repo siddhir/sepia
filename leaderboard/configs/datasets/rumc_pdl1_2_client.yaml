@@ -1,0 +1,19 @@
+dataset:
+  # NOTE: this must be a download output directory ({patient_id}.parquet
+  # files alongside a metadata.csv; scripts/download/rumc_pdl1.py).
+  data_dir: !output datasets/rumc_pdl1
+
+splits_provider:
+  path: !path ../../../data/in/rumc_pdl1/splits.json
+
+dataloader:
+  num_workers: 16  # one worker per core on a 16-vCPU machine
+  pin_memory: false
+  # No `multiprocessing_context: 'spawn'`: augmentation is on, so the
+  # train workers restart every epoch and under spawn each restart is a
+  # fresh interpreter. Forked like ftu_256_mpp1_hpa and cish; see
+  # ftu_256_mpp1_hpa_2_client.yaml for the measurement.
+
+runner:
+  save_checkpoint: true
+  verbose: true

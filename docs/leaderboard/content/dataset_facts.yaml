@@ -1,0 +1,250 @@
+# Dataset facts that the results page and the root README's dataset table read.
+
+datasets:
+
+  adel:
+    task_type: WSI classification
+    test_set_size: "416 slides, each tested once (83-84 per outer fold; patient-level independence unverified)"
+    specimen: Breast cancer whole slides; pathology archives of the Almaty Oncology Center and the Kazakh Institute of Oncology (Kazakhstan)
+    stain_and_markers: HER2 IHC; slide-level score 0 / 1+ / 2+ / 3+ (ISH used upstream to settle equivocal cases)
+    source:
+      paper: "Dunenova et al., Kazakhstani HER2 breast cancer digital image dataset: The ADEL dataset, Data in Brief 62, 112052 (2025). https://doi.org/10.1016/j.dib.2025.112052"
+      data: "Zenodo 10.5281/zenodo.15872690 (v0.2, 2025-07-13), https://zenodo.org/records/15872690; authors' HF mirror https://huggingface.co/datasets/aidosSarsembayev/adel_dataset_1"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/adel-her2
+
+  cish:
+    task_type: Segmentation
+    test_set_size: "5,739 tiles from 19 patients"
+    specimen: Colorectal cancer tissue-microarray cores (cancer cores only; the 3 normal-mucosa cores per patient are absent); NTNU / St. Olav's Hospital, Trondheim
+    stain_and_markers: "13 IHC protein markers: E-Cadherin, Vimentin, SMA, Ki-67, SMAD3, MACC1, LASP1, CD44, NAIP, KLF5, FSCN1, CTNND1, KRAS (H&E and the four ISH stains miR-143 / miR-145 / U6 / Scr are excluded). Marker is metadata, not a target."
+    source:
+      paper: null
+      data: "Pettersen & Wiik, The Colorectal_Cancer_IHC_CISH_HE_Epithelium_Segmentation dataset, DataverseNO V1 (2025), https://doi.org/10.18710/DIGQGQ; Zenodo https://zenodo.org/records/14800740; Kaggle mirror henrikpe/colorectal-ihc-cish-he-epithelium-segmentation"
+      license: CC0 1.0
+    hf_repo: wearewaiv/cish
+
+  deepliif_256_20X:
+    task_type: Instance segmentation
+    test_set_size: "394 frames, region-disjoint from train"
+    specimen: "Lung (597 tiles) and bladder (463 tiles) tissue frames; Nadeem Lab, Memorial Sloan Kettering"
+    stain_and_markers: >-
+      IHC (marker-positive vs marker-negative nuclei). The Hugging Face card names the co-registered
+      mpIF channels DAPI / Lap2 / Ki67 from which the mask is derived; the benchmark's configs
+      (pan_tumor_tlymph_1_reference.yaml header) refer to it as Ki-67 nuclei masks.
+    source:
+      paper: "Ghahremani et al., Deep learning-inferred multiplex immunofluorescence for immunohistochemical image quantification, Nature Machine Intelligence 4, 401-412 (2022)"
+      data: "https://github.com/nadeemlab/DeepLIIF; Zenodo record 4751737 https://zenodo.org/records/4751737"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/deepliif_256_20X
+
+  dlbcl_bcl2:
+    task_type: WSI regression
+    test_set_size: "184 patients, each tested once (36-37 per outer fold)"
+    specimen: Diffuse large B-cell lymphoma, de novo CD20+, treated with R-CHOP or R-CHOP-like therapy; two 0.6 mm TMA cores per patient on seven TMAs; Stanford
+    stain_and_markers: BCL2 IHC; target = the clinical table's BCL2 % positive (pathologist estimate; the section it was read on is not documented)
+    source:
+      paper: "Vrabac et al., DLBCL-Morph: Morphological features computed using deep learning for an annotated digital DLBCL image set, Scientific Data 8, 135 (2021). https://doi.org/10.1038/s41597-021-00915-w"
+      data: "TCIA DLBCL-Morphology, https://doi.org/10.7937/NVA3-N783 (Aspera; clinical table over HTTPS)"
+      license: CC BY-NC 4.0
+    hf_repo: wearewaiv/dlbcl_morph_tma
+
+  endonuke:
+    task_type: Point detection
+    test_set_size: "353 tiles from 4 cases"
+    specimen: Endometrium IHC tiles; ISP RAS (Russia)
+    stain_and_markers: Estrogen receptor (ER) and progesterone receptor (PR) IHC; stain is a case-level property
+    source:
+      paper: "Naumov et al., EndoNuke: Nuclei Detection Dataset for Estrogen and Progesterone Stained IHC Endometrium Scans, Data 7(6), 75 (2022). https://doi.org/10.3390/data7060075"
+      data: "https://endonuke.ispras.ru/ (direct download); analysis code https://github.com/ispras/endometrium-dataset-analysis"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/endonuke
+
+  ftu_256_mpp1_hpa:
+    task_type: Segmentation
+    test_set_size: "958 tiles from 11 donors (66 images)"
+    specimen: "Human Protein Atlas 3000 x 3000 px tissue images of kidney (glomeruli), large intestine (crypts of Lieberkuehn), prostate (glandular acini) and spleen (white pulp); lung excluded; HuBMAP (PAS / H&E) images excluded"
+    stain_and_markers: DAB IHC with haematoxylin counterstain (HPA); the antibody/marker is not stated
+    source:
+      paper: "Jain et al., Segmenting functional tissue units across human organs using community-driven development of generalizable machine learning algorithms, Nature Communications 14, 4656 (2023). https://doi.org/10.1038/s41467-023-40291-0"
+      data: "HuBMAP + HPA 'Hacking the Human Body' Kaggle competition (2022) https://www.kaggle.com/competitions/hubmap-organ-segmentation; Zenodo https://doi.org/10.5281/zenodo.7545744 and https://doi.org/10.5281/zenodo.7545792"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/ftu_256_mpp1_nolung
+
+  hancock:
+    task_type: WSI classification
+    test_set_size: "89 labelled patients (31 recurrences / 58 without)"
+    specimen: Head-and-neck squamous cell carcinoma; tumour-centre tissue-microarray cores (1.5 mm punch, 23 TMA blocks); single centre, Universitaetsklinikum Erlangen
+    stain_and_markers: PD-L1 IHC (the portal's tma_tumorcenter_PDL1 folder); antibody clone not stated
+    source:
+      paper: "Doerrich et al., A multimodal dataset for precision oncology in head and neck cancer, Nature Communications 16, 7163 (2025). https://doi.org/10.1038/s41467-025-62386-6"
+      data: "https://hancock.research.fau.eu (TMA_TumorCenter_Cores.zip, clinical_data.json, dataset_split_in.json); DOI 10.48742/fau.b9f7-hd44"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/hancock
+
+  her2_ihc_40x:
+    task_type: Tile classification
+    test_set_size: "1,847 tiles from the WSI-disjoint test partition"
+    specimen: Breast cancer HER2 IHC whole-slide patches
+    stain_and_markers: HER2 IHC; patch label 0 / 1+ / 2+ / 3+
+    source:
+      paper: "\"HER2-IHC-40x: A High-Resolution Histopathology Dataset for HER2 IHC Scoring in Breast Cancer\""
+      data: "https://zenodo.org/records/15179608 (her2-ihc-40x-wsi.zip, 1.4 GB)"
+      license: CC BY-SA 4.0
+    hf_repo: null
+
+  impress_her2_pcr:
+    task_type: WSI classification
+    test_set_size: "61 cases, each tested once (12-13 per outer fold)"
+    specimen: HER2-positive breast cancer treated with neoadjuvant chemotherapy; one IHC whole slide per case; Indiana University School of Medicine and The Ohio State University Wexner Medical Center (site not recorded per case)
+    stain_and_markers: "Triplex chromogenic IHC for PD-L1, CD163 and CD8 (scan name {id}-Tri-IHC-PDL1-CD163-CD8) -- NOT a HER2 stain. Target is the case-level pCR (0/1); her2_score is also stored but comes from the diagnostic biopsy"
+    source:
+      paper: "Huang et al., Artificial intelligence reveals features associated with breast cancer neoadjuvant chemotherapy responses from multi-stain histopathologic images, npj Precision Oncology 7, 14 (2023). https://doi.org/10.1038/s41698-023-00352-5"
+      data: "https://tinyurl.com/IMPRESS-DATA (public Google Drive); code https://github.com/huangzhii/IMPRESS"
+      license: null
+    hf_repo: wearewaiv/impress_her2
+
+  lynsec_256_20X:
+    task_type: Instance segmentation
+    test_set_size: "47 frames from 5 acquisition blocks (the release gives no case identifier per frame)"
+    specimen: "Lymphoma (HoLy-Net paper: diffuse large B-cell lymphoma); University Hospital Cologne"
+    stain_and_markers: IHC for CD3, Ki67 and ERG (marker per frame is not recorded); nuclei labelled marker-negative / marker-positive
+    source:
+      paper: "Naji et al., HoLy-Net: Segmentation of histological images of diffuse large B-cell lymphoma, Computers in Biology and Medicine 170, 107978 (2024). https://doi.org/10.1016/j.compbiomed.2024.107978"
+      data: "LyNSeC, Zenodo record 8065174, https://doi.org/10.5281/zenodo.8065174 (LyNSeC 1 subset only)"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/lynsec_256_20X
+
+  lysto_256:
+    task_type: Tile regression
+    test_set_size: "4,980 tiles from the 12 prostate slides"
+    specimen: Breast, colon and prostate cancer; patches cut from ~11 ROIs per slide with stride 200 px
+    stain_and_markers: CD3 or CD8 IHC (either per slide; which one is not recorded); target = number of lymphocytes in the tile's central 267 x 267 px
+    source:
+      paper: "Jiao et al., LYSTO: The Lymphocyte Assessment Hackathon and Benchmark Dataset, IEEE JBHI (2024). https://doi.org/10.1109/JBHI.2023.3327489"
+      data: "Zenodo record 3513571 https://zenodo.org/records/3513571 (Ciompi, Jiao, van der Laak, 2019); challenge https://lysto.grand-challenge.org/"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/lysto_256
+
+  mihic:
+    task_type: Tile classification
+    test_set_size: "65,437 tiles, the authors' test folder (same TMA blocks and cores as train)"
+    specimen: "Lung cancer tissue-microarray cores: 47 TMA sections from 114 NSCLC patients, 28 to 48 cores per section, 12 IHC stains"
+    stain_and_markers: "Multiple IHC stains (metadata.csv carries a per-tile `stain` column; the markers are not enumerated in the repo). Classes: Immune cells, Necrosis, Other, Stroma, Tumor, alveoli, background"
+    source:
+      paper: null
+      data: "https://zenodo.org/records/10065510 (MIHIC_dataset.zip, 7.6 GB) -- 'MIHIC: Multi-stain Histology Image Classification dataset'"
+      license: CC BY 4.0
+    hf_repo: null
+
+  msk_lung_pdl1:
+    task_type: WSI regression
+    test_set_size: "155 slides, each tested once (31 per outer fold)"
+    specimen: Advanced non-small-cell lung cancer whole slides (control tissue blocks excluded by a hand-set cut column on 117 of 155 slides); Memorial Sloan Kettering
+    stain_and_markers: PD-L1 IHC, antibody clone E1L3N (Cell Signaling Technology, 1:100); target = pathologist Tumour Proportion Score 0-100
+    source:
+      paper: "Vanguri, Luo, Aukerman et al., Multimodal integration of radiology, pathology and genomics for prediction of response to PD-(L)1 blockade in patients with non-small cell lung cancer, Nature Cancer 3, 1151-1164 (2022). https://doi.org/10.1038/s43018-022-00416-8"
+      data: "Synapse syn26642505 https://www.synapse.org/Synapse:syn26642505 (free account required to download)"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/msk_lung_pdl1
+
+  pan_tumor_tlymph:
+    task_type: Point detection
+    test_set_size: "1,280 tiles from 20 consensus-annotated ROIs"
+    specimen: "ROIs of about 0.5 x 0.5 mm, 0.26 mm2 (2215 x 2215 px at 0.23 um/px; the source paper's \"approximately 2 mm\" contradicts its pixel count), from four tumour indications: HNSCC 32 ROIs, NSCLC 20, TNBC 20, gastric cancer 20"
+    stain_and_markers: CD3 IHC (antibody clone SP7); classes 0 CD3+ immune cell (18,053), 1 tumour cell (55,775), 2 other cell (35,912), 3 diverse (1,980, test only, unscored)
+    source:
+      paper: "Wilm et al., Pan-tumor T-lymphocyte detection using deep neural networks: Recommendations for transfer learning in immunohistochemistry, Journal of Pathology Informatics 14, 100301 (2023)"
+      data: "Zenodo record 7500843 https://zenodo.org/records/7500843 (Pan-Tumor T-Lymphocyte Detection Dataset)"
+      license: CC BY-NC 4.0
+    hf_repo: wearewaiv/pan_tumor_tlymph
+
+  patherea:
+    task_type: Point detection
+    test_set_size: 2,966 patches from 24 cases (the release's fold 1 of each subset; 10 breast, 7 LNET, 7 GNET)
+    specimen: 'Pathologist-drawn regions on Ki-67 IHC whole-slide images: 29 breast carcinomas (1,330 patches),
+      20 laryngeal/pharyngeal/lung neuroendocrine tumours (3,657) and 20 gastrointestinal neuroendocrine
+      tumours (2,847)'
+    stain_and_markers: Ki-67 IHC; classes 0 tumor_positive (32,037), 1 tumor_negative (76,595), 2 other (24,179,
+      the release's others_positive 1,704 + others_negative 22,462 + normal_cell 13 merged)
+    source:
+      paper: 'Štepec et al., Patherea: Cell Detection and Classification for the 2020s, Medical Image Analysis
+        108, 103868 (2026); arXiv 2412.16425'
+      data: "https://huggingface.co/datasets/ds2268/patherea -- Hub release ds2268/patherea (v1.1 archives, commit eb8a6c38), mirrored per case at wearewaiv/patherea"
+      license: CC BY-NC 4.0
+    hf_repo: wearewaiv/patherea
+  rumc_nuclei:
+    task_type: Point detection
+    test_set_size: "219 tiles from 10 patients (32 ROIs)"
+    specimen: "Non-small-cell lung cancer ROIs: resection 108 / biopsy 22 / TMA 5; site lung 125, bronchus 6, bone 3, muscle 1; adenocarcinoma 72 / squamous 63; Radboud UMC 130 ROIs + a second centre 5"
+    stain_and_markers: PD-L1 IHC (clone E1L3N 126 ROIs, 22C3 9 ROIs); single class `nucleus` (points, not masks)
+    source:
+      paper: "Spronck et al., A tissue and cell-level annotated H&E and PD-L1 histopathology image dataset in non-small cell lung cancer, IEEE Journal of Biomedical and Health Informatics 30(11), 9698-9708 (2026). https://doi.org/10.1109/JBHI.2026.3685529 (preprint: arXiv:2507.16855)"
+      data: "Zenodo record 15674785 https://doi.org/10.5281/zenodo.15674785 (published 2025-06-20). Later version v2, 10.5281/zenodo.17735903 (2025-11-27): \"Added missing validation fold information for 5 H&E ROIs\", plus textual clarifications and a preprint link."
+      license: CC BY-NC-SA 4.0
+    hf_repo: wearewaiv/rumc_nuclei
+
+  rumc_pdl1:
+    task_type: Point detection
+    test_set_size: "392 tiles from 21 patients (98 ROIs)"
+    specimen: "Non-small-cell lung cancer ROIs: resection 199 / tissue microarray 125 / biopsy 20; site lung 338 + 6 single non-lung ROIs; adenocarcinoma 191 / squamous 123 / large cell 30; Radboud UMC 219 ROIs + a second centre (SCDC) 125"
+    stain_and_markers: "PD-L1 IHC (clone E1L3N 215 ROIs, SP263 75, 22C3 54); classes 0 PD-L1-negative tumour cell (250,608, 29.6 %), 1 PD-L1-positive tumour cell (76,853, 9.1 %), 2 non-tumour cell (518,040, 61.3 %)"
+    source:
+      paper: "Spronck et al., A tissue and cell-level annotated H&E and PD-L1 histopathology image dataset in non-small cell lung cancer, IEEE Journal of Biomedical and Health Informatics 30(11), 9698-9708 (2026). https://doi.org/10.1109/JBHI.2026.3685529 (preprint: arXiv:2507.16855)"
+      data: "Zenodo record 15674785 https://doi.org/10.5281/zenodo.15674785 . Later version v2, 10.5281/zenodo.17735903 (2025-11-27): 5 H&E ROIs' validation-fold info."
+      license: CC BY-NC-SA 4.0
+    hf_repo: wearewaiv/rumc_pdl1
+
+  deepliif_bc_256_20X:
+    task_type: Instance segmentation
+    test_set_size: "451 frames from 41 base images (external test of deepliif_256_20X)"
+    specimen: "Breast carcinoma: 41 Ki-67 IHC images released by the DeepLIIF authors with their manual segmentations"
+    stain_and_markers: Ki67 IHC; marker-positive vs marker-negative nuclei with traced masks
+    source:
+      paper: "Ghahremani et al., Deep Learning-Inferred Multiplex ImmunoFluorescence for Immunohistochemical Image Quantification, Nature Machine Intelligence 4, 401-412 (2022)"
+      data: "DeepLIIF release, Zenodo record 4751737 https://zenodo.org/records/4751737"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/deepliif_bc_256_20X
+
+  her2match:
+    task_type: WSI classification
+    test_set_size: "17 slides (all of them; external test of adel)"
+    specimen: Breast cancer HER2 IHC whole slides in 3DHistech Mirax (.mrxs) format, from the Netherlands Cancer Institute per Klöckner et al. 2025 (the copy itself names no institution)
+    stain_and_markers: HER2 IHC; slide-level score 0 (6 slides) / 1+ (4) / 2+ (3) / 3+ (4)
+    source:
+      paper: "Klöckner et al., GANs vs. Diffusion Models for Virtual Staining with the HER2match Dataset, DGM4MICCAI 2025, LNCS 16128 (2026). https://doi.org/10.1007/978-3-032-05472-2_12; preprint https://arxiv.org/abs/2506.18484"
+      data: "https://zenodo.org/records/15797050 -- the authors' public release of HER2match (Zenodo record 15797050, 9 July 2025; CC BY-NC-SA 4.0). The copy used here is a mirror (wearewaiv/her2match)."
+      license: CC BY-NC-SA 4.0
+    hf_repo: wearewaiv/her2match
+  her2_scanner_gt450:
+    display_name: TUM-HER2 GT450
+    task_type: WSI classification
+    test_set_size: "200 slides (all of them; external test of adel)"
+    specimen: Breast cancer HER2 IHC whole slides, one per case, scanned on the Aperio GT450 at 40x (scan1 of TUM-HER2-TwoScans, the HER2 scanner tile set; ten bags of up to 1,000 tiles per slide)
+    stain_and_markers: HER2 IHC; slide-level score from the routine report, 0 / 1+ / 2+ / 3+ (50 slides each)
+    source:
+      paper: "None; assembled for this benchmark"
+      data: "TUM-HER2-TwoScans, Technical University of Munich (gated Hub release SchuefflerLab/tum-her2-twoscans)."
+      license: CC BY-NC-ND 4.0
+    hf_repo: SchuefflerLab/tum-her2-twoscans
+  her2_scanner_at2:
+    display_name: TUM-HER2 AT2
+    task_type: WSI classification
+    test_set_size: "200 slides (all of them; external test of adel)"
+    specimen: Breast cancer HER2 IHC whole slides, one per case, scanned on the Aperio AT2 at 20x (scan2 of TUM-HER2-TwoScans, the HER2 scanner tile set; ten bags of up to 1,000 tiles per slide)
+    stain_and_markers: HER2 IHC; slide-level score from the routine report, 0 / 1+ / 2+ / 3+ (50 slides each)
+    source:
+      paper: "None; assembled for this benchmark"
+      data: "TUM-HER2-TwoScans, Technical University of Munich (gated Hub release SchuefflerLab/tum-her2-twoscans)."
+      license: CC BY-NC-ND 4.0
+    hf_repo: SchuefflerLab/tum-her2-twoscans
+  precise_256_20X:
+    task_type: Segmentation
+    test_set_size: "2,308 tiles from 5 patients (5 slides)"
+    specimen: "Prostate core needle biopsies (37 cores on 27 slides), Hospital Universitario Marques de Valdecilla, Santander"
+    stain_and_markers: HMWCK-AMACR (high-molecular-weight cytokeratin + racemase) dual IHC; the paired H&E slides are not used
+    source:
+      paper: "Calapaqui Teran et al., PRECISE: Benchmarking digital pathology with expert-annotated contiguous IHC-H&E serial prostate sections, Machine Learning for Biomedical Imaging 2026, 825-833. https://doi.org/10.59275/j.melba.2026-g657"
+      data: "Zenodo https://doi.org/10.5281/zenodo.20721779; code https://github.com/abelBEDOYA/PRECISE-data-utils"
+      license: CC BY 4.0
+    hf_repo: wearewaiv/precise_256_20X

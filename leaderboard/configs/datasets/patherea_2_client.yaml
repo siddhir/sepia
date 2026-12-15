@@ -1,0 +1,19 @@
+dataset:
+  # 7,834 patches / 69 cases, one parquet per (subset, case), the schema
+  # of the wearewaiv/patherea Hub mirror (points_x/points_y/
+  # points_class plus subset/case_id/usage/annotator/official_test_fold).
+  data_dir: !output datasets/patherea
+
+splits_provider:
+  path: !path ../../../data/in/patherea/splits.json
+
+dataloader:
+  num_workers: 8
+  pin_memory: false
+  # Forked workers, as for pan_tumor_tlymph: augmentation restarts the
+  # train workers every epoch, and under spawn each restart is a fresh
+  # interpreter.
+
+runner:
+  save_checkpoint: true
+  verbose: true

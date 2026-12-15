@@ -1,0 +1,204 @@
+# DLBCL-Morph BCL2 Configuration -- patient-level BCL2 % regression (MIL)
+# Dataset: diffuse large B-cell lymphoma, Stanford, BCL2 IHC tissue
+# microarrays (Vrabac et al., Sci Data 8:135, 2021; TCIA
+# doi:10.7937/NVA3-N783, CC BY-NC 4.0).
+# Tile size: 256x256 RGB at 0.5 um/px  |  184 patients, 7,504 tiles.
+#
+# Source: the release's BCL2-stained TMAs (Aperio AT2, 40x; 0.2535 um/px
+# from each SVS header's MPP), tiled inside the pathologists' rectangles
+# and published privately at wearewaiv/dlbcl_morph_tma. TMA TA255's rectangles are moved onto its
+# cores first (they are in another crop's frame in the release; the
+# script's ROI_OFFSETS says how the shift was measured). The release's own
+# 224 px patches are not used: they are cut at 40x, not the 0.5 um/px every
+# slide-level column reads.
+#
+# Target: `BCL2 IHC` of the clinical table, "% positive", in steps of 10
+# (the one value of 1, patient 19671, belongs to a patient with no
+# rectangle on either TMA, so it is in neither column). It is the patient's
+# clinical value: neither the data paper nor the release's code says who
+# scored it or on which section, so it is not known to have been read on
+# these cores (the cohort comes from the Lunenburg Lymphoma Biomarker
+# Consortium study, Rosenwald et al., J Clin Oncol 2019). The bag is the
+# tumour the pathologists boxed on the patient's two 0.6 mm cores, so the
+# head is asked for a case-level score from a sample of the tumour.
+#
+# Cohort: the 184 of the 209 patients with a BCL2 value and at least
+# one BCL2 tile. 14 have no BCL2 value; 11 more have a value but no
+# BCL2 tile (no rectangle, or no tissue tile in it).
+#
+# Bags: all of a patient's BCL2 tiles, capped at 1,000 at tiling. The cap
+# never binds: at most 77 tiles per patient (at most 85 fit inside any
+# patient's rectangles of one stain), median 40.
+#
+# Splits: nested cross-validation, as msk_lung_pdl1: five parts of the
+# patients, each the test set once, each of the other four the validation
+# set once inside it (data/in/dlbcl_morph_tma/splits_nested_bcl2.json). The
+# partition covers the 194 patients with a
+# BCL2 or a MYC tile and is stratified on the death event crossed with the
+# BCL2 bucket (0 / 1-40 / 50-100 / none). This entry's manifest is those
+# folds without the patients it drops (data/in/dlbcl_morph_tma/
+# splits_nested_survival.json holds the partition), so each outer test
+# fold holds 36-37 of its patients with 11-12 at 0%, 4-6 at 1-40% and 20
+# at 50-100%. Each outer fold runs its own lr search, on all four of its
+# inner folds.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# The tiles' scale (resampled from the scans' 40x). Recorded for
+# documentation: a WSI regression never consumes it.
+mpp: 0.5
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+max_tiles: &max_tiles 1000
+
+dataset:
+  source: sepia.datasets.dlbcl_morph
+  type: DlbclMorphDataset
+
+  metadata_name: "metadata.csv"
+  label_column: "bcl2_ihc"
+  stains: ["BCL2"]
+
+  # Transforms.
+  #
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   (resize, padding…) applied before model_transform. Defined here for
+  #   feature extraction only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing
+  #   (Permute). Defined here for feature extraction only; overwritten by
+  #   the Runner at benchmark time. No label_processor -- the target is a
+  #   plain continuous percentage.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [256, 256]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+folds_provider:
+  source: sepia.splits.provider
+  type: JsonFoldProvider
+  key_path: ["k_folds", "folds"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: KFoldBenchmarkDataset
+  dataset: {}
+  folds: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# ABMIL head for patient-level regression.
+# No nb_classes here: WSIRegressionTask.build_head forces 1 (single raw
+# scalar output, no activation).
+head:
+  # in_features: to be overridden in model client config.
+  hidden_features: 256
+  dropout: 0.5
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  # % positivity is bounded below by zero, so a negative prediction is not
+  # a near miss but an invalid output. softplus is applied in compute_loss
+  # as well as postprocess, so the head is trained in the bounded space --
+  # clamping only at evaluation would flatter mae without the model being
+  # better. (msk_lung_pdl1's setting.)
+  output_activation: "softplus"
+  source: sepia.tasks.wsi_regression
+  type: WSIRegressionTask
+  max_tiles: *max_tiles
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.00005
+  weight_decay: 0.001
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The benchmark-wide ladder (see msk_lung_pdl1_1_reference.yaml for its
+# derivation): half-decade steps over the live region, 3e-05 bracketing the
+# WSI-bag family's 5e-05 default. weight_decay is fixed to this entry's own
+# `optimizer.weight_decay` rather than searched.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.001]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  # Copied from msk_lung_pdl1. Training stops at whichever limit is hit
+  # first: with 110-111 train patients per fold at batch_size 8
+  # (14 steps/epoch), max_epochs 300 binds at ~4200 steps, before
+  # nb_steps.
+  max_epochs: 300
+  nb_steps: 4800
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 30
+  n_models_per_split: 3
+  # Regression: raw loss is not interpretable, and MAE early stopping on
+  # ~37 val patients is steadier than a rank correlation. The leaderboard's
+  # *ranking* metric is spearman instead -- declared in
+  # leaderboard/ranking.py's _PRIMARY_METRIC_OVERRIDES, as msk_lung_pdl1's.
+  monitor_metric: "mae"
+  monitor_mode: "min"

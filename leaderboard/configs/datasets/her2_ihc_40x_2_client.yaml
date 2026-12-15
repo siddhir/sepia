@@ -1,0 +1,19 @@
+dataset:
+  # data_dir: !output datasets/her2_ihc_40x_fake
+  data_dir: !output datasets/her2_ihc_40x
+
+split_transform: &split_transform
+  source: sepia.splits.transform
+  type: SubsampleSplitUniform
+  max_samples:
+    train: 1000
+    val: 100
+    test: 200
+  seed: 42
+
+dataset_benchmark:
+  transform: null # *split_transform  # No-op when splits are smaller than the limits (e.g. fake dataset).
+
+runner:
+  # Opt into multi-seed variance reporting (cheap offline head -> 3 seeds).
+  n_models_per_split: 3

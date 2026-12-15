@@ -1,0 +1,75 @@
+device: &device "cuda"  # Modify device here.
+
+# ------------------------------------------------------------------------------
+# Dataset.
+# ------------------------------------------------------------------------------
+
+dataset:
+  # model_transform: model-specific preprocessing applied to each image before
+  # feeding it to the FM (typically normalization, optionally a resize).
+  # This is the only transform owned by the client — set it to match your model's
+  # expected input distribution.
+  # Note: initial_transform and final_transform are owned by the benchmark and
+  # will be overwritten by the Runner at benchmark time. They are defined in the
+  # master dataset config solely for feature extraction.
+  model_transform:
+    source: sepia.transforms.base
+    type: Compose
+    transforms:
+      # ResizeToPatchGrid, optimal_size 224. Tiles smaller than
+      # optimal_size run at native scale (snapped down to the patch grid);
+      # larger ones are capped to optimal_size, which leaderboard/benchmark.py
+      # sets to the dataset's tile_target_size. Probed: forwards OK at every
+      # snapped size this can produce.
+      - source: sepia.transforms.structural
+        type: ResizeToPatchGrid
+        patch_size: 16
+        optimal_size: 224
+      - source: sepia.transforms.photometric
+        type: Normalize
+        mean: [ 0.697, 0.575, 0.728 ]
+        std: [ 0.188, 0.240, 0.187 ]
+
+storage:
+  source: sepia.storage.hdf5
+  type: HDF5FeaturesStorage
+  path: ""  # Overridden by cli.
+  mode: "a"
+  compression: gzip
+  compression_opts: 4
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+extract:
+  device: *device
+  batch_size: 32
+  num_workers: 16
+  extract_mode: "cls"  # "cls" → 4608-d | "concat" → 9216-d
+  resume_mode: "resume"  # "resume" | "skip" | "overwrite"
+
+head:
+  in_features: 4608  # CLS only — set to 9216 if extract_mode is "concat".
+  layer_indices: [ 9, 19, 29, 39 ]         # ViT Adapter.
+  encoder_channels: [ 96, 192, 384, 768 ]  # UNet decoder.
+  decoder_channels: [ 192, 384, 768 ]      # UNet decoder.
+
+task:
+  device: *device
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+dataloader:
+  pin_memory: true
+  num_workers: 16
+
+benchmark_logger:
+  experiment_name: "benchmark"
+  output_dir: ""  # Overridden by cli.
+
+runner:
+  device: *device
+  verbose: true

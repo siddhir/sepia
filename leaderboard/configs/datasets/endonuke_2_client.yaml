@@ -1,0 +1,35 @@
+dataset:
+  # Tiles of the wearewaiv/endonuke Hub mirror, downloaded by
+  # scripts/download/endonuke.py.
+  #
+  # NOTE: these parquets must carry `points_x`/`points_y`/`points_class`
+  # columns. A directory whose parquets store `instance_map`/`class_map`
+  # instead raises on load; download the mirror again into it.
+  data_dir: !output datasets/endonuke
+
+splits_provider:
+  path: !path ../../../data/in/endonuke/splits.json
+
+dataloader:
+  num_workers: 16  # one worker per core on a 16-vCPU machine
+  pin_memory: false
+  # No `multiprocessing_context: 'spawn'`: augmentation is on, so the
+  # train workers restart every epoch and under spawn each restart is a
+  # fresh interpreter. Forked like ftu_256_mpp1_hpa and cish; see
+  # ftu_256_mpp1_hpa_2_client.yaml for the measurement.
+
+# No `task:` overrides, matching rumc_nuclei_2_client.yaml.
+#
+# Two settings are deliberately absent:
+#   - `use_augmentations: false`. PointDetectionTask trains
+#     with the shared DenseAugmentation (on by default):
+#     its D4 geometry moves the heatmap and the points with the image in
+#     one draw.
+#   - `calibrate_thresholds: true`, CellViTInstanceSegmentationTask's
+#     opt-in for its fg/marker threshold sweep. PointDetectionTask always
+#     calibrates -- the runner calls `task.calibrate` on val whenever the
+#     task exposes it -- so there is no flag to set.
+
+runner:
+  save_checkpoint: true
+  verbose: true

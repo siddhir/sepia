@@ -1,0 +1,83 @@
+device: &device "cuda"  # Modify device here.
+
+# ------------------------------------------------------------------------------
+# Dataset.
+# ------------------------------------------------------------------------------
+
+dataset:
+  model_transform:
+    source: sepia.transforms.base
+    type: Compose
+    transforms:
+      # ResizeToPatchGrid, optimal_size 224: the card's input (224 x 224, a
+      # 16x16 grid of 14 px patches -- backbone.pos_embed is [1,256,1536]
+      # in the checkpoint). As published Mettle is fixed-size (its remote
+      # code builds the ViT with dynamic_img_size=False; 196 and 126 px
+      # raise), so leaderboard/models/mettle/model.py forces
+      # dynamic_img_size on the built ViT, and tiles are read at the dataset's size floored to
+      # the patch grid: allow_upsample stays false. Probed on CPU: finite
+      # outputs at 126/196/224/252/504 px, tile and dense paths.
+      - source: sepia.transforms.structural
+        type: ResizeToPatchGrid
+        patch_size: 14
+        optimal_size: 224
+      # H-optimus-0's statistics, which the repo's preprocessor_config.json
+      # repeats exactly (image_mean / image_std).
+      - source: sepia.transforms.photometric
+        type: Normalize
+        mean: [ 0.707223, 0.578729, 0.703617 ]
+        std: [ 0.211883, 0.230117, 0.177517 ]
+
+storage:
+  source: sepia.storage.hdf5
+  type: HDF5FeaturesStorage
+  path: ""  # Overridden by cli.
+  mode: "a"
+  compression: gzip
+  compression_opts: 4
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+extract:
+  device: *device
+  batch_size: 32
+  num_workers: 16
+  # "cls" is the refinement head's output, Mettle's
+  # `encode(x, feature_view="cls")`: the card's 1536-d "compatibility"
+  # embedding and the config's default_feature_view (like hoptimus0,
+  # which also runs "cls"). "concat" would give
+  # [refined CLS, mean of the patch tokens], which is exactly the card's
+  # `cls_mean` view (3072-d) -- the representation its own benchmarks
+  # report. Either way the head is applied, by `Mettle.embedding`
+  # (leaderboard/models/mettle/model.py). The dense path
+  # (layer_indices below) reads the backbone's raw block outputs, before
+  # the final norm and before the head, which only sees the pooled CLS.
+  extract_mode: "cls"  # "cls" → 1536-d | "concat" → 3072-d
+  resume_mode: "resume"  # "resume" | "skip" | "overwrite"
+
+head:
+  in_features: 1536  # CLS only — set to 3072 if extract_mode is "concat".
+  layer_indices: [ 9, 19, 29, 39 ]         # ViT Adapter.
+  encoder_channels: [ 96, 192, 384, 768 ]  # UNet decoder.
+  decoder_channels: [ 192, 384, 768 ]      # UNet decoder.
+
+task:
+  device: *device
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+dataloader:
+  pin_memory: true
+  num_workers: 16
+
+benchmark_logger:
+  experiment_name: "benchmark"
+  output_dir: ""  # Overridden by cli.
+
+runner:
+  device: *device
+  verbose: true

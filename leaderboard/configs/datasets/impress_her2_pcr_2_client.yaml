@@ -1,0 +1,11 @@
+dataset:
+  # data_dir: !output datasets/impress_her2_fake  # fake data for local testing
+  data_dir: !output datasets/impress_her2
+
+folds_provider:
+  # Nested CV (the test fold rotates too); splits_pcr.json, a
+  # fixed-test manifest, is not read.
+  path: !path ../../../data/in/impress_her2/splits_pcr_nested.json
+
+runner:
+  save_checkpoint: true

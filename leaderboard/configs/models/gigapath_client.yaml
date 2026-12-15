@@ -1,0 +1,83 @@
+device: &device "cuda"  # Modify device here.
+
+# ------------------------------------------------------------------------------
+# Dataset.
+# ------------------------------------------------------------------------------
+
+dataset:
+  # model_transform: model-specific preprocessing applied to each image before
+  # feeding it to the FM (typically normalization, optionally a resize).
+  # This is the only transform owned by the client — set it to match your model's
+  # expected input distribution.
+  # Note: initial_transform and final_transform are owned by the benchmark and
+  # will be overwritten by the Runner at benchmark time. They are defined in the
+  # master dataset config solely for feature extraction.
+  model_transform:
+    source: sepia.transforms.base
+    type: Compose
+    transforms:
+      # Plain resize, not GigaPath's official Resize(256)->CenterCrop(224):
+      # instance_map/class_map ground truth bypasses model_transform entirely
+      # (loaded at native tile resolution, see sepia/datasets/lynsec.py) and
+      # SegmentationTask._interpolate_to_target assumes every backbone's
+      # prediction covers the SAME full field of view as the ground truth,
+      # just at a different resolution -- true for a resize, false for a
+      # crop. A center crop silently misaligns predictions against the
+      # ground truth on every CellViT instance-segmentation dataset
+      # (deepliif_256_20X, lynsec_256_20X) without affecting whole-image
+      # classification tasks at all, which is exactly the pattern that
+      # gave this away.
+      # ResizeToPatchGrid, optimal_size 256. The loader sets
+      # dynamic_img_size=True; probed: forwards OK at every snapped size.
+      - source: sepia.transforms.structural
+        type: ResizeToPatchGrid
+        patch_size: 16
+        optimal_size: 256
+      - source: sepia.transforms.photometric
+        type: Normalize
+        mean: [ 0.485, 0.456, 0.406 ]
+        std: [ 0.229, 0.224, 0.225 ]
+
+storage:
+  source: sepia.storage.hdf5
+  type: HDF5FeaturesStorage
+  path: ""  # Overridden by cli.
+  mode: "a"
+  compression: gzip
+  compression_opts: 4
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+extract:
+  device: *device
+  batch_size: 32
+  num_workers: 16
+  extract_mode: "cls"  # "cls" → 1536-d | "concat" → 3072-d
+  resume_mode: "resume"  # "resume" | "skip" | "overwrite"
+
+head:
+  in_features: 1536  # CLS only — set to 3072 if extract_mode is "concat".
+  layer_indices: [ 9, 19, 29, 39 ]         # ViT Adapter.
+  encoder_channels: [ 96, 192, 384, 768 ]  # UNet decoder.
+  decoder_channels: [ 192, 384, 768 ]      # UNet decoder.
+
+task:
+  device: *device
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+dataloader:
+  pin_memory: true
+  num_workers: 16
+
+benchmark_logger:
+  experiment_name: "benchmark"
+  output_dir: ""  # Overridden by cli.
+
+runner:
+  device: *device
+  verbose: true

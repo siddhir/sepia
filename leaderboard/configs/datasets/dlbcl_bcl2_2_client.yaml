@@ -1,0 +1,14 @@
+dataset:
+  # The download carries BCL2 and MYC bags; this entry reads the BCL2 ones.
+  # data_dir: !output datasets/dlbcl_morph_tma_fake  # fake data for local testing
+  data_dir: !output datasets/dlbcl_morph_tma
+
+folds_provider:
+  # path: !path ../../../data/in/fake/dlbcl_morph_tma/splits_nested_bcl2.json  # fake splits for local testing
+  # Nested CV over the cohort's partition (splits_nested_survival.json,
+  # stratified on death x BCL2 bucket), without the patients this entry
+  # drops (no BCL2 value or no BCL2 tile).
+  path: !path ../../../data/in/dlbcl_morph_tma/splits_nested_bcl2.json
+
+runner:
+  save_checkpoint: true

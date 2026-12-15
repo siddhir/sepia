@@ -1,0 +1,20 @@
+dataset:
+  # Same tiles as the continuous recurrence task -- only the label column
+  # and the cohort restriction differ (see hancock_1_reference.yaml).
+  # data_dir: !output datasets/hancock_fake  # fake data for local testing
+  data_dir: !output datasets/hancock
+
+  # Split manifest: data/in/hancock/splits.json.
+  # The dataset restricts it to the 460 patients this endpoint covers;
+  # the 262 with no `recurrence_3y_label` never reach a split.
+  # splits_path: !path ../../../data/in/fake/hancock/splits.json  # fake splits for local testing
+  splits_path: !path ../../../data/in/hancock/splits.json
+
+dataloader:
+  num_workers: 16
+  pin_memory: false
+  multiprocessing_context: 'spawn'
+
+runner:
+  save_checkpoint: true
+  verbose: true

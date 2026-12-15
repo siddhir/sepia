@@ -1,0 +1,65 @@
+name: Synthetic benchmark
+
+# The benchmark end to end on a GitHub runner, as docs/quickstart.md gives it
+# to a newcomer: `make install`, then one dataset of every task family on
+# synthetic data (master_fake.yaml, `tiny_backbone`, the CPU), each from an
+# empty tree (tests/e2e/test_synthetic_benchmark.py, selected by `-m slow`).
+#
+# When: on a pull request that touches code once it is ready for review (a
+# draft skips it: each case is a full benchmark run), again on every push to
+# it, and on the merge into `main`.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    paths:
+      - .github/workflows/synthetic-benchmark.yml
+      - Makefile
+      - pyproject.toml
+      - uv.lock
+      - sepia/**
+      - leaderboard/**
+      - docs/leaderboard/*.py
+      - scripts/setup/**
+      - data/in/fake/**
+      - tests/e2e/**
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/synthetic-benchmark.yml
+      - Makefile
+      - pyproject.toml
+      - uv.lock
+      - sepia/**
+      - leaderboard/**
+      - docs/leaderboard/*.py
+      - scripts/setup/**
+      - data/in/fake/**
+      - tests/e2e/**
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  synthetic-benchmark:
+    name: Every task family on synthetic data
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    runs-on: ubuntu-24.04
+    # One case is capped by the test (CAP_SECONDS); this bounds the job.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+      - name: make install
+        run: make install
+      - name: Run
+        run: uv run --no-sync pytest tests/e2e -m slow -v --durations=0

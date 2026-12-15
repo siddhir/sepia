@@ -1,0 +1,319 @@
+# Set false to work on real dataset.
+use_fake: false
+
+# ------------------------------------------------------------------------------
+# Experiment tracking.
+# ------------------------------------------------------------------------------
+#
+# This block has to live *here*, at the top level of the master config,
+# rather than in a dataset or model config: `leaderboard/benchmark.py`'s
+# `_build_dataset_config` seeds the merged config with this file's global
+# sections (everything but the dataset and model entries) and then
+# deep_merges the dataset's reference/client YAML and the model's client
+# YAML on top of it. So master.yaml is the lowest-priority
+# layer, i.e. the only one that applies to every (model, dataset) pair at
+# once. Nothing above it sets `use_wandb`/`wandb_project`
+# -- the dataset reference configs contribute `source`/`type` to this key
+# and the model client configs contribute `experiment_name`/`output_dir`,
+# and `deep_merge` recurses into dicts rather than replacing them, so the
+# two keys below survive the merge and land on
+# `sepia.logging.BenchmarkLogger.__init__` (which declares both, so
+# `filter_config_parameters` keeps them).
+#
+# Not a hard dependency, by design: `wandb` is an optional extra
+# (`make install-wandb`) that neither `make install` nor `make install-ci`
+# installs, and this file is also the default --config_path for a bare
+# `python leaderboard/benchmark.py` and hence for `make setup`'s smoke
+# test. BenchmarkLogger therefore warns and falls back to console +
+# JSON/CSV logging when wandb is missing, instead of refusing to run.
+#
+# On a cluster whose compute nodes have no outbound network, export
+# WANDB_MODE=offline and sync the offline runs afterwards (`wandb sync`)
+# from a node that has one.
+benchmark_logger:
+  use_wandb: true
+  wandb_project: sepia   # overridable per job via $WANDB_PROJECT
+
+# ------------------------------------------------------------------------------
+# Datasets.
+# ------------------------------------------------------------------------------
+
+mihic:
+  configs:
+    - !path datasets/mihic_1_reference.yaml   # reference config — do not modify
+    - !path datasets/mihic_2_client.yaml      # client config
+
+adel:
+  configs:
+    - !path datasets/adel_1_reference.yaml    # reference config — do not modify
+    - !path datasets/adel_2_client.yaml       # client config
+  external_test_dataset:                      # evaluated together, same run, same output dir
+    - her2match
+    - her2_scanner_gt450
+    - her2_scanner_at2
+    # Not impress_her2: its
+    # slides are not HER2 stains -- every {id}_IHC.svs carries the
+    # Aperio scan name {id}-Tri-IHC-PDL1-CD163-CD8, a PD-L1/CD163/CD8
+    # triplex. The "_IHC" filename only means *an* IHC
+    # slide. Scoring an ADEL model trained on HER2 membrane staining
+    # against triplex chromogens yields a number that looks like a result
+    # and measures nothing. The labels compound it: her2_score is
+    # {1: 2, 2: 6, 3: 53} with no class 0 at all, so a constant 3+
+    # prediction scores 86.9%.
+    #
+    # impress_her2_pcr is unaffected and stays: predicting pCR from a
+    # PD-L1/CD163/CD8 triplex is a coherent task, and its labels are
+    # 23/38 rather than degenerate.
+
+cish:
+  configs:
+    - !path datasets/cish_1_reference.yaml    # reference config — do not modify
+    - !path datasets/cish_2_client.yaml       # client config
+
+her2_ihc_40x:
+  configs:
+    - !path datasets/her2_ihc_40x_1_reference.yaml   # reference config — do not modify
+    - !path datasets/her2_ihc_40x_2_client.yaml      # client config
+
+ftu_256_mpp1_hpa:
+  configs:
+    - !path datasets/ftu_256_mpp1_hpa_1_reference.yaml       # reference config — do not modify
+    - !path datasets/ftu_256_mpp1_hpa_2_client.yaml          # client config
+
+her2match:
+  configs:
+    - !path datasets/her2match_1_reference.yaml   # reference config — do not modify
+    - !path datasets/her2match_2_client.yaml      # client config
+
+# The same 200 slides on two scanners, from TUM-HER2-TwoScans.
+her2_scanner_gt450:
+  configs:
+    - !path datasets/her2_scanner_gt450_1_reference.yaml   # reference config — do not modify
+    - !path datasets/her2_scanner_gt450_2_client.yaml      # client config
+
+her2_scanner_at2:
+  configs:
+    - !path datasets/her2_scanner_at2_1_reference.yaml     # reference config — do not modify
+    - !path datasets/her2_scanner_at2_2_client.yaml        # client config
+
+# deepliif_256_20X / deepliif_bc_256_20X below read DeepLIIF at the
+# reference resolution (0.5 mpp); the native-resolution (assumed
+# 0.25mpp/40x, 2x2-cropped) variants are not part of the benchmark.
+
+# A self-contained PointDetectionTask entry with its own train/val/test,
+# not an external test set of deepliif_256_20X. Its ground truth is click
+# points, never masks, and as an eval-only external test of a Ki-67
+# mask-trained CellViT head it could only yield a cross-marker number
+# whose class channels do not line up (see the reference config's
+# header). Test is the 20 consensus-annotated ROIs.
+pan_tumor_tlymph:
+  configs:
+    - !path datasets/pan_tumor_tlymph_1_reference.yaml   # reference config — do not modify
+    - !path datasets/pan_tumor_tlymph_2_client.yaml      # client config
+
+# Patherea: Ki-67 IHC cell detection and classification, 3 classes
+# (Ki-67+ tumour, Ki-67- tumour, other), 224 px patches from 29 breast
+# carcinomas and 40 neuroendocrine tumours. Test is the release's fold 1;
+# validation is carved per subset at case level. The first trainable
+# Ki-67 column that separates tumour from non-tumour cells. No external
+# test set.
+patherea:
+  configs:
+    - !path datasets/patherea_1_reference.yaml   # reference config — do not modify
+    - !path datasets/patherea_2_client.yaml      # client config
+
+# PRECISE, HMWCK-AMACR (IHC) half: 4-class tissue segmentation of
+# prostate needle biopsies, 25 patients. One patient-level
+# train/val/test split, 15 / 5 / 5 patients.
+precise_256_20X:
+  configs:
+    - !path datasets/precise_256_20X_1_reference.yaml   # reference config — do not modify
+    - !path datasets/precise_256_20X_2_client.yaml      # client config
+
+# LyNSeC 1's 379 frames are 4 cases and 3 markers with no per-frame case
+# or marker id, and a frame-level stratified split interleaves the
+# acquisition sequence completely (93% of test frames would be the
+# immediate neighbour of a training frame). The split is drawn on
+# contiguous blocks of that sequence, so no held-out frame borders a
+# training one. The 4 cases still appear in all three splits --
+# nothing in the distributed data can separate them -- so this column
+# measures generalisation to new fields of view within known cases, which
+# its page states.
+lynsec_256_20X:
+  configs:
+    - !path datasets/lynsec_256_20X_1_reference.yaml   # reference config — do not modify
+    - !path datasets/lynsec_256_20X_2_client.yaml      # client config
+
+deepliif_256_20X:
+  configs:
+    - !path datasets/deepliif_256_20X_1_reference.yaml   # reference config — do not modify
+    - !path datasets/deepliif_256_20X_2_client.yaml      # client config
+  external_test_dataset:                                 # breast-carcinoma / Ki-67 generalization check, same run
+    - deepliif_bc_256_20X
+    # Not pan_tumor_tlymph, a standalone point-detection entry (see its
+    # block above).
+
+deepliif_bc_256_20X:
+  configs:
+    - !path datasets/deepliif_bc_256_20X_1_reference.yaml   # reference config — do not modify
+    - !path datasets/deepliif_bc_256_20X_2_client.yaml      # client config
+
+lysto_256:
+  configs:
+    - !path datasets/lysto_256_1_reference.yaml   # reference config — do not modify
+    - !path datasets/lysto_256_2_client.yaml      # client config
+
+msk_lung_pdl1:
+  configs:
+    - !path datasets/msk_lung_pdl1_1_reference.yaml   # reference config — do not modify
+    - !path datasets/msk_lung_pdl1_2_client.yaml      # client config
+
+hancock:
+  configs:
+    - !path datasets/hancock_1_reference.yaml         # reference config — do not modify
+    - !path datasets/hancock_2_client.yaml            # client config
+
+
+
+# DLBCL-Morph's BCL2 TMA cores: BCL2 % positive by patient (WSI
+# regression, as msk_lung_pdl1), nested 5-fold, the folds stratified on
+# death x BCL2 bucket.
+dlbcl_bcl2:
+  configs:
+    - !path datasets/dlbcl_bcl2_1_reference.yaml      # reference config — do not modify
+    - !path datasets/dlbcl_bcl2_2_client.yaml         # client config
+
+impress_her2_pcr:
+  configs:
+    - !path datasets/impress_her2_pcr_1_reference.yaml  # reference config — do not modify
+    - !path datasets/impress_her2_pcr_2_client.yaml     # client config
+
+endonuke:
+  configs:
+    - !path datasets/endonuke_1_reference.yaml        # reference config — do not modify
+    - !path datasets/endonuke_2_client.yaml           # client config
+
+rumc_pdl1:
+  configs:
+    - !path datasets/rumc_pdl1_1_reference.yaml       # reference config — do not modify
+    - !path datasets/rumc_pdl1_2_client.yaml          # client config
+
+rumc_nuclei:
+  configs:
+    - !path datasets/rumc_nuclei_1_reference.yaml     # reference config — do not modify
+    - !path datasets/rumc_nuclei_2_client.yaml        # client config
+
+# ------------------------------------------------------------------------------
+# Models.
+# ------------------------------------------------------------------------------
+#
+# Each block names the model's client config. `leaderboard/registry.py` reads
+# the blocks into the model registry, `MODELS`, `tiny_backbone`, the test
+# fixture, excepted.
+
+genbio_pathfm:
+  configs:
+    - !path models/genbio_pathfm_client.yaml
+
+gigapath:
+  configs:
+    - !path models/gigapath_client.yaml
+
+gpfm:
+  configs:
+    - !path models/gpfm_client.yaml
+
+h0_mini:
+  configs:
+    - !path models/h0_mini_client.yaml
+
+hibou_l:
+  configs:
+    - !path models/hibou_l_client.yaml
+
+hoptimus0:
+  configs:
+    - !path models/hoptimus0_client.yaml
+
+hoptimus1:
+  # ViT-g/14 reg4, 40 blocks, 1536-d.
+  configs:
+    - !path models/hoptimus1_client.yaml
+
+kaiko_vit_b8:
+  configs:
+    - !path models/kaiko_vit_b8_client.yaml
+
+midnight:
+  configs:
+    - !path models/midnight_client.yaml
+
+pathryoshka_b:
+  # ViT-B/14 reg4, 12 blocks, 768-d.
+  configs:
+    - !path models/pathryoshka_b_client.yaml
+
+rudolfv2:
+  # ViT-g, 40 blocks, 1536-d, patch 8.
+  configs:
+    - !path models/rudolfv2_client.yaml
+
+phikon_v2:
+  configs:
+    - !path models/phikon_v2_client.yaml
+
+tiny_backbone:
+  configs:
+    - !path models/tiny_backbone_client.yaml
+
+uni:
+  configs:
+    - !path models/uni_client.yaml
+
+uni2h:
+  configs:
+    - !path models/uni2h_client.yaml
+
+virchow:
+  configs:
+    - !path models/virchow_client.yaml
+
+virchow2:
+  configs:
+    - !path models/virchow2_client.yaml
+
+
+conch_v1_5:
+  # ViT-L/16 trunk (24 blocks) and an attentional pooler.
+  configs:
+    - !path models/conch_v1_5_client.yaml
+
+stainnet_b:
+  configs:
+    - !path models/stainnet_b_client.yaml
+
+mettle:
+  # H-optimus-0's ViT-g/14 reg4 (40 blocks, 1536-d) plus a 1.6M-parameter
+  # CLS head.
+  configs:
+    - !path models/mettle_client.yaml
+
+omni_l:
+  # ViT-L/14 width and depth (24 blocks, 1024-d); its MoE tail (5 experts
+  # in the last 5 blocks, top-2) adds parameters (333M in all) but not
+  # depth, and only 2 of 5 experts run per token. Its 10 teacher tokens
+  # make 266 tokens per 224 px tile against a ViT-L's 257.
+  configs:
+    - !path models/omni_l_client.yaml
+
+squall:
+  # ViT-g/8, 40 blocks, 1536-d.
+  configs:
+    - !path models/squall_client.yaml
+
+nemo_open:
+  # UNI2-h fine-tuned as an RF-DETR cell detector's encoder: ViT-H/14,
+  # 24 blocks, 1536-d, 8 registers.
+  configs:
+    - !path models/nemo_open_client.yaml
+

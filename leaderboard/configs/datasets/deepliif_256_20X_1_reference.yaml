@@ -1,0 +1,178 @@
+# DeepLIIF-256-20X Dataset Configuration for Instance Segmentation
+# Dataset: DeepLIIF multi-organ set (IHC cell instance segmentation + classification)
+# Image size: 256x256 RGB tiles at assumed 0.5mpp (20x-equivalent). Each
+# 512x512 source frame is downsampled whole to a single 256x256 tile -- one
+# tile per source image -- by the preprocessing behind the
+# wearewaiv/deepliif_256_20X Hub mirror.
+# Model mode: online (OnlineModel) -- feature extraction made on-the-fly.
+#
+# VALIDATION RE-CARVED BY REGION. The authors' split is
+# frame-level random within shared WSI regions, not case-level -- no slide
+# or patient id is published anywhere -- and every one of their 20
+# validation regions also contributed training frames (77 of 91 val frames
+# shared a base source crop with a training frame), so the lr search and
+# the best-epoch restore selected on seen material. The split manifest
+# redraws the train/val boundary at source-region granularity, stratified
+# by organ and seeded:
+# 532 train / 134 val frames over 17 / 4 disjoint regions, from the same
+# 666. The committed data/in/deepliif_256_20X/splits.json is that manifest
+# (tests/datasets/test_split_disjointness.py pins the disjointness); the
+# Hub parquets' `usage` column still carries the authors' folders.
+#   test n train : 0 of 394 frames, 0 of 31 regions, before and after.
+# What is NOT fixed, and cannot be: the test regions are grid neighbours of
+# the training regions on what the region names indicate are the same two
+# slides, so this column measures generalisation to new fields of view
+# within known slides. Threshold calibration is off here (configured
+# fg/marker thresholds), so nothing else is fitted on val.
+#
+# Cohort-size note: the mirror holds 1,060 frames (575/91/394); upstream
+# reports 1,264 (575/91/598), so the mirrored TEST folder is 204 frames
+# short of the published one. Which 204 are absent is not recorded. Test is
+# region-disjoint either way, so this bounds precision, not validity.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.deepliif
+  type: DeepliifDataset
+
+  initial_transform: null
+  model_transform: null  # To be overridden in model client config.
+  final_transform: null
+
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# No dataset_features -- inline model, images are fed directly to the backbone.
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# CellViT-style head (NP/HV/NC branches, HV-guided watershed), chosen
+# over InstanceSegmentationTask in an A/B comparison.
+# InstanceSegmentationTask remains available as a selectable alternative --
+# override task.source/type to sepia.tasks.instance_segmentation /
+# InstanceSegmentationTask (+ head.nb_classes: 4 instead of nc_classes) in a
+# client config to use it.
+head:
+  # encoder_channels: to be overridden in model client config.
+  # decoder_channels: to be overridden in model client config.
+  nc_classes: 3  # background/negative/positive
+
+model:
+  source: sepia.model.online
+  type: OnlineModel
+  task: {}
+  backbone: {}  # Overridden by cli.
+
+task:
+  source: sepia.tasks.cellvit_instance_segmentation
+  type: CellViTInstanceSegmentationTask
+  target_size: [256, 256]
+  device: "cuda"  # To be overridden in model client config.
+  # Branch weights, chosen so the *effective* per-term weights match
+  # HoVer-Net's reference recipe exactly. Each branch weight multiplies an
+  # already-normalised inner loss, so the effective weights are:
+  #   np: 2.0 x (0.5 BCE + 0.5 Dice)          -> 1 BCE  + 1 Dice
+  #   hv: 1.0 x (MSE + hv_lambda_grad x grad) -> 1 MSE  + 2 grad
+  #   nc: 2.0 x (0.5 CE  + 0.5 Dice)          -> 1 CE   + 1 Dice
+  # The 0.5/0.5 pairs are hardcoded in CellViTInstanceSegmentationTask and
+  # `CombinedLoss` renormalises whatever it is given to sum to 1, so they
+  # cannot be changed from here -- writing [1.0, 1.0] there is a no-op.
+  # {np: 1.0, hv: 2.0, nc: 1.0} looks like the HoVer-Net recipe but makes
+  # the HV branch 4x heavier relative to NP/NC than the reference
+  # (0.5 BCE / 0.5 Dice, 2 MSE / 4 grad, 0.5 CE / 0.5 Dice).
+  loss_weights: {np: 2.0, hv: 1.0, nc: 2.0}
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.0003
+  weight_decay: 0.0
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 10
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 20
+  monitor_metric: mpq
+  monitor_mode: max

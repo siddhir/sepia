@@ -1,0 +1,27 @@
+# As in every client config: the data directory is `!output`, resolved
+# against OUTPUT_DIR (sepia.utils.resolve_output_dir), where `make setup` downloads it;
+# the manifest is a `!path` to the committed file in this clone.
+# tests/leaderboard/test_client_config_paths.py holds every config to both.
+dataset:
+  data_dir: !output datasets/precise_256_20X
+
+splits_provider:
+  path: !path ../../../data/in/precise_256_20X/splits.json
+
+extract:
+  num_workers: 8
+
+dataloader:
+  # Overridden to 16 on a benchmark run by the model client config, which merges
+  # after this file. Fork (no `multiprocessing_context: spawn`) and iid
+  # shuffling, as for cish and ftu_256_mpp1_hpa -- see the latter's client
+  # config for the measured reasons.
+  num_workers: 8
+  pin_memory: false
+  patient_aware_sampling: false
+
+runner:
+  save_checkpoint: true
+  # The benchmark-wide floor of 3 seeds: 3 online models on the one
+  # split, as cish (~50k steps with the lr search).
+  n_models_per_split: 3

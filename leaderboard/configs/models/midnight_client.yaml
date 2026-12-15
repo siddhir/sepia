@@ -1,0 +1,64 @@
+device: &device "cuda"  # Modify device here.
+
+dataset:
+  model_transform:
+    source: sepia.transforms.base
+    type: Compose
+    transforms:
+      # ResizeToPatchGrid, optimal_size 224. Tiles smaller than
+      # optimal_size run at native scale (snapped down to the patch grid);
+      # larger ones are capped to optimal_size, which leaderboard/benchmark.py
+      # sets to the dataset's tile_target_size. Probed: forwards OK at every
+      # snapped size this can produce.
+      - source: sepia.transforms.structural
+        type: ResizeToPatchGrid
+        patch_size: 14
+        optimal_size: 224
+      - source: sepia.transforms.photometric
+        type: Normalize
+        mean: [ 0.5, 0.5, 0.5 ]
+        std: [ 0.5, 0.5, 0.5 ]
+
+storage:
+  source: sepia.storage.hdf5
+  type: HDF5FeaturesStorage
+  path: ""
+  mode: "a"
+  compression: gzip
+  compression_opts: 4
+
+extract:
+  device: *device
+  batch_size: 32
+  num_workers: 16
+  # concat, not cls: kaiko-ai's own Midnight model card and usage example
+  # (HF hub: kaiko-ai/midnight) build the tile embedding by concatenating
+  # the class token with the mean-pooled patch tokens, not CLS alone.
+  # HFViT.embedding implements this mode (leaderboard/models/backbone.py).
+  extract_mode: "concat"  # "cls" → 1536-d | "concat" → 3072-d
+  resume_mode: "resume"  # "resume" | "skip" | "overwrite"
+
+head:
+  # in_features feeds the tile-classification MLPHead and must track
+  # extract_mode (3072 for concat, 1536 for cls). The dense path's ViTAdapter
+  # takes the RAW per-token width (1536) from the backbone (`dense_dim`),
+  # whatever extract_mode says.
+  in_features: 3072  # concat (CLS + mean-patch) — 1536 if extract_mode is "cls".
+  layer_indices: [ 9, 19, 29, 39 ]         # ViT Adapter.
+  encoder_channels: [ 96, 192, 384, 768 ]  # UNet decoder.
+  decoder_channels: [ 192, 384, 768 ]      # UNet decoder.
+
+task:
+  device: *device
+
+dataloader:
+  pin_memory: true
+  num_workers: 16
+
+benchmark_logger:
+  experiment_name: "benchmark"
+  output_dir: ""
+
+runner:
+  device: *device
+  verbose: true

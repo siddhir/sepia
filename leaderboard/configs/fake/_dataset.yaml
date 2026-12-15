@@ -1,0 +1,25 @@
+# The dataset side of every synthetic run (master_fake.yaml, written
+# by build_master_fake.py after each dataset's own layers, before
+# fake/<dataset>_fake.yaml). Never part of a real run: its numbers
+# measure nothing, the run shows that the pipeline works.
+#
+# Every split subsampled (uniformly, seed 42) to at most 64 train, 16
+# validation and 16 test samples, which also shortens extraction,
+# since the extraction dataloader is built from `dataset_benchmark`;
+# three epochs, one head per split. Not on the offline external test
+# sets, whose features are scored on all their samples
+# (`offline_external_test_sets` in build_master_fake.py).
+
+dataset_benchmark:
+  transform:
+    source: sepia.splits.transform
+    type: SubsampleSplitUniform
+    seed: 42
+    max_samples:
+      train: 64
+      val: 16
+      test: 16
+runner:
+  max_epochs: 3
+  early_stopping_patience: 2
+  n_models_per_split: 1

@@ -1,0 +1,194 @@
+# MSK Lung PD-L1 Dataset Configuration for WSI TPS Regression (MIL)
+# Dataset: slide-level PD-L1 Tumor Proportion Score (TPS, continuous
+# 0-100) on NSCLC IHC whole-slide images.
+# Tile size: 256x256 RGB at 0.5 um/px  |  155 slides, 112,076 tiles.
+#
+# Source: Synapse syn26642505 -- preprocessed and published at
+# wearewaiv/msk_lung_pdl1.
+#
+# Splits: nested cross-validation, as adel and impress_her2_pcr. The 155
+# slides (one per patient) are split into 5 folds of 31 stratified on
+# TPS bucket 0 / 1-49 / 50-100 (data/in/msk_lung_pdl1/splits_nested.json,
+# built by scripts/build_nested_splits.py). Each fold is the test set
+# once; inside the other four, each is the validation set once, so every
+# slide is tested exactly once. Each outer fold runs its own lr search, on
+# all four of its inner folds (best mean validation score wins).
+# splits.json, an 80/20 split stratified on a response label the
+# published dataset does not carry, is not used.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+max_tiles: &max_tiles 1000
+
+dataset:
+  source: sepia.datasets.msk_lung_pdl1
+  type: MskLungPdl1Dataset
+
+  metadata_name: "metadata.csv"
+
+  # Transforms.
+  #
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   (resize, padding…) applied before model_transform. Defined here for
+  #   feature extraction only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing
+  #   (Permute). Defined here for feature extraction only; overwritten by
+  #   the Runner at benchmark time. No label_processor -- the target is a
+  #   plain continuous TPS, so no LabelEncoderTransform (unlike the
+  #   categorical adel/her2match configs).
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [256, 256]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+folds_provider:
+  source: sepia.splits.provider
+  type: JsonFoldProvider
+  key_path: ["k_folds", "folds"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: KFoldBenchmarkDataset
+  dataset: {}
+  folds: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# ABMIL head for slide-level regression.
+# No nb_classes here: WSIRegressionTask.build_head forces 1 (single raw
+# scalar output, no activation).
+head:
+  # in_features: to be overridden in model client config.
+  hidden_features: 256
+  dropout: 0.5
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  # % positivity and lymphocyte counts are bounded below by zero, so
+  # a negative prediction is not a near miss but an invalid output.
+  # softplus is applied in compute_loss as well as postprocess, so
+  # the head is trained in the bounded space -- clamping only at
+  # evaluation would flatter mae without the model being better.
+  output_activation: "softplus"
+  source: sepia.tasks.wsi_regression
+  type: WSIRegressionTask
+  max_tiles: *max_tiles
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.00005
+  weight_decay: 0.001
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.001]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  # Copied from adel. Training stops at whichever limit is hit first: with
+  # 93 train slides per fold at batch_size 8 (12 steps/epoch),
+  # max_epochs 300 binds at ~3600 steps, before nb_steps.
+  max_epochs: 300
+  nb_steps: 4800
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 30
+  n_models_per_split: 3
+  # Regression: raw loss is not interpretable, and MSE-vs-MAE early
+  # stopping on 31 val slides is steadier than a rank correlation.
+  # The leaderboard's *ranking* metric is spearman instead -- declared in
+  # leaderboard/ranking.py's _PRIMARY_METRIC_OVERRIDES, same mechanism
+  # lysto_256 uses. Training/early stopping is untouched by that.
+  monitor_metric: "mae"
+  monitor_mode: "min"

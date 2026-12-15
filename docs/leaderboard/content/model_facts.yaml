@@ -1,0 +1,539 @@
+# Model facts used for the board and the documentation.
+#
+# `access` is how the weights are obtained: public (no gate), gated (after
+# the provider's access request on the Hub) or internal (private weights).
+# docs/leaderboard/metadata.py:model_access reads it for the board and the
+# README, and .github/scripts/changed_models.py for the new-model workflow.
+# It is the board's word, not the Hub's gate: hoptimus0 is public here and
+# gated on the Hub.
+#
+# `method` is the pre-training objective as the model's paper or card names
+# it (`method_evidence`: the quoted words and their source), `not stated`
+# where the source names none. docs/hooks.py shows it on the Models page.
+
+models:
+  uni:
+    display_name: UNI
+    access: gated
+    organisation: Mahmood Lab, Harvard Medical School / Brigham and Women's Hospital
+    architecture: ViT-L/16
+    method: DINOv2
+    method_evidence:
+      quote: 'DINOv2 SSL recipe with the following losses'
+      source: https://huggingface.co/MahmoodLab/UNI
+    params_m: 307
+    pretraining_corpus: 'Mass-100K: 100,130,900 tiles (75.8M at 256px + 24.3M at 512px, 20x) from 100,402
+      WSIs (MGH/BWH + GTEx)'
+    stain: H&E
+    evidence: 75,832,905 [256×256] and 24,297,995 [512×512] histology images at 20× resolution, sampled
+      from 100,402 H&E WSIs (100,130,900 images in total)
+    sources:
+    - https://huggingface.co/MahmoodLab/UNI
+    - https://arxiv.org/abs/2308.15474
+    paper: https://www.nature.com/articles/s41591-024-02857-3
+    model_card: https://huggingface.co/MahmoodLab/UNI
+    base_model: null
+    base_model_stain: null
+  uni2h:
+    display_name: UNI2-h
+    access: gated
+    organisation: Mahmood Lab, Harvard Medical School / Brigham and Women's Hospital
+    architecture: ViT-H/14
+    method: DINOv2
+    method_evidence:
+      quote: 'Training objective: DINOv2 SSL recipe with the following losses'
+      source: https://huggingface.co/MahmoodLab/UNI2-h
+    architecture_details: "custom; embed 1536, 24 heads, SwiGLU FFN, 8 registers"
+    params_m: 681
+    pretraining_corpus: '>200M tiles from >300k H&E and IHC WSIs, Mass General Brigham'
+    stain: H&E+IHC
+    evidence: Over 200 million image tiles sampled from over 300k H&E and IHC slides sourced from Mass
+      General Brigham
+    sources:
+    - https://huggingface.co/MahmoodLab/UNI2-h
+    - https://huggingface.co/MahmoodLab/UNI
+    paper: https://www.nature.com/articles/s41591-024-02857-3
+    model_card: https://huggingface.co/MahmoodLab/UNI2-h
+    base_model: null
+    base_model_stain: null
+    notes: No dedicated UNI2 paper; the card points at the UNI paper and a LinkedIn announcement (https://www.linkedin.com/pulse/announcing-uni-2-tong-ding-mfk9e/).
+  virchow:
+    display_name: Virchow
+    access: gated
+    organisation: Paige AI + Microsoft Research
+    architecture: ViT-H/14
+    method: DINOv2
+    method_evidence:
+      quote: 'Objective: DINOv2'
+      source: https://huggingface.co/paige-ai/Virchow
+    architecture_details: "32 layers, embed 1280, 16 heads, SwiGLU, LayerScale"
+    params_m: 632
+    pretraining_corpus: 1.5M WSIs from Memorial Sloan Kettering Cancer Center, tiles at 0.5 mpp (20x)
+    stain: H&E
+    evidence: trained on 1.5 million hematoxylin and eosin stained whole slide images from diverse tissue
+      and specimen types
+    sources:
+    - https://arxiv.org/abs/2309.07778
+    - https://huggingface.co/paige-ai/Virchow
+    paper: https://www.nature.com/articles/s41591-024-03141-0
+    model_card: https://huggingface.co/paige-ai/Virchow
+    base_model: null
+    base_model_stain: null
+    notes: The model card itself does not name the stain; the paper abstract does.
+  virchow2:
+    display_name: Virchow2
+    access: gated
+    organisation: Paige AI + Microsoft Research
+    architecture: ViT-H/14
+    method: DINOv2
+    method_evidence:
+      quote: 'Objective: Modified DINOv2'
+      source: https://huggingface.co/paige-ai/Virchow2
+    architecture_details: "4 registers (32 layers, embed 1280, 16 heads, SwiGLU)"
+    params_m: 632
+    pretraining_corpus: 3.1M biopsy and resection WSIs from 225,401 patients (MSKCC + ~15% of WSIs from
+      other institutions worldwide), ~2B tiles at 5x/10x/20x/40x
+    stain: H&E+IHC
+    evidence: both hematxylin and eosin (H&E) and immunohistochemical (IHC) staining
+    sources:
+    - https://arxiv.org/html/2408.00738
+    - https://arxiv.org/abs/2408.00738
+    - https://huggingface.co/paige-ai/Virchow2
+    paper: https://arxiv.org/abs/2408.00738
+    model_card: https://huggingface.co/paige-ai/Virchow2
+    base_model: null
+    base_model_stain: null
+    notes: 'Abstract: ''3.1 million histopathology whole slide images, with diverse tissues, originating
+      institutions, and stains''. Figure 3 of the paper shows H&E as the majority, IHC a minority; exact
+      split not given.'
+  gigapath:
+    display_name: Prov-GigaPath
+    access: public
+    organisation: Microsoft Research + Providence Health
+    architecture: ViT-g/14
+    method: DINOv2
+    method_evidence:
+      quote: 'The tile encoder is pretrained using DINOv2, the state-of-the-art image self-supervised learning framework.'
+      source: https://www.nature.com/articles/s41586-024-07441-w
+    architecture_details: "tile encoder"
+    params_m: 1100
+    pretraining_corpus: 'Prov-Path: 1,384,860,229 tiles (256px, 20x) from 171,189 WSIs, >30,000 patients,
+      31 tissue types, 28 cancer centres'
+    stain: H&E+IHC
+    evidence: Prov-Path contains 1,384,860,229 image tiles from 171,189 haematoxylin and eosin (H&E)-stained
+      and immunohistochemistry pathology slides, which originated from biopsies and resections in more
+      than 30,000 patients, covering 31 major tissue types.
+    sources:
+    - https://www.nature.com/articles/s41586-024-07441-w
+    - https://huggingface.co/prov-gigapath/prov-gigapath
+    paper: https://www.nature.com/articles/s41586-024-07441-w
+    model_card: https://huggingface.co/prov-gigapath/prov-gigapath
+    base_model: null
+    base_model_stain: null
+    notes: H&E/IHC split not given. Parameter count from histoboard (paper only says 'ViT model architecture
+      with standard DINOv2 settings').
+  hoptimus0:
+    display_name: H-optimus-0
+    access: public
+    organisation: Bioptimus
+    architecture: ViT-g/14
+    method: DINOv2
+    method_evidence:
+      quote: 'We train a vision transformer [Dosovitskiy et al., 2021] using a self-supervised learning framework base on [Zhou et al., 2023, Oquab et al., 2024].'
+      source: https://github.com/bioptimus/releases/tree/main/models/h-optimus/v0
+      note: 'The release notes name the method by citation only: Oquab et al., 2024 is the DINOv2 paper.'
+    architecture_details: "4 registers"
+    params_m: 1100
+    pretraining_corpus: '>500,000 H&E WSIs (proprietary); tiles at 0.5 mpp'
+    stain: H&E
+    evidence: more than 500,000 H&E stained whole slide histology images
+    sources:
+    - https://huggingface.co/bioptimus/H-optimus-0
+    paper: null
+    model_card: https://huggingface.co/bioptimus/H-optimus-0
+    base_model: null
+    base_model_stain: null
+    notes: No paper; release notes at https://github.com/bioptimus/releases/tree/main/models/h-optimus/v0.
+  hoptimus1:
+    display_name: H-optimus-1
+    access: gated  # manual gate, institutional e-mail per user
+    organisation: Bioptimus
+    architecture: ViT-g/14
+    method: not stated
+    method_evidence:
+      quote: 'trained with self-supervised learning on an extensive proprietary dataset'
+      source: https://huggingface.co/bioptimus/H-optimus-1
+      note: 'The card names no method; the abstract (Cancer Research 86(8_Suppl), LB174) could not be read.'
+    architecture_details: "4 registers (DINOv2); as H-optimus-0, per the card's 1536-d output and loading code"
+    params_m: 1100
+    pretraining_corpus: '>1M slides from >800k patients (proprietary); tiles at 0.5 mpp'
+    stain: H&E
+    evidence: card says "billions of histology images sampled from over 1 million slides" and "more than 800,000 patients"; stains not stated, H&E assumed as for H-optimus-0
+    sources:
+    - https://huggingface.co/bioptimus/H-optimus-1
+    paper: https://doi.org/10.1158/1538-7445.AM2026-LB174
+    model_card: https://huggingface.co/bioptimus/H-optimus-1
+    base_model: null
+    base_model_stain: null
+    notes: CC BY-NC-ND 4.0; manual gate (institutional e-mail per user).
+  mettle:
+    display_name: Mettle (H-optimus-0 scanner-robust fine-tune)
+    access: public  # public, non-commercial (CC BY-NC-ND 4.0)
+    organisation: Slideflow Labs
+    architecture: ViT-g/14
+    method: not stated
+    method_evidence:
+      quote: 'derived from H-optimus-0'
+      source: https://huggingface.co/slideflow-labs/Mettle
+      note: 'The card names the parent and the architecture (ViT-g/14, DINOv2 reg4), not how the backbone or the head was trained; no paper yet.'
+    architecture_details: "4 registers (H-optimus-0's DINOv2 ViT) plus a CLS refinement head (16 rank-8 atoms, hidden 256)"
+    params_m: 1100
+    pretraining_corpus: 'Base: H-optimus-0 (>500,000 H&E WSIs). Fine-tune for consistency across scanners and staining: data not stated on the card'
+    stain: H&E
+    evidence: 'card: "derived from H-optimus-0. It is designed to improve representation consistency across slide scanners and staining variation". The fine-tuning data is not stated, so the stain is the base''s (H-optimus-0: H&E only).'
+    sources:
+    - https://huggingface.co/slideflow-labs/Mettle
+    - https://huggingface.co/bioptimus/H-optimus-0
+    paper: null
+    model_card: https://huggingface.co/slideflow-labs/Mettle
+    base_model: hoptimus0
+    base_model_stain: H&E
+    notes: 'CC BY-NC-ND 4.0, "prerelease"; no paper yet ("An arXiv preprint is forthcoming"). params_m is the base''s ~1.1B; the head adds 1.6M. The benchmark scores the headed CLS (1536-d), the card''s "compatibility" output; the card''s own benchmarks use headed CLS + mean patch (3072-d).'
+  h0_mini:
+    display_name: H0-mini
+    access: public
+    organisation: Bioptimus + Owkin
+    architecture: ViT-B/14
+    method: distillation
+    method_evidence:
+      quote: 'distilled from H-optimus-0 [1] (ViT-g/14) with DINOv2 [2] self-supervised distillation method'
+      source: https://huggingface.co/bioptimus/H0-mini
+    architecture_details: "teacher H-optimus-0; DINOv2 + iBOT losses"
+    params_m: 85.7
+    pretraining_corpus: 43M tiles (224px, 20x) from 6,093 TCGA slides covering 16 cancer sites (distillation
+      set); teacher H-optimus-0
+    stain: H&E
+    evidence: 'card: the model is a Vision Transformer Base/14 distilled from H-optimus-0 on a set of 43 million histology tiles extracted from 6,093 histology slides of TCGA.'
+    sources:
+    - https://arxiv.org/html/2501.16239
+    - https://huggingface.co/bioptimus/H0-mini
+    paper: https://arxiv.org/abs/2501.16239
+    model_card: https://huggingface.co/bioptimus/H0-mini
+    base_model: hoptimus0
+    base_model_stain: H&E
+    notes: 6,093 H&E TCGA slides used for the distillation.
+  midnight:
+    display_name: Midnight-12k
+    access: public
+    organisation: kaiko.ai
+    architecture: ViT-g/14
+    method: DINOv2
+    method_evidence:
+      quote: 'We propose a refined self-supervised training framework based on DINOv2'
+      source: https://huggingface.co/kaiko-ai/midnight
+    architecture_details: "518px position grid"
+    params_m: 1100
+    pretraining_corpus: 12k TCGA FFPE WSIs from 32 cancer types; 384M tiles drawn over 1M iterations
+    stain: H&E
+    evidence: 'card: Trained exclusively on the publicly available TCGA dataset (12k WSIs).'
+    sources:
+    - https://arxiv.org/html/2504.05186
+    - https://huggingface.co/kaiko-ai/midnight
+    - https://arxiv.org/html/2404.15217
+    paper: https://arxiv.org/abs/2504.05186
+    model_card: https://huggingface.co/kaiko-ai/midnight
+    base_model: null
+    base_model_stain: null
+    notes: TCGA-12k is H&E
+  kaiko_vit_b8:
+    display_name: Kaiko ViT-B/8
+    access: public
+    organisation: kaiko.ai
+    architecture: ViT-B/8
+    method: DINO
+    method_evidence:
+      quote: 'DINO ViT-B8 (ours)'
+      source: https://arxiv.org/abs/2404.15217
+      note: 'Table I; Section II-A adds: for ViT-B8, the original config from the DINO repository specified 176 GPUs. The card names no method.'
+    params_m: 86
+    pretraining_corpus: ~29k open-access TCGA FFPE + flash-frozen diagnostic slides, 32 cancer types;
+      ~1e8 distinct patches via online patching
+    stain: H&E
+    evidence: approximately 29k hematoxylin and eosin (H&E) stained tissue slides from 32 cancer types
+    sources:
+    - https://arxiv.org/html/2404.15217
+    - https://huggingface.co/1aurent/vit_base_patch8_224.kaiko_ai_towards_large_pathology_fms
+    paper: https://arxiv.org/abs/2404.15217
+    model_card: https://huggingface.co/1aurent/vit_base_patch8_224.kaiko_ai_towards_large_pathology_fms
+    base_model: null
+    base_model_stain: null
+    notes: 'Original weights: https://github.com/kaiko-ai/towards_large_pathology_fms/releases/tag/0.0.1;
+      the 1aurent repo is a timm mirror.'
+  phikon_v2:
+    display_name: Phikon-v2
+    access: public
+    organisation: Owkin
+    architecture: ViT-L/16
+    method: DINOv2
+    method_evidence:
+      quote: 'Phikon-v2 is a Vision Transformer Large pre-trained with Dinov2 self-supervised method'
+      source: https://huggingface.co/owkin/phikon-v2
+    params_m: 307
+    pretraining_corpus: 'PANCAN-XL: 456,060,584 tiles (224px, 20x) from 58,359 WSIs (~60k) across 132
+      public cohorts (TCGA 29,502; GTEx 13,302; CPTAC 6,193; ...) + 4 internal datasets'
+    stain: H&E
+    evidence: 456,060,584 [224×224] histology images at 20× resolution, sampled from 60k H&E WSIs
+    sources:
+    - https://huggingface.co/owkin/phikon-v2
+    - https://arxiv.org/html/2409.09173
+    paper: https://arxiv.org/abs/2409.09173
+    model_card: https://huggingface.co/owkin/phikon-v2
+    base_model: null
+    base_model_stain: null
+  hibou_l:
+    display_name: Hibou-L
+    access: gated
+    organisation: HistAI
+    architecture: ViT-L/14
+    method: DINOv2
+    method_evidence:
+      quote: 'pretrained on a 1.2B image private dataset using DINOv2 framework.'
+      source: https://huggingface.co/histai/hibou-L
+    architecture_details: "registers"
+    params_m: 307
+    pretraining_corpus: 1,138,905 WSIs (936,441 H&E + 202,464 non-H&E) from 306,400 cases, plus 2,676
+      cytology slides; 1.2B clean patches used for Hibou-L
+    stain: H&E+IHC
+    evidence: 936,441 H&E and 202,464 non-H&E stained slides sourced from 306,400 unique cases
+    sources:
+    - https://arxiv.org/html/2406.05074
+    - https://huggingface.co/histai/hibou-L
+    paper: https://arxiv.org/abs/2406.05074
+    model_card: https://huggingface.co/histai/hibou-L
+    base_model: null
+    base_model_stain: null
+  gpfm:
+    display_name: GPFM
+    access: public
+    organisation: HKUST (SmartLab)
+    architecture: ViT-L/14
+    method: distillation
+    method_evidence:
+      quote: 'we propose a unified knowledge distillation framework consisting of both expert and self-knowledge distillation'
+      source: https://arxiv.org/abs/2407.18449
+    architecture_details: "experts UNI, Phikon, CONCH, plus self-distillation (DINOv2 configuration)"
+    params_m: 303
+    pretraining_corpus: 190,212,668 patches from 72,280 public WSIs, 34 tissue types, 33 public datasets
+      (TCGA, CPTAC, CAMELYON16/17, PANDA, BRACS, UBC-OCEAN, IMP-CRS-2024, EBRAINS, NCT-CRC-HE-100K,
+      BACH, BreakHis, UniToPatho, CRC-MSI, ...)
+    stain: H&E
+    evidence: Methods 4.1 and Table 49 enumerate 33 public pretraining sources; Table 52 reports downstream evaluations separately, with HANCOCK listed among downstream tasks rather than the pretraining sources.
+    sources:
+    - https://arxiv.org/abs/2407.18449v3
+    - https://huggingface.co/majiabo/GPFM
+    paper: https://www.nature.com/articles/s41551-025-01488-4
+    model_card: https://huggingface.co/majiabo/GPFM
+    base_model: null
+    base_model_stain: null
+    notes: 'The paper describes 33 pretraining sources; HANCOCK is absent from that inventory and appears only in downstream evaluation. The paper does not establish pretraining overlap with Sepia''s HANCOCK cohort. Architecture/params from the card (''vit_large_patch14_dinov2'') and histoboard.'
+  genbio_pathfm:
+    display_name: GenBio-PathFM
+    access: public
+    organisation: GenBio AI
+    architecture: ViT-g/16
+    method: JEDI (JEPA + DINO)
+    method_evidence:
+      quote: 'a novel dual-stage learning strategy which we term JEDI (JEPA + DINO)'
+      source: https://huggingface.co/genbio-ai/genbio-pathfm
+    architecture_details: "DINOv3-based, 40 blocks, embed 1536, 24 heads"
+    params_m: 1100
+    pretraining_corpus: "~177k public WSIs from four open-access sources: HistAI 112k (about 92.4k H&E and 20.3k IHC), TCGA 32k, GTEx 25k, REG challenge 8k; ~400M tiles (paper, Tables B8 and B12)"
+    stain: H&E+IHC
+    evidence: "paper, Tables B11 and B12: HistAI enters the sampling as two sources, HistAI H&E (92,429 WSIs over the tissue table) and HistAI IHC (20,264 WSIs), the IHC source drawn with probability 0.12 at 5 to 20x and 0.03 at 40x"
+    sources:
+    - https://www.biorxiv.org/content/10.64898/2026.03.17.712534v1.full
+    - https://huggingface.co/genbio-ai/genbio-pathfm
+    - https://github.com/genbio-ai/genbio-pathfm
+    - https://github.com/HistAI/HISTAI
+    paper: https://www.biorxiv.org/content/10.64898/2026.03.17.712534v1
+    model_card: https://huggingface.co/genbio-ai/genbio-pathfm
+    base_model: null
+    base_model_stain: null
+    notes: "The main text names no stain; the appendix tables do (B11, B12). TCGA, GTEx and REG are H&E collections, so the IHC slides are HistAI's (its own release lists 16,920 IHC and 3,345 other among 112,801 slides; the paper's table counts 20,264 under IHC). Patch size 16 from histoboard."
+  conch_v1_5:
+    display_name: CONCH v1.5
+    access: gated
+    organisation: Mahmood Lab, Harvard Medical School / Brigham and Women's Hospital
+    architecture: ViT-L/16
+    method: CoCa
+    method_evidence:
+      quote: 'trained with 1.26 million image-caption pairs using the CoCa training objective for 20 epochs'
+      source: https://arxiv.org/abs/2411.19666
+    architecture_details: "vision tower"
+    params_m: 307
+    pretraining_corpus: 1.26M histology image-caption pairs, CoCa objective, 20 epochs (extension of CONCH's
+      1.17M PMC-OA pairs)
+    stain: H&E+IHC
+    evidence: Confirmed by the Waiv team.
+    sources:
+    - https://arxiv.org/html/2411.19666
+    - https://huggingface.co/MahmoodLab/CONCH
+    - https://huggingface.co/MahmoodLab/TITAN
+    paper: https://www.nature.com/articles/s41591-025-03982-3
+    model_card: https://huggingface.co/MahmoodLab/TITAN
+    base_model: null
+    base_model_stain: null
+    notes: 'CONCH v1 card corroborates the lineage: ''Images include H&E, IHC, and special stains.'' The
+      CONCH paper notes PMC-Path ''contains a significant number of pairs that refer to ... non-H&E stains
+      (such as IHC, Masson''s trichrome, Congo red, etc.)'' and that the human-only (not H&E-only) filtered
+      set was the one released. TITAN itself (not this encoder) is trained on Mass-340K, ''90% hematoxylin
+      and eosin (H&E) stained slides and 10% immunohistochemistry (IHC) slides''.'
+  stainnet_b:
+    display_name: StainNet-Base
+    access: public
+    organisation: Tsinghua Shenzhen International Graduate School / CityU (Dongguan) / Nantong University
+      (HF user JWonderLand)
+    architecture: ViT-B/16
+    method: DINO
+    method_evidence:
+      quote: 'with DINO [1] self-supervised pre-training on 1,418,938 patch images'
+      source: https://huggingface.co/JWonderLand/StainNet-Base
+    params_m: 85.8
+    pretraining_corpus: 1,418,938 patches from 20,231 IHC and special-stain WSIs in the public HISTAI
+      database
+    stain: IHC
+    evidence: 1,418,938 patch images from 20,231 immunohistochemistry and special stain whole slide images
+      (WSIs)
+    sources:
+    - https://huggingface.co/JWonderLand/StainNet-Base
+    - https://arxiv.org/html/2512.10326
+    paper: https://arxiv.org/abs/2512.10326
+    model_card: https://huggingface.co/JWonderLand/StainNet-Base
+    base_model: null
+    base_model_stain: null
+    notes: Trained on IHC and special-stain whole-slide images; no H&E evidence is listed.
+  pathryoshka_b:
+    display_name: Pathryoshka-B
+    access: gated
+    organisation: Technical University of Munich (Schüffler Lab, AI for Pathology)
+    architecture: ViT-B/14
+    method: distillation
+    method_evidence:
+      quote: 'Pathryoshka-B is a pathology foundation model distilled from three teacher models: UNI2-h, H-Optimus-1, and Virchow2.'
+      source: https://huggingface.co/SchuefflerLab/Pathryoshka-B
+    architecture_details: "4 registers; teachers UNI2-h, H-optimus-1, Virchow2 (RADIO-style), nested/Matryoshka embeddings"
+    params_m: 86
+    pretraining_corpus: 243M tiles from 158,233 H&E WSIs (internal), 10x/20x/40x; teachers UNI2-h, H-Optimus-1,
+      Virchow2
+    stain: H&E
+    evidence: 243 million image tiles extracted from 158,233 H&E-stained images across all organs
+    sources:
+    - https://arxiv.org/html/2511.23204
+    - https://huggingface.co/SchuefflerLab/Pathryoshka-B
+    paper: https://arxiv.org/abs/2511.23204
+    model_card: https://huggingface.co/SchuefflerLab/Pathryoshka-B
+    base_model: null
+    base_model_stain: null
+    notes: 'Card: ''Internal dataset of 243M tiles sampled from H&E whole slide images''. Two of the three
+      teachers (UNI2-h, Virchow2) were themselves trained on H&E+IHC, but the distillation data is H&E.'
+  nemo_open:
+    display_name: Nemo-Open
+    access: gated
+    organisation: Octopath AI
+    architecture: ViT-H/14
+    method: not stated
+    method_evidence:
+      quote: '"model_type": "rf-detr"'
+      source: https://huggingface.co/octopath-ai/Nemo-Open/blob/main/config.json
+      note: 'The card covers inference only and names no training method. The config names the detector (RF-DETR 2XLarge); the checkpoint''s model_config shows the encoder fully fine-tuned (freeze_encoder and backbone_lora False) from UNI2-h (DINOv2).'
+    architecture_details: "UNI2-h's (embed 1536, 24 heads, SwiGLU FFN, 8 registers), the encoder of an RF-DETR 2XLarge cell detector"
+    params_m: 681
+    pretraining_corpus: 'Base: UNI2-h (>200M tiles from >300k H&E and IHC WSIs). Fine-tune: supervised IHC cell
+      detection, 8 cell classes; octopath.ai/nemo states 2.3M annotated cells, no slide count'
+    stain: H&E+IHC
+    evidence: 'octopath.ai/nemo: "an immunohistochemistry foundation model" that "reads the stain, not the marker"
+      (Ki67, PD-L1, HER2, ER/PR products). The model card names no stain; the base (UNI2-h) is H&E+IHC.'
+    sources:
+    - https://huggingface.co/octopath-ai/Nemo-Open
+    - https://www.octopath.ai/nemo
+    - https://huggingface.co/MahmoodLab/UNI2-h
+    paper: null
+    model_card: https://huggingface.co/octopath-ai/Nemo-Open
+    base_model: uni2h
+    base_model_stain: H&E+IHC
+    notes: 'CC BY-NC-ND 4.0, gated with automatic approval. The card covers inference only; the base, the
+      cell classes and the architecture are read from the repo''s config.json, run_rfdetr.py and
+      best_ema.pth (every encoder weight fine-tuned from UNI2-h, 4.9% relative L2 change). The benchmark scores
+      the encoder''s CLS, which the detector never read: it took the patch tokens of blocks 5, 11, 17 and 23.
+      Octopath validates Nemo on EndoNuke, the benchmark''s endonuke cohort; whether EndoNuke was in its
+      training data is not stated.'
+  omni_l:
+    display_name: OMNI-L
+    access: public  # public, non-commercial (CC BY-NC 4.0)
+    organisation: Boutaj et al. (NeurIPS 2026)
+    architecture: ViT-L/14
+    method: distillation
+    method_evidence:
+      quote: 'OMNI-L is a 330M-parameter pathology vision encoder distilled from 10 state-of-the-art pathology foundation models at once.'
+      source: https://huggingface.co/sofieneb/omni-large
+    architecture_details: "a mixture-of-experts tail (last 5 of 24 blocks, 5 experts, top-2) and 10 teacher tokens in place of a CLS"
+    params_m: 330
+    pretraining_corpus: '10M tiles from 10k TCGA WSIs, distilled from 10 teachers: H-optimus-1, Virchow2, UNI2-h, Prov-GigaPath, Kaiko ViT-B/8, CONCH v1.5, Hibou-L, H0-mini, KEEP, DINOv3 ViT-L/16'
+    stain: H&E
+    evidence: 'card: "Trained on 10M tiles from 10k TCGA whole-slide images". The stain is not stated; TCGA slides are H&E.'
+    sources:
+    - https://huggingface.co/sofieneb/omni-large
+    - https://sofiene-boutaj.github.io/omni/
+    paper: https://arxiv.org/abs/2610.12574
+    model_card: https://huggingface.co/sofieneb/omni-large
+    base_model: null
+    base_model_stain: null
+    notes: 'CC BY-NC 4.0. Boutaj et al., Scaling Multi-Teacher Distillation for Digital Pathology, NeurIPS 2026. 330M is the card''s figure (332.6M counted from the checkpoint, every expert included; 2 of 5 run per token). Several teachers (UNI2-h, Virchow2, Prov-GigaPath, Hibou-L) were trained on H&E+IHC, but the distillation data is TCGA. The benchmark scores the card''s embedding, the mean of the 10 teacher tokens.'
+  rudolfv2:
+    display_name: RudolfV-2
+    access: gated
+    organisation: Aignostics
+    architecture: ViT-g/8
+    method: DINOv2
+    method_evidence:
+      quote: 'Our RudolfV2 training framework builds on an extended RudolfV [19] and Atlas [3] approach, with parts based on DINOv2 [62] and selective improvements from DINOv3 [73].'
+      source: https://cdn.prod.website-files.com/67adb01f31489469b513304a/6a74e2f9f1d4aef06489a3f1_RudolfV_2_260806.pdf
+    architecture_details: "8 registers, 2D RoPE, QK-norm, SwiGLU; DINOv3 improvements"
+    params_m: 1100
+    pretraining_corpus: '>300k de-identified WSIs from Charité Universitätsmedizin Berlin and LMU Munich;
+      tiles at 0.25/0.5/1.0/2.0 mpp'
+    stain: H&E+IHC
+    evidence: Inferred by the Waiv team based on the pretraining corpus ("wide spectrum of stain types") and the v1 paper (see notes).
+    sources:
+    - https://cdn.prod.website-files.com/67adb01f31489469b513304a/6a74e2f9f1d4aef06489a3f1_RudolfV_2_260806.pdf
+    - https://www.aignostics.com/blog/rudolfv-2-a-state-of-the-art-open-weight-pathology-foundation-model
+    - https://huggingface.co/Aignostics/RudolfV-2
+    - https://arxiv.org/abs/2401.04079
+    paper: https://cdn.prod.website-files.com/67adb01f31489469b513304a/6a74e2f9f1d4aef06489a3f1_RudolfV_2_260806.pdf
+    model_card: https://huggingface.co/Aignostics/RudolfV-2
+    base_model: null
+    base_model_stain: null
+    notes: The v2 paper states multi-stain training ('stain types') but never enumerates the stains or
+      mentions IHC; the card and blog do not name stains either. The RudolfV v1 paper (same group, same
+      archives, and v2 'builds on an extended RudolfV') describes '129 different histochemical and immunohistochemical
+      staining modalities'. Multi-stain is stated, IHC specifically is not -> medium.
+  squall:
+    display_name: Squall
+    access: internal
+    organisation: Waiv
+    architecture: ViT-g/8
+    method: DINOv2
+    method_evidence:
+      quote: 'Squall, Waiv''s IHC and H&E foundation model: a DINOv2 ViT-g/8 with four registers, followed by high-resolution post-training and robustness fine-tuning (private weights).'
+      source: leaderboard/models/squall/model.py
+      note: 'The model card is private.'
+    architecture_details: "4 registers"
+    params_m: 1100
+    pretraining_corpus: 'Input pool: 17,446 curated IHC slide IDs plus 11,642 TCGA H&E slide IDs before sharding (29,088 total). The weights are private.'
+    stain: H&E+IHC
+    evidence: 'Waiv (internal model).'
+    sources:
+    - https://huggingface.co/wearewaiv/squall
+    model_card: https://huggingface.co/wearewaiv/squall
+    base_model: null
+    base_model_stain: null

@@ -1,0 +1,213 @@
+# Forward FLOPs per tile, written by scripts/count_flops.py; do not edit.
+#
+# One 256 px tile through ResizeToPatchGrid as the benchmark runs it (input_side),
+# the frozen tile path (tile_encoder, the client config's extract_mode),
+# batch 1, counted by torch.utils.flop_counter (a multiply-add is 2 FLOPs).
+# tokens: patch tokens + prefix tokens of one forward; forwards: encoder
+# passes per tile (GenBio-PathFM runs one per channel). floor_ratio:
+# measured / (2 * params * tokens * forwards), about 1 plus the attention
+# share; well below 1 would mean an uncounted kernel, except for a
+# mixture of experts: OMNI-L's MoE tail runs a subset of its experts
+# per token, so its ratio is below 1 by design.
+tile_side: 256
+torch: 2.11.0+cu130
+date: '2026-11-15'
+models:
+  conch_v1_5:
+    gflops: 162.9
+    input_side: 256
+    patch_size: 16
+    tokens: 257
+    forwards: 1
+    params_m: 306.1
+    floor_ratio: 1.036
+    extract_mode: cls
+  genbio_pathfm:
+    gflops: 1824.3
+    input_side: 256
+    patch_size: 16
+    tokens: 261
+    forwards: 3
+    params_m: 1133.7
+    floor_ratio: 1.028
+    extract_mode: cls
+  gigapath:
+    gflops: 598.9
+    input_side: 256
+    patch_size: 16
+    tokens: 257
+    forwards: 1
+    params_m: 1135.0
+    floor_ratio: 1.027
+    extract_mode: cls
+  gpfm:
+    gflops: 207.1
+    input_side: 252
+    patch_size: 14
+    tokens: 325
+    forwards: 1
+    params_m: 303.2
+    floor_ratio: 1.051
+    extract_mode: cls
+  h0_mini:
+    gflops: 60.2
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 85.7
+    floor_ratio: 1.067
+    extract_mode: cls
+  hibou_l:
+    gflops: 210.0
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 303.7
+    floor_ratio: 1.051
+    extract_mode: cls
+  hoptimus0:
+    gflops: 772.3
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 1134.8
+    floor_ratio: 1.034
+    extract_mode: cls
+  hoptimus1:
+    gflops: 772.3
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 1134.8
+    floor_ratio: 1.034
+    extract_mode: cls
+  kaiko_vit_b8:
+    gflops: 213.1
+    input_side: 256
+    patch_size: 8
+    tokens: 1025
+    forwards: 1
+    params_m: 85.8
+    floor_ratio: 1.212
+    extract_mode: cls
+  mettle:
+    gflops: 772.3
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 1136.4
+    floor_ratio: 1.033
+    extract_mode: cls
+  midnight:
+    gflops: 762.6
+    input_side: 252
+    patch_size: 14
+    tokens: 325
+    forwards: 1
+    params_m: 1136.5
+    floor_ratio: 1.032
+    extract_mode: concat
+  nemo_open:
+    gflops: 469.5
+    input_side: 252
+    patch_size: 14
+    tokens: 333
+    forwards: 1
+    params_m: 681.4
+    floor_ratio: 1.035
+    extract_mode: cls
+  omni_l:
+    gflops: 180.2
+    input_side: 252
+    patch_size: 14
+    tokens: 334
+    forwards: 1
+    params_m: 332.6
+    floor_ratio: 0.811
+    extract_mode: cls
+  pathryoshka_b:
+    gflops: 60.2
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 85.7
+    floor_ratio: 1.067
+    extract_mode: cls
+  phikon_v2:
+    gflops: 162.1
+    input_side: 256
+    patch_size: 16
+    tokens: 257
+    forwards: 1
+    params_m: 303.4
+    floor_ratio: 1.04
+    extract_mode: cls
+  rudolfv2:
+    gflops: 2602.5
+    input_side: 256
+    patch_size: 8
+    tokens: 1033
+    forwards: 1
+    params_m: 1133.8
+    floor_ratio: 1.111
+    extract_mode: cls
+  squall:
+    gflops: 2591.4
+    input_side: 256
+    patch_size: 8
+    tokens: 1029
+    forwards: 1
+    params_m: 1138.6
+    floor_ratio: 1.106
+    extract_mode: cls
+  stainnet_b:
+    gflops: 46.4
+    input_side: 256
+    patch_size: 16
+    tokens: 257
+    forwards: 1
+    params_m: 85.8
+    floor_ratio: 1.052
+    extract_mode: cls
+  uni:
+    gflops: 162.1
+    input_side: 256
+    patch_size: 16
+    tokens: 257
+    forwards: 1
+    params_m: 303.4
+    floor_ratio: 1.04
+    extract_mode: cls
+  uni2h:
+    gflops: 469.5
+    input_side: 252
+    patch_size: 14
+    tokens: 333
+    forwards: 1
+    params_m: 681.4
+    floor_ratio: 1.035
+    extract_mode: cls
+  virchow:
+    gflops: 427.0
+    input_side: 252
+    patch_size: 14
+    tokens: 325
+    forwards: 1
+    params_m: 631.2
+    floor_ratio: 1.041
+    extract_mode: concat
+  virchow2:
+    gflops: 432.4
+    input_side: 252
+    patch_size: 14
+    tokens: 329
+    forwards: 1
+    params_m: 631.2
+    floor_ratio: 1.041
+    extract_mode: concat

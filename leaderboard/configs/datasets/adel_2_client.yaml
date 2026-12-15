@@ -1,0 +1,22 @@
+dataset:
+  # data_dir: !output datasets/adel_fake
+  data_dir: !output datasets/adel
+
+folds_provider:
+  # path: !path ../../../data/in/fake/adel/splits_nested.json
+  # Nested CV (the test fold rotates too); splits.json, a fixed-test
+  # manifest, is not read.
+  path: !path ../../../data/in/adel/splits_nested.json
+
+runner:
+  save_checkpoint: true
+
+# LR-reduction override: val loss diverged from its best epoch on 12/35
+# models trained on this dataset (the `diverged` sanity flag over the
+# training curves). The reference grid is the common
+# ladder, 3e-3 down to 3e-5 in half-decade steps, and ADEL overfits at every
+# step of it. This REPLACES that grid (list values fully replace on merge):
+# the merged ADEL grid is 1e-3, 1e-4, 1e-5, 3e-6, 1e-6 -- it keeps 1e-3 and
+# 1e-4, drops 3e-3, 3e-4 and 3e-5, and adds three lower rungs down to 1e-6.
+hp_search:
+  lr_values: [0.001, 0.0001, 0.00001, 0.000003, 0.000001]

@@ -1,0 +1,27 @@
+# The model side of every synthetic run (master_fake.yaml, written by
+# build_master_fake.py after each model's own layers). Never part of a
+# real run.
+#
+# The CPU, so it runs on any machine (`--device mps` or `--device cuda`,
+# BENCH_DEVICE, still wins: leaderboard/benchmark.py applies it after
+# every layer); no pinned memory, which only speeds copies to a CUDA
+# device; no worker processes, which on macOS each re-import torch every
+# epoch, and so no `multiprocessing_context`; a small extraction batch;
+# and no W&B, which master.yaml turns on for the benchmark.
+
+extract:
+  batch_size: 8
+  num_workers: 0
+  pin_memory: false
+  device: cpu
+dataloader:
+  num_workers: 0
+  pin_memory: false
+  multiprocessing_context: null
+device: cpu
+task:
+  device: cpu
+runner:
+  device: cpu
+benchmark_logger:
+  use_wandb: false

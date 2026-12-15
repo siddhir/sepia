@@ -1,0 +1,215 @@
+# MIHIC Dataset Configuration for Tile Classification
+# Dataset: Multi-class IHC tissue classification (7 classes)
+# Image size: 128x128 RGB
+#
+# Provenance:
+#   Paper:   Wang et al., "MIHIC: a multiplex IHC histopathological image
+#            classification dataset for lung cancer immune microenvironment
+#            quantification", Frontiers in Immunology 15:1334348 (2024),
+#            doi:10.3389/fimmu.2024.1334348
+#   Data:    https://zenodo.org/records/10065510 (MIHIC_dataset.zip, 7.6 GB)
+#   Cohort:  47 TMA sections from 114 NSCLC (lung) patients, 28-48 cores per
+#            section, 12 IHC stains (CD3 CD20 CD34 CD38 CD68 CDK4 cyclin-D1
+#            D2-40 FAP Ki67 P53 SMA). Annotated by two pathologists in QuPath
+#            over unambiguous regions only; "background" added programmatically.
+#            Tiles kept only where the annotated region covers >50% of the tile.
+#   Licence: not stated on the Zenodo record -- verify before redistribution.
+#
+# MPP = 0.226418 um/px, DOCUMENTED UPSTREAM and exact, not a convention: the
+# paper (S3.1) and the Zenodo description both state each TMA section is
+# 188,416 x 110,080 px == 42,660.87 x 24,924.15 um at 40x, giving
+# 42,660.87/188,416 = 24,924.15/110,080 = 0.226418 on both axes. No resize is
+# applied here, so this is also the effective mpp. Recorded for documentation
+# only: a tile-classification entry never consumes mpp (nothing on the path to
+# the backbone reads it), so changing this line cannot change a result.
+#
+# Cohort counts are NOT undocumented -- they are derivable from the shipped
+# data/out/datasets/mihic/metadata.csv (309,698 rows):
+#   splits  train 195,001 / val 49,260 / test 65,437  (the authors' own
+#           ROI-grouped folders, used as shipped; ~63/16/21)
+#   classes Tumor 143,975 / Other 61,413 / Stroma 37,977 / Necrosis 24,019 /
+#           background 19,685 / alveoli 11,789 / Immune cells 10,840
+#   stains  CD3 34,952 / ki67 31,442 / CD68 30,501 / P53 28,419 /
+#           cyclin 28,211 / CDK4 25,335 / CD20 24,268 / CD38 23,729 /
+#           D2 21,942 / CD34 21,885 / FAP 20,425 / SMA 18,589
+# Still genuinely unrecorded anywhere: scanner, per-patient/slide ids.
+#
+# Published ceiling across 13 CNN/transformer baselines is 0.811 accuracy,
+# with Stroma the weakest class (confused with "Other") -- treat ~0.81 as an
+# agreement-limited ceiling rather than a model deficiency.
+
+# Read the tile at its native 128px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 128
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.mihic
+  type: MIHICDataset
+
+  metadata_name: "metadata.csv"
+
+  # Transforms.
+  #
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   (resize, padding…) applied before model_transform. Defined here for
+  #   feature extraction only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing
+  #   (Permute, label encoding). Defined here for feature extraction only;
+  #   overwritten by the Runner at benchmark time.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [128, 128]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+    label_processor:
+      source: sepia.transforms.label
+      type: LabelEncoderTransform
+      label_to_idx:
+        "Immune cells": 0
+        "Necrosis": 1
+        "Other": 2
+        "Stroma": 3
+        "Tumor": 4
+        "alveoli": 5
+        "background": 6
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+splits_provider:
+  source: sepia.splits.provider
+  type: DatasetSplitProvider
+  dataset: {}
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# MLP head for classification.
+head:
+  # in_features: to be overridden in model client config.
+  hidden_dims: []
+  nb_classes: 7
+  dropout: 0.0
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  source: sepia.tasks.tile_classification
+  type: TileClassificationTask
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 256
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  # lr and weight_decay below are overridden by hp_search when enabled.
+  lr: 1.0e-3
+  weight_decay: 0.0
+
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  warmup_steps: 500
+  eta_min: 0.0
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  # Training stops at whichever limit is hit first:
+  #   max_epochs — hard ceiling on the number of full passes over the dataset.
+  #   nb_steps   — gradient-step budget (primary control), and the base of
+  #                the per-trial budget for hp_search (nb_steps // 5 per
+  #                trial). The scheduler's T_max is the effective budget,
+  #                min(nb_steps, max_epochs x steps per epoch).
+  # With batch_size=256 and 195,001 train tiles, 1 epoch = 762 steps,
+  # so nb_steps=12500 ≈ 16 epochs — max_epochs is a safety ceiling only.
+  # With batch_size=256 and ~1k train samples, 1 epoch ≈ 3.9 steps,
+  # so nb_steps=12500 ≈ 3205 epochs — max_epochs prevents from training too long.
+  max_epochs: 100
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 10
+  monitor_metric: "loss"
+  monitor_mode: "min"  # "min" or "max"
+
+# Set to null to disable grid search.
+# Per-trial budget defaults to runner.nb_steps // 5 when nb_search_steps is unset.
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5

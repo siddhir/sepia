@@ -1,0 +1,127 @@
+# DeepLIIF-BC-256-20X Dataset Configuration for Instance Segmentation
+# Dataset: BC-DeepLIIF breast-carcinoma subset (Ki67), test-only.
+# Never used for training. Used both standalone and as
+# deepliif_256_20X's external_test_dataset (leaderboard/benchmark.py
+# force-overrides splits_provider to AllSamplesTestProvider in the latter
+# case regardless of what's declared below).
+# Image size: 256x256 RGB tiles at assumed 0.5mpp (20x-equivalent). Each
+# 512x512 source frame is downsampled whole to a single 256x256 tile -- one
+# tile per source image -- by the preprocessing behind the
+# wearewaiv/deepliif_bc_256_20X Hub mirror.
+# Model mode: online (OnlineModel) -- feature extraction made on-the-fly.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.deepliif
+  type: DeepliifDataset
+
+  initial_transform: null
+  model_transform: null  # To be overridden in model client config.
+  final_transform: null
+
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# No dataset_features -- inline model, images are fed directly to the backbone.
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# CellViT-style head (NP/HV/NC branches, HV-guided watershed), chosen
+# over InstanceSegmentationTask in an A/B comparison.
+# InstanceSegmentationTask remains available as a selectable alternative --
+# override task.source/type to sepia.tasks.instance_segmentation /
+# InstanceSegmentationTask (+ head.nb_classes: 4 instead of nc_classes) in a
+# client config to use it.
+head:
+  # encoder_channels: to be overridden in model client config.
+  # decoder_channels: to be overridden in model client config.
+  nc_classes: 3  # background/negative/positive
+
+model:
+  source: sepia.model.online
+  type: OnlineModel
+  task: {}
+  backbone: {}  # Overridden by cli.
+
+task:
+  source: sepia.tasks.cellvit_instance_segmentation
+  type: CellViTInstanceSegmentationTask
+  target_size: [256, 256]
+  device: "cuda"  # To be overridden in model client config.
+  # Branch weights, chosen so the *effective* per-term weights match
+  # HoVer-Net's reference recipe exactly. Each branch weight multiplies an
+  # already-normalised inner loss, so the effective weights are:
+  #   np: 2.0 x (0.5 BCE + 0.5 Dice)          -> 1 BCE  + 1 Dice
+  #   hv: 1.0 x (MSE + hv_lambda_grad x grad) -> 1 MSE  + 2 grad
+  #   nc: 2.0 x (0.5 CE  + 0.5 Dice)          -> 1 CE   + 1 Dice
+  # The 0.5/0.5 pairs are hardcoded in CellViTInstanceSegmentationTask and
+  # `CombinedLoss` renormalises whatever it is given to sum to 1, so they
+  # cannot be changed from here -- writing [1.0, 1.0] there is a no-op.
+  # {np: 1.0, hv: 2.0, nc: 1.0} looks like the HoVer-Net recipe but makes
+  # the HV branch 4x heavier relative to NP/NC than the reference
+  # (0.5 BCE / 0.5 Dice, 2 MSE / 4 grad, 0.5 CE / 0.5 Dice).
+  # Inert in practice, kept correct for the day it is not: this cohort is
+  # absent from the benchmark's `DATASETS`, so it only ever runs
+  # as deepliif_256_20X's external_test_dataset -- and sepia/benchmark.py
+  # builds the task once from the *primary* config (`ctx.build("task")`),
+  # never from an external test dataset's, which only feeds
+  # `build_dataset`. Nothing in this file's `task:` block is read in that
+  # role, and no training happens on it either way.
+  loss_weights: {np: 2.0, hv: 1.0, nc: 2.0}
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.0003
+  weight_decay: 0.0
+
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 10
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 20
+  monitor_metric: mpq
+  monitor_mode: max

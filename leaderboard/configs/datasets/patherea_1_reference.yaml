@@ -1,0 +1,170 @@
+# Patherea Dataset Configuration for Point Detection
+# Dataset: Patherea (Štepec et al., Medical Image Analysis 2026; arXiv
+# 2412.16425), Hub release ds2268/patherea, CC BY-NC 4.0. Ki-67 IHC,
+# 224x224 px patches from 29 breast carcinomas (labelled by two
+# pathologists, P1 and P2) and 40 neuroendocrine tumours (LNET, GNET),
+# every cell in the annotated regions marked by a point. 7,834 patches,
+# 69 cases. Model mode: online (OnlineModel).
+#
+# The first trainable Ki-67 entry that separates tumour from non-tumour
+# cells; it also brings neuroendocrine tumours, absent from every other
+# cohort.
+
+# Read the patch at its native 224px for every model. The release holds
+# 224px patches and nothing else, so nothing is cut or resampled; each
+# model floors this to its own patch grid (224 is a multiple of 8, 14 and
+# 16, so every benchmarked backbone reads it whole).
+tile_target_size: 224
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.patherea
+  type: PathereaDataset
+
+  # MUST equal head.nb_classes below and the length of task.class_names.
+  nb_classes: 3
+  # hit_radius_px / 3 as for every point-detection entry: the authors'
+  # 16 px radius gives 5.33.
+  gaussian_sigma_px: 5.33
+  # Measured maximum per patch is recorded by `preprocess`, which refuses
+  # any patch above this width, so it cannot truncate.
+  max_points: 256
+
+  initial_transform: null
+  model_transform: null  # To be overridden in model client config.
+  final_transform: null
+
+# Splits: the release ships three case-disjoint folds per subset and no
+# validation set. Test is fold 1's test cases of every subset (one
+# official fold first; a nested run over the three folds would cost 3x
+# and is the open option recorded in `official_test_fold`). Validation
+# is carved from fold 1's training cases per subset at case level
+# (VAL_FRACTION 0.2, seed 42), so no case straddles two splits and the
+# three subsets are each represented in val. `usage` is resolved once at
+# preprocessing time and `generate-manifest` materialises it into
+# splits.json; same convention as pan_tumor_tlymph and the RUMC cohorts.
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# No dataset_features -- inline model, images are fed directly to the backbone.
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+head:
+  # THREE channels, one per scored class -- no background channel. Must
+  # equal dataset.nb_classes above and the length of task.class_names.
+  nb_classes: 3
+
+model:
+  source: sepia.model.online
+  type: OnlineModel
+  task: {}
+  backbone: {}  # Overridden by cli.
+
+task:
+  source: sepia.tasks.point_detection
+  type: PointDetectionTask
+
+  # The authors' evaluation radius is 16 px ("The ground truth radius
+  # r=16 was used for evaluation", Štepec et al. 2026). The paper publishes
+  # no microns per pixel; the Hamamatsu S360 at 40x is nominally 0.23
+  # um/px, and that value is used only to express the 16 px as
+  # micrometres: 16 x 0.23 = 3.68 um. The radius is therefore the paper's,
+  # and the mpp a nominal figure, not a measurement.
+  hit_radius_um: 3.68
+  mpp: 0.23
+
+  nms_kernel_size: 3
+  # STARTING POINT ONLY: the runner calls `PointDetectionTask.calibrate`
+  # on the val split after training and replaces this with one threshold
+  # per class chosen to maximise that class's val F1. The tumour-negative
+  # class is about half of all cells and `other` a third, so a single
+  # global value would mis-serve the Ki-67+ class the task exists for.
+  conf_threshold: 0.5
+
+  target_size: [224, 224]
+  # Names the 3 classes in `points_class` order: 0 Ki-67+ tumour cell,
+  # 1 Ki-67- tumour cell, 2 other (the release's others_positive,
+  # others_negative and normal_cell merged; others_positive alone is 1.3%
+  # of cells and the two pathologists agree on it at F1 0.21, so as its
+  # own class it would measure annotation noise). Must match CLASS_NAMES
+  # in sepia/datasets/patherea.py and in the preprocessing script.
+  class_names: ["tumor_positive", "tumor_negative", "other"]
+  # Every stored class is scored; the five-way label is kept in the
+  # parquet (`points_class_fine`) but never reaches the head.
+  ignore_class_indices: []
+
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.0003
+  weight_decay: 0.0
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: the benchmark-wide 5-value lr ladder, weight
+# decay fixed to this entry's own value (see pan_tumor_tlymph's reference
+# config for the evidence behind the ladder).
+# ------------------------------------------------------------------------------
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  # 3 seeds, the benchmark-wide floor.
+  n_models_per_split: 3
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 10
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  # Early stopping is off for the point-detection entries:
+  # the whole budget is trained and `EarlyStopper` restores the best
+  # `monitor_metric` epoch, so what is scored is the best validation
+  # epoch, not the last one.
+  early_stopping_patience: null
+  # Mean F1 over the three classes, matching every point-detection entry.
+  monitor_metric: mf1
+  monitor_mode: max

@@ -1,0 +1,723 @@
+patient_id,recurrence,days_to_recurrence,days_to_last_information,survival_status,survival_status_with_cause,adjuvant_radiochemotherapy,recurrence_3y_label,survival_paper_label,survival_3y_strict_label,survival_3y_landmark_label,recurrence_time,recurrence_event,survival_time,survival_event
+001,no,,2258,living,living,yes,0.0,0.0,0.0,0.0,2258,0,2258.0,0.0
+002,yes,357.0,1753,living,living,yes,1.0,0.0,0.0,0.0,357,1,1753.0,0.0
+003,no,,851,living,living,yes,,0.0,,,851,0,851.0,0.0
+004,no,,2996,living,living,no,0.0,0.0,0.0,0.0,2996,0,2996.0,0.0
+005,yes,1202.0,2819,deceased,deceased not tumor specific,no,,,,,1202,1,,
+006,no,,991,living,living,yes,,0.0,,,991,0,991.0,0.0
+007,no,,1149,living,living,yes,0.0,0.0,0.0,0.0,1149,0,1149.0,0.0
+008,no,,69,living,living,no,,0.0,,,69,0,69.0,0.0
+009,no,,1617,living,living,no,0.0,0.0,0.0,0.0,1617,0,1617.0,0.0
+010,no,,1462,living,living,no,0.0,0.0,0.0,0.0,1462,0,1462.0,0.0
+011,no,,1785,living,living,yes,0.0,0.0,0.0,0.0,1785,0,1785.0,0.0
+012,yes,974.0,2395,deceased,deceased not tumor specific,yes,1.0,,,,974,1,,
+013,yes,256.0,326,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,256,1,326.0,1.0
+014,no,,1843,living,living,yes,0.0,0.0,0.0,0.0,1843,0,1843.0,0.0
+015,yes,374.0,526,living,living,no,1.0,0.0,,,374,1,526.0,0.0
+016,yes,238.0,336,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,238,1,336.0,1.0
+017,yes,459.0,487,living,living,yes,1.0,0.0,,,459,1,487.0,0.0
+018,no,,2794,living,living,yes,0.0,0.0,0.0,0.0,2794,0,2794.0,0.0
+019,no,,165,deceased,deceased not tumor specific,no,,,,,165,0,,
+020,no,,2610,living,living,yes,0.0,0.0,0.0,0.0,2610,0,2610.0,0.0
+021,yes,817.0,830,living,living,yes,1.0,0.0,,,817,1,830.0,0.0
+022,no,,4670,living,living,no,0.0,0.0,0.0,0.0,4670,0,4670.0,0.0
+023,no,,204,living,living,no,,0.0,,,204,0,204.0,0.0
+024,no,,1552,living,living,no,0.0,0.0,0.0,0.0,1552,0,1552.0,0.0
+025,no,,3284,living,living,no,0.0,0.0,0.0,0.0,3284,0,3284.0,0.0
+026,no,,2442,living,living,no,0.0,0.0,0.0,0.0,2442,0,2442.0,0.0
+028,yes,650.0,2688,living,living,yes,1.0,0.0,0.0,0.0,650,1,2688.0,0.0
+029,no,,733,deceased,deceased not tumor specific,yes,,,,,733,0,,
+030,no,,2490,living,living,yes,0.0,0.0,0.0,0.0,2490,0,2490.0,0.0
+031,no,,4032,living,living,no,0.0,0.0,0.0,0.0,4032,0,4032.0,0.0
+032,no,,1679,living,living,no,0.0,0.0,0.0,0.0,1679,0,1679.0,0.0
+033,no,,3023,living,living,no,0.0,0.0,0.0,0.0,3023,0,3023.0,0.0
+034,no,,1924,living,living,yes,0.0,0.0,0.0,0.0,1924,0,1924.0,0.0
+035,no,,168,living,living,no,,0.0,,,168,0,168.0,0.0
+036,yes,419.0,2337,living,living,no,1.0,0.0,0.0,0.0,419,1,2337.0,0.0
+037,no,,539,living,living,no,,0.0,,,539,0,539.0,0.0
+038,no,,2932,living,living,yes,0.0,0.0,0.0,0.0,2932,0,2932.0,0.0
+039,yes,471.0,471,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,471,1,471.0,1.0
+040,yes,89.0,556,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,89,1,556.0,1.0
+041,no,,1454,living,living,no,0.0,0.0,0.0,0.0,1454,0,1454.0,0.0
+042,no,,1821,living,living,yes,0.0,0.0,0.0,0.0,1821,0,1821.0,0.0
+043,yes,281.0,2309,living,living,yes,1.0,0.0,0.0,0.0,281,1,2309.0,0.0
+045,no,,3187,living,living,yes,0.0,0.0,0.0,0.0,3187,0,3187.0,0.0
+046,no,,124,deceased,deceased not tumor specific,no,,,,,124,0,,
+047,no,,4228,living,living,yes,0.0,0.0,0.0,0.0,4228,0,4228.0,0.0
+048,no,,255,deceased,deceased tumor specific,no,,1.0,1.0,1.0,255,0,255.0,1.0
+049,yes,1314.0,1420,living,living,no,,0.0,0.0,0.0,1314,1,1420.0,0.0
+050,yes,1382.0,1782,deceased,deceased tumor specific,no,,1.0,,0.0,1382,1,1782.0,1.0
+051,no,,1476,living,living,yes,0.0,0.0,0.0,0.0,1476,0,1476.0,0.0
+052,no,,844,deceased,deceased not tumor specific,no,,,,,844,0,,
+053,no,,4260,living,living,yes,0.0,0.0,0.0,0.0,4260,0,4260.0,0.0
+055,no,,1185,living,living,no,0.0,0.0,0.0,0.0,1185,0,1185.0,0.0
+056,yes,263.0,375,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,263,1,375.0,1.0
+057,no,,1854,living,living,no,0.0,0.0,0.0,0.0,1854,0,1854.0,0.0
+058,no,,153,deceased,deceased tumor specific,no,,1.0,1.0,1.0,153,0,153.0,1.0
+059,no,,4006,living,living,yes,0.0,0.0,0.0,0.0,4006,0,4006.0,0.0
+060,no,,743,living,living,no,,0.0,,,743,0,743.0,0.0
+061,no,,161,deceased,deceased tumor specific,no,,1.0,1.0,1.0,161,0,161.0,1.0
+062,no,,537,living,living,no,,0.0,,,537,0,537.0,0.0
+063,no,,1258,living,living,yes,0.0,0.0,0.0,0.0,1258,0,1258.0,0.0
+064,no,,1087,living,living,yes,,0.0,,,1087,0,1087.0,0.0
+065,yes,923.0,1203,living,living,no,1.0,0.0,0.0,0.0,923,1,1203.0,0.0
+066,no,,358,deceased,deceased tumor specific,no,,1.0,1.0,1.0,358,0,358.0,1.0
+067,no,,972,deceased,deceased not tumor specific,no,,,,,972,0,,
+068,no,,68,living,living,no,,0.0,,,68,0,68.0,0.0
+069,no,,59,living,living,no,,0.0,,,59,0,59.0,0.0
+070,no,,536,living,living,no,,0.0,,,536,0,536.0,0.0
+071,yes,127.0,718,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,127,1,718.0,1.0
+072,no,,2511,living,living,no,0.0,0.0,0.0,0.0,2511,0,2511.0,0.0
+073,no,,3232,living,living,yes,0.0,0.0,0.0,0.0,3232,0,3232.0,0.0
+074,no,,2219,living,living,no,0.0,0.0,0.0,0.0,2219,0,2219.0,0.0
+075,no,,2442,living,living,no,0.0,0.0,0.0,0.0,2442,0,2442.0,0.0
+076,no,,1843,living,living,yes,0.0,0.0,0.0,0.0,1843,0,1843.0,0.0
+077,no,,2575,living,living,yes,0.0,0.0,0.0,0.0,2575,0,2575.0,0.0
+078,no,,400,living,living,yes,,0.0,,,400,0,400.0,0.0
+079,no,,481,living,living,no,,0.0,,,481,0,481.0,0.0
+080,no,,680,living,living,no,,0.0,,,680,0,680.0,0.0
+081,no,,980,deceased,deceased tumor specific,no,,1.0,1.0,1.0,980,0,980.0,1.0
+082,no,,1059,living,living,no,,0.0,,,1059,0,1059.0,0.0
+083,no,,979,living,living,no,,0.0,,,979,0,979.0,0.0
+084,no,,350,living,living,no,,0.0,,,350,0,350.0,0.0
+085,no,,142,living,living,no,,0.0,,,142,0,142.0,0.0
+087,no,,798,living,living,yes,,0.0,,,798,0,798.0,0.0
+088,no,,105,deceased,deceased tumor specific,no,,1.0,1.0,1.0,105,0,105.0,1.0
+090,no,,1018,living,living,no,,0.0,,,1018,0,1018.0,0.0
+091,no,,901,living,living,no,,0.0,,,901,0,901.0,0.0
+092,no,,1209,living,living,no,0.0,0.0,0.0,0.0,1209,0,1209.0,0.0
+093,no,,3722,living,living,no,0.0,0.0,0.0,0.0,3722,0,3722.0,0.0
+094,no,,719,living,living,no,,0.0,,,719,0,719.0,0.0
+095,no,,4233,living,living,yes,0.0,0.0,0.0,0.0,4233,0,4233.0,0.0
+097,no,,131,living,living,yes,,0.0,,,131,0,131.0,0.0
+098,no,,2257,deceased,deceased not tumor specific,no,0.0,,,,2257,0,,
+099,yes,468.0,709,living,living,yes,1.0,0.0,,,468,1,709.0,0.0
+100,no,,847,living,living,no,,0.0,,,847,0,847.0,0.0
+101,yes,420.0,604,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,420,1,604.0,1.0
+102,yes,999.0,1830,living,living,yes,1.0,0.0,0.0,0.0,999,1,1830.0,0.0
+103,no,,752,deceased,deceased tumor specific,no,,1.0,1.0,1.0,752,0,752.0,1.0
+104,yes,243.0,677,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,243,1,677.0,1.0
+105,yes,147.0,2702,living,living,no,1.0,0.0,0.0,0.0,147,1,2702.0,0.0
+106,no,,3133,deceased,deceased not tumor specific,no,0.0,,,,3133,0,,
+108,no,,1400,living,living,no,0.0,0.0,0.0,0.0,1400,0,1400.0,0.0
+109,no,,1870,living,living,yes,0.0,0.0,0.0,0.0,1870,0,1870.0,0.0
+110,no,,57,living,living,no,,0.0,,,57,0,57.0,0.0
+111,no,,1298,deceased,deceased not tumor specific,no,0.0,,,,1298,0,,
+112,no,,3287,living,living,yes,0.0,0.0,0.0,0.0,3287,0,3287.0,0.0
+113,no,,102,deceased,deceased tumor specific,no,,1.0,1.0,1.0,102,0,102.0,1.0
+114,no,,713,deceased,deceased not tumor specific,no,,,,,713,0,,
+115,no,,2267,living,living,yes,0.0,0.0,0.0,0.0,2267,0,2267.0,0.0
+116,no,,584,living,living,no,,0.0,,,584,0,584.0,0.0
+117,no,,73,living,living,no,,0.0,,,73,0,73.0,0.0
+118,no,,64,deceased,deceased tumor specific,no,,1.0,1.0,1.0,64,0,64.0,1.0
+119,no,,2984,living,living,no,0.0,0.0,0.0,0.0,2984,0,2984.0,0.0
+120,no,,1293,living,living,no,0.0,0.0,0.0,0.0,1293,0,1293.0,0.0
+121,no,,3204,living,living,no,0.0,0.0,0.0,0.0,3204,0,3204.0,0.0
+122,no,,2829,deceased,deceased,no,0.0,1.0,,0.0,2829,0,2829.0,1.0
+123,no,,699,living,living,no,,0.0,,,699,0,699.0,0.0
+124,no,,1463,living,living,no,0.0,0.0,0.0,0.0,1463,0,1463.0,0.0
+125,no,,2755,deceased,deceased not tumor specific,no,0.0,,,,2755,0,,
+126,no,,2264,deceased,deceased not tumor specific,yes,0.0,,,,2264,0,,
+127,no,,2396,living,living,no,0.0,0.0,0.0,0.0,2396,0,2396.0,0.0
+128,yes,772.0,2970,living,living,no,1.0,0.0,0.0,0.0,772,1,2970.0,0.0
+130,no,,1945,living,living,no,0.0,0.0,0.0,0.0,1945,0,1945.0,0.0
+131,no,,156,living,living,yes,,0.0,,,156,0,156.0,0.0
+132,no,,744,deceased,deceased not tumor specific,no,,,,,744,0,,
+133,yes,115.0,549,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,115,1,549.0,1.0
+134,no,,639,living,living,yes,,0.0,,,639,0,639.0,0.0
+135,no,,1408,living,living,yes,0.0,0.0,0.0,0.0,1408,0,1408.0,0.0
+136,no,,1205,deceased,deceased not tumor specific,yes,0.0,,,,1205,0,,
+137,no,,1183,deceased,deceased not tumor specific,no,0.0,,,,1183,0,,
+138,no,,2186,living,living,yes,0.0,0.0,0.0,0.0,2186,0,2186.0,0.0
+139,no,,3470,deceased,deceased not tumor specific,yes,0.0,,,,3470,0,,
+140,no,,1931,living,living,no,0.0,0.0,0.0,0.0,1931,0,1931.0,0.0
+141,no,,3012,deceased,deceased not tumor specific,yes,0.0,,,,3012,0,,
+142,no,,2739,living,living,no,0.0,0.0,0.0,0.0,2739,0,2739.0,0.0
+144,no,,2961,deceased,deceased not tumor specific,no,0.0,,,,2961,0,,
+145,no,,1181,living,living,no,0.0,0.0,0.0,0.0,1181,0,1181.0,0.0
+146,yes,254.0,1484,living,living,yes,1.0,0.0,0.0,0.0,254,1,1484.0,0.0
+147,no,,191,deceased,deceased tumor specific,yes,,1.0,1.0,1.0,191,0,191.0,1.0
+148,no,,115,living,living,yes,,0.0,,,115,0,115.0,0.0
+149,no,,1806,living,living,no,0.0,0.0,0.0,0.0,1806,0,1806.0,0.0
+151,no,,87,living,living,no,,0.0,,,87,0,87.0,0.0
+152,yes,1519.0,1526,living,living,yes,,0.0,0.0,0.0,1519,1,1526.0,0.0
+153,yes,196.0,1146,living,living,yes,1.0,0.0,0.0,0.0,196,1,1146.0,0.0
+154,no,,449,deceased,deceased tumor specific,yes,,1.0,1.0,1.0,449,0,449.0,1.0
+155,no,,1484,living,living,yes,0.0,0.0,0.0,0.0,1484,0,1484.0,0.0
+156,no,,636,living,living,yes,,0.0,,,636,0,636.0,0.0
+157,no,,411,living,living,yes,,0.0,,,411,0,411.0,0.0
+158,yes,308.0,954,living,living,yes,1.0,0.0,,,308,1,954.0,0.0
+159,no,,1760,living,living,yes,0.0,0.0,0.0,0.0,1760,0,1760.0,0.0
+160,no,,4234,living,living,yes,0.0,0.0,0.0,0.0,4234,0,4234.0,0.0
+161,no,,1107,deceased,deceased not tumor specific,no,0.0,,,,1107,0,,
+162,no,,1896,living,living,no,0.0,0.0,0.0,0.0,1896,0,1896.0,0.0
+163,no,,966,living,living,no,,0.0,,,966,0,966.0,0.0
+164,no,,148,living,living,no,,0.0,,,148,0,148.0,0.0
+165,yes,3522.0,3766,deceased,deceased tumor specific,no,,1.0,,0.0,3522,1,3766.0,1.0
+166,no,,1022,living,living,no,,0.0,,,1022,0,1022.0,0.0
+167,no,,757,deceased,deceased not tumor specific,yes,,,,,757,0,,
+168,no,,995,living,living,no,,0.0,,,995,0,995.0,0.0
+169,no,,35,living,living,no,,0.0,,,35,0,35.0,0.0
+170,yes,301.0,398,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,301,1,398.0,1.0
+171,yes,636.0,1055,living,living,no,1.0,0.0,,,636,1,1055.0,0.0
+172,no,,1504,living,living,no,0.0,0.0,0.0,0.0,1504,0,1504.0,0.0
+173,no,,2453,deceased,deceased tumor specific,yes,0.0,1.0,,0.0,2453,0,2453.0,1.0
+174,no,,157,living,living,no,,0.0,,,157,0,157.0,0.0
+175,no,,2814,deceased,deceased not tumor specific,no,0.0,,,,2814,0,,
+176,yes,412.0,706,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,412,1,706.0,1.0
+177,no,,380,living,living,yes,,0.0,,,380,0,380.0,0.0
+178,no,,222,living,living,no,,0.0,,,222,0,222.0,0.0
+179,yes,2275.0,2275,living,living,no,,0.0,0.0,0.0,2275,1,2275.0,0.0
+180,no,,419,living,living,no,,0.0,,,419,0,419.0,0.0
+181,yes,133.0,612,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,133,1,612.0,1.0
+182,no,,2442,living,living,yes,0.0,0.0,0.0,0.0,2442,0,2442.0,0.0
+183,no,,164,living,living,no,,0.0,,,164,0,164.0,0.0
+184,no,,1360,living,living,yes,0.0,0.0,0.0,0.0,1360,0,1360.0,0.0
+185,no,,674,living,living,yes,,0.0,,,674,0,674.0,0.0
+186,no,,1636,living,living,no,0.0,0.0,0.0,0.0,1636,0,1636.0,0.0
+187,no,,1520,living,living,no,0.0,0.0,0.0,0.0,1520,0,1520.0,0.0
+188,yes,196.0,318,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,196,1,318.0,1.0
+189,no,,1896,living,living,no,0.0,0.0,0.0,0.0,1896,0,1896.0,0.0
+190,no,,3038,deceased,deceased not tumor specific,no,0.0,,,,3038,0,,
+191,no,,1310,living,living,no,0.0,0.0,0.0,0.0,1310,0,1310.0,0.0
+192,no,,1314,deceased,deceased not tumor specific,no,0.0,,,,1314,0,,
+193,no,,1007,deceased,deceased not tumor specific,no,,,,,1007,0,,
+194,no,,2379,living,living,no,0.0,0.0,0.0,0.0,2379,0,2379.0,0.0
+195,no,,1000,living,living,yes,,0.0,,,1000,0,1000.0,0.0
+196,no,,102,living,living,no,,0.0,,,102,0,102.0,0.0
+197,no,,306,living,living,yes,,0.0,,,306,0,306.0,0.0
+198,no,,195,living,living,no,,0.0,,,195,0,195.0,0.0
+200,no,,1799,living,living,no,0.0,0.0,0.0,0.0,1799,0,1799.0,0.0
+201,no,,426,deceased,deceased not tumor specific,no,,,,,426,0,,
+202,no,,485,living,living,no,,0.0,,,485,0,485.0,0.0
+203,no,,484,living,living,no,,0.0,,,484,0,484.0,0.0
+205,no,,2311,living,living,no,0.0,0.0,0.0,0.0,2311,0,2311.0,0.0
+206,no,,2366,living,living,yes,0.0,0.0,0.0,0.0,2366,0,2366.0,0.0
+207,no,,1337,living,living,no,0.0,0.0,0.0,0.0,1337,0,1337.0,0.0
+208,no,,284,living,living,yes,,0.0,,,284,0,284.0,0.0
+209,no,,2679,living,living,no,0.0,0.0,0.0,0.0,2679,0,2679.0,0.0
+210,no,,789,living,living,yes,,0.0,,,789,0,789.0,0.0
+211,yes,501.0,1183,deceased,deceased tumor specific,no,1.0,1.0,,0.0,501,1,1183.0,1.0
+212,no,,2174,living,living,no,0.0,0.0,0.0,0.0,2174,0,2174.0,0.0
+213,no,,488,living,living,no,,0.0,,,488,0,488.0,0.0
+214,no,,15,deceased,deceased tumor specific,no,,1.0,1.0,1.0,15,0,15.0,1.0
+215,no,,3043,living,living,yes,0.0,0.0,0.0,0.0,3043,0,3043.0,0.0
+216,no,,1110,deceased,deceased not tumor specific,no,0.0,,,,1110,0,,
+217,no,,43,living,living,no,,0.0,,,43,0,43.0,0.0
+218,yes,229.0,229,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,229,1,229.0,1.0
+219,yes,339.0,937,living,living,no,1.0,0.0,,,339,1,937.0,0.0
+220,no,,253,deceased,deceased not tumor specific,no,,,,,253,0,,
+221,no,,2533,living,living,yes,0.0,0.0,0.0,0.0,2533,0,2533.0,0.0
+222,no,,3788,living,living,no,0.0,0.0,0.0,0.0,3788,0,3788.0,0.0
+223,no,,835,living,living,no,,0.0,,,835,0,835.0,0.0
+224,no,,1301,living,living,no,0.0,0.0,0.0,0.0,1301,0,1301.0,0.0
+225,no,,652,deceased,deceased not tumor specific,no,,,,,652,0,,
+226,no,,896,living,living,no,,0.0,,,896,0,896.0,0.0
+227,no,,342,living,living,no,,0.0,,,342,0,342.0,0.0
+228,no,,29,deceased,deceased tumor specific,no,,1.0,1.0,1.0,29,0,29.0,1.0
+229,no,,3629,living,living,no,0.0,0.0,0.0,0.0,3629,0,3629.0,0.0
+230,no,,305,deceased,deceased not tumor specific,no,,,,,305,0,,
+231,no,,72,deceased,deceased tumor specific,no,,1.0,1.0,1.0,72,0,72.0,1.0
+232,no,,2445,deceased,deceased not tumor specific,yes,0.0,,,,2445,0,,
+233,no,,919,living,living,no,,0.0,,,919,0,919.0,0.0
+234,no,,54,deceased,deceased tumor specific,no,,1.0,1.0,1.0,54,0,54.0,1.0
+235,no,,1223,living,living,no,0.0,0.0,0.0,0.0,1223,0,1223.0,0.0
+237,no,,212,living,living,no,,0.0,,,212,0,212.0,0.0
+238,yes,2269.0,2472,living,living,yes,,0.0,0.0,0.0,2269,1,2472.0,0.0
+239,no,,596,living,living,no,,0.0,,,596,0,596.0,0.0
+240,no,,954,living,living,yes,,0.0,,,954,0,954.0,0.0
+241,no,,2428,living,living,no,0.0,0.0,0.0,0.0,2428,0,2428.0,0.0
+242,no,,125,living,living,no,,0.0,,,125,0,125.0,0.0
+243,no,,849,living,living,no,,0.0,,,849,0,849.0,0.0
+244,no,,2030,living,living,no,0.0,0.0,0.0,0.0,2030,0,2030.0,0.0
+245,no,,1629,living,living,no,0.0,0.0,0.0,0.0,1629,0,1629.0,0.0
+246,no,,3024,living,living,no,0.0,0.0,0.0,0.0,3024,0,3024.0,0.0
+247,no,,1161,living,living,no,0.0,0.0,0.0,0.0,1161,0,1161.0,0.0
+248,no,,1958,living,living,no,0.0,0.0,0.0,0.0,1958,0,1958.0,0.0
+249,no,,1551,deceased,deceased tumor specific,no,0.0,1.0,,0.0,1551,0,1551.0,1.0
+250,no,,78,deceased,deceased tumor specific,no,,1.0,1.0,1.0,78,0,78.0,1.0
+251,no,,2997,living,living,no,0.0,0.0,0.0,0.0,2997,0,2997.0,0.0
+252,no,,1631,living,living,yes,0.0,0.0,0.0,0.0,1631,0,1631.0,0.0
+253,yes,88.0,244,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,88,1,244.0,1.0
+254,no,,2331,living,living,yes,0.0,0.0,0.0,0.0,2331,0,2331.0,0.0
+255,no,,967,deceased,deceased not tumor specific,yes,,,,,967,0,,
+256,no,,1610,living,living,yes,0.0,0.0,0.0,0.0,1610,0,1610.0,0.0
+257,no,,2249,living,living,no,0.0,0.0,0.0,0.0,2249,0,2249.0,0.0
+258,no,,2064,living,living,no,0.0,0.0,0.0,0.0,2064,0,2064.0,0.0
+259,no,,1108,living,living,no,0.0,0.0,0.0,0.0,1108,0,1108.0,0.0
+260,no,,301,living,living,yes,,0.0,,,301,0,301.0,0.0
+261,yes,2885.0,3423,living,living,yes,,0.0,0.0,0.0,2885,1,3423.0,0.0
+262,no,,3197,living,living,yes,0.0,0.0,0.0,0.0,3197,0,3197.0,0.0
+263,yes,147.0,802,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,147,1,802.0,1.0
+264,yes,60.0,78,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,60,1,78.0,1.0
+265,no,,293,living,living,yes,,0.0,,,293,0,293.0,0.0
+267,no,,1039,deceased,deceased not tumor specific,no,,,,,1039,0,,
+269,no,,1716,living,living,no,0.0,0.0,0.0,0.0,1716,0,1716.0,0.0
+270,no,,1109,living,living,yes,0.0,0.0,0.0,0.0,1109,0,1109.0,0.0
+271,no,,1832,living,living,yes,0.0,0.0,0.0,0.0,1832,0,1832.0,0.0
+272,no,,32,living,living,no,,0.0,,,32,0,32.0,0.0
+273,no,,742,living,living,no,,0.0,,,742,0,742.0,0.0
+274,no,,1745,living,living,no,0.0,0.0,0.0,0.0,1745,0,1745.0,0.0
+275,no,,1818,living,living,no,0.0,0.0,0.0,0.0,1818,0,1818.0,0.0
+276,no,,1888,living,living,yes,0.0,0.0,0.0,0.0,1888,0,1888.0,0.0
+277,no,,251,living,living,yes,,0.0,,,251,0,251.0,0.0
+278,yes,264.0,633,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,264,1,633.0,1.0
+279,no,,2308,living,living,no,0.0,0.0,0.0,0.0,2308,0,2308.0,0.0
+280,no,,1365,living,living,no,0.0,0.0,0.0,0.0,1365,0,1365.0,0.0
+281,no,,1372,living,living,no,0.0,0.0,0.0,0.0,1372,0,1372.0,0.0
+283,no,,4097,living,living,no,0.0,0.0,0.0,0.0,4097,0,4097.0,0.0
+284,no,,2415,deceased,deceased not tumor specific,no,0.0,,,,2415,0,,
+285,no,,2086,living,living,no,0.0,0.0,0.0,0.0,2086,0,2086.0,0.0
+286,no,,2919,living,living,no,0.0,0.0,0.0,0.0,2919,0,2919.0,0.0
+287,no,,368,deceased,deceased,yes,,1.0,1.0,1.0,368,0,368.0,1.0
+288,no,,1075,living,living,no,,0.0,,,1075,0,1075.0,0.0
+289,yes,713.0,740,living,living,yes,1.0,0.0,,,713,1,740.0,0.0
+290,no,,2824,living,living,no,0.0,0.0,0.0,0.0,2824,0,2824.0,0.0
+291,no,,1401,living,living,no,0.0,0.0,0.0,0.0,1401,0,1401.0,0.0
+292,no,,468,deceased,deceased not tumor specific,yes,,,,,468,0,,
+293,no,,2682,living,living,yes,0.0,0.0,0.0,0.0,2682,0,2682.0,0.0
+294,yes,204.0,2135,living,living,yes,1.0,0.0,0.0,0.0,204,1,2135.0,0.0
+295,yes,191.0,196,deceased,deceased not tumor specific,yes,1.0,,,,191,1,,
+296,no,,55,deceased,deceased not tumor specific,no,,,,,55,0,,
+297,no,,127,deceased,deceased tumor specific,yes,,1.0,1.0,1.0,127,0,127.0,1.0
+298,yes,161.0,170,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,161,1,170.0,1.0
+300,yes,187.0,211,living,living,yes,1.0,0.0,,,187,1,211.0,0.0
+301,yes,261.0,335,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,261,1,335.0,1.0
+303,yes,383.0,503,living,living,yes,1.0,0.0,,,383,1,503.0,0.0
+304,yes,1563.0,2076,deceased,deceased tumor specific,no,,1.0,,0.0,1563,1,2076.0,1.0
+305,yes,546.0,547,living,living,no,1.0,0.0,,,546,1,547.0,0.0
+306,yes,274.0,2773,living,living,yes,1.0,0.0,0.0,0.0,274,1,2773.0,0.0
+307,no,,3325,living,living,no,0.0,0.0,0.0,0.0,3325,0,3325.0,0.0
+308,yes,743.0,802,living,living,no,1.0,0.0,,,743,1,802.0,0.0
+309,no,,1996,deceased,deceased not tumor specific,no,0.0,,,,1996,0,,
+310,no,,748,living,living,no,,0.0,,,748,0,748.0,0.0
+311,no,,1574,deceased,deceased tumor specific,no,0.0,1.0,,0.0,1574,0,1574.0,1.0
+312,no,,478,deceased,deceased tumor specific,no,,1.0,1.0,1.0,478,0,478.0,1.0
+313,no,,607,living,living,no,,0.0,,,607,0,607.0,0.0
+314,yes,720.0,1080,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,720,1,1080.0,1.0
+315,no,,1679,living,living,yes,0.0,0.0,0.0,0.0,1679,0,1679.0,0.0
+316,yes,359.0,827,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,359,1,827.0,1.0
+317,yes,200.0,1838,living,living,yes,1.0,0.0,0.0,0.0,200,1,1838.0,0.0
+318,no,,880,living,living,no,,0.0,,,880,0,880.0,0.0
+319,no,,2608,living,living,no,0.0,0.0,0.0,0.0,2608,0,2608.0,0.0
+320,no,,38,living,living,no,,0.0,,,38,0,38.0,0.0
+321,no,,4963,living,living,no,0.0,0.0,0.0,0.0,4963,0,4963.0,0.0
+322,no,,1941,living,living,no,0.0,0.0,0.0,0.0,1941,0,1941.0,0.0
+323,no,,1378,living,living,no,0.0,0.0,0.0,0.0,1378,0,1378.0,0.0
+324,yes,609.0,708,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,609,1,708.0,1.0
+325,yes,185.0,1147,deceased,deceased tumor specific,yes,1.0,1.0,,0.0,185,1,1147.0,1.0
+326,yes,438.0,838,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,438,1,838.0,1.0
+327,no,,1316,living,living,yes,0.0,0.0,0.0,0.0,1316,0,1316.0,0.0
+328,yes,384.0,784,deceased,deceased not tumor specific,no,1.0,,,,384,1,,
+330,no,,367,deceased,deceased not tumor specific,no,,,,,367,0,,
+331,yes,945.0,3046,living,living,no,1.0,0.0,0.0,0.0,945,1,3046.0,0.0
+333,no,,999,deceased,deceased tumor specific,no,,1.0,1.0,1.0,999,0,999.0,1.0
+334,yes,567.0,645,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,567,1,645.0,1.0
+335,no,,942,deceased,deceased not tumor specific,yes,,,,,942,0,,
+336,no,,1901,living,living,yes,0.0,0.0,0.0,0.0,1901,0,1901.0,0.0
+337,yes,258.0,1828,living,living,yes,1.0,0.0,0.0,0.0,258,1,1828.0,0.0
+338,no,,1547,living,living,yes,0.0,0.0,0.0,0.0,1547,0,1547.0,0.0
+339,no,,1629,living,living,yes,0.0,0.0,0.0,0.0,1629,0,1629.0,0.0
+340,yes,287.0,1753,deceased,deceased tumor specific,yes,1.0,1.0,,0.0,287,1,1753.0,1.0
+341,no,,1879,living,living,yes,0.0,0.0,0.0,0.0,1879,0,1879.0,0.0
+342,no,,1599,deceased,deceased not tumor specific,no,0.0,,,,1599,0,,
+343,no,,2254,living,living,no,0.0,0.0,0.0,0.0,2254,0,2254.0,0.0
+344,no,,2330,living,living,no,0.0,0.0,0.0,0.0,2330,0,2330.0,0.0
+345,no,,2822,deceased,deceased not tumor specific,no,0.0,,,,2822,0,,
+346,no,,1479,living,living,no,0.0,0.0,0.0,0.0,1479,0,1479.0,0.0
+347,no,,1838,living,living,no,0.0,0.0,0.0,0.0,1838,0,1838.0,0.0
+349,yes,64.0,796,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,64,1,796.0,1.0
+350,no,,3007,living,living,yes,0.0,0.0,0.0,0.0,3007,0,3007.0,0.0
+351,no,,242,living,living,no,,0.0,,,242,0,242.0,0.0
+352,no,,1211,living,living,no,0.0,0.0,0.0,0.0,1211,0,1211.0,0.0
+353,no,,2233,living,living,yes,0.0,0.0,0.0,0.0,2233,0,2233.0,0.0
+354,no,,1456,living,living,yes,0.0,0.0,0.0,0.0,1456,0,1456.0,0.0
+355,no,,29,living,living,no,,0.0,,,29,0,29.0,0.0
+356,yes,328.0,1521,living,living,no,1.0,0.0,0.0,0.0,328,1,1521.0,0.0
+357,no,,1685,living,living,no,0.0,0.0,0.0,0.0,1685,0,1685.0,0.0
+358,no,,2372,living,living,no,0.0,0.0,0.0,0.0,2372,0,2372.0,0.0
+359,yes,1210.0,1399,living,living,yes,,0.0,0.0,0.0,1210,1,1399.0,0.0
+360,no,,1612,living,living,yes,0.0,0.0,0.0,0.0,1612,0,1612.0,0.0
+361,no,,1553,living,living,yes,0.0,0.0,0.0,0.0,1553,0,1553.0,0.0
+362,no,,2494,living,living,yes,0.0,0.0,0.0,0.0,2494,0,2494.0,0.0
+363,no,,1699,living,living,no,0.0,0.0,0.0,0.0,1699,0,1699.0,0.0
+364,no,,2845,living,living,no,0.0,0.0,0.0,0.0,2845,0,2845.0,0.0
+365,no,,225,living,living,no,,0.0,,,225,0,225.0,0.0
+366,no,,2612,living,living,no,0.0,0.0,0.0,0.0,2612,0,2612.0,0.0
+367,no,,2217,living,living,yes,0.0,0.0,0.0,0.0,2217,0,2217.0,0.0
+368,yes,1484.0,1748,living,living,no,,0.0,0.0,0.0,1484,1,1748.0,0.0
+369,no,,3760,deceased,deceased tumor specific,no,0.0,1.0,,0.0,3760,0,3760.0,1.0
+370,yes,54.0,1797,living,living,yes,1.0,0.0,0.0,0.0,54,1,1797.0,0.0
+371,no,,3751,living,living,no,0.0,0.0,0.0,0.0,3751,0,3751.0,0.0
+372,no,,2475,living,living,yes,0.0,0.0,0.0,0.0,2475,0,2475.0,0.0
+373,no,,920,living,living,yes,,0.0,,,920,0,920.0,0.0
+374,no,,196,living,living,yes,,0.0,,,196,0,196.0,0.0
+375,no,,1251,living,living,no,0.0,0.0,0.0,0.0,1251,0,1251.0,0.0
+376,no,,1370,living,living,no,0.0,0.0,0.0,0.0,1370,0,1370.0,0.0
+377,no,,1342,deceased,deceased not tumor specific,no,0.0,,,,1342,0,,
+378,no,,849,living,living,no,,0.0,,,849,0,849.0,0.0
+379,no,,106,deceased,deceased,no,,1.0,1.0,1.0,106,0,106.0,1.0
+380,no,,56,living,living,no,,0.0,,,56,0,56.0,0.0
+381,yes,945.0,1177,deceased,deceased tumor specific,no,1.0,1.0,,0.0,945,1,1177.0,1.0
+383,yes,1305.0,1479,deceased,deceased tumor specific,yes,,1.0,,0.0,1305,1,1479.0,1.0
+384,yes,169.0,291,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,169,1,291.0,1.0
+385,yes,86.0,562,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,86,1,562.0,1.0
+386,no,,362,living,living,no,,0.0,,,362,0,362.0,0.0
+387,no,,315,living,living,yes,,0.0,,,315,0,315.0,0.0
+388,no,,148,living,living,no,,0.0,,,148,0,148.0,0.0
+389,no,,3088,living,living,no,0.0,0.0,0.0,0.0,3088,0,3088.0,0.0
+390,no,,1751,living,living,no,0.0,0.0,0.0,0.0,1751,0,1751.0,0.0
+391,yes,670.0,1072,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,670,1,1072.0,1.0
+392,no,,1128,living,living,no,0.0,0.0,0.0,0.0,1128,0,1128.0,0.0
+393,no,,2499,living,living,yes,0.0,0.0,0.0,0.0,2499,0,2499.0,0.0
+394,no,,350,living,living,yes,,0.0,,,350,0,350.0,0.0
+396,no,,2737,living,living,yes,0.0,0.0,0.0,0.0,2737,0,2737.0,0.0
+397,no,,2149,living,living,no,0.0,0.0,0.0,0.0,2149,0,2149.0,0.0
+398,no,,2578,living,living,no,0.0,0.0,0.0,0.0,2578,0,2578.0,0.0
+399,no,,113,deceased,deceased tumor specific,no,,1.0,1.0,1.0,113,0,113.0,1.0
+400,no,,335,living,living,yes,,0.0,,,335,0,335.0,0.0
+401,no,,931,living,living,yes,,0.0,,,931,0,931.0,0.0
+402,no,,2728,living,living,no,0.0,0.0,0.0,0.0,2728,0,2728.0,0.0
+403,yes,804.0,842,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,804,1,842.0,1.0
+404,no,,1346,living,living,no,0.0,0.0,0.0,0.0,1346,0,1346.0,0.0
+405,no,,954,living,living,yes,,0.0,,,954,0,954.0,0.0
+406,no,,234,living,living,no,,0.0,,,234,0,234.0,0.0
+407,no,,1220,living,living,no,0.0,0.0,0.0,0.0,1220,0,1220.0,0.0
+408,no,,1054,living,living,no,,0.0,,,1054,0,1054.0,0.0
+409,no,,1676,living,living,no,0.0,0.0,0.0,0.0,1676,0,1676.0,0.0
+410,no,,2911,living,living,no,0.0,0.0,0.0,0.0,2911,0,2911.0,0.0
+411,no,,2428,living,living,no,0.0,0.0,0.0,0.0,2428,0,2428.0,0.0
+412,no,,2436,living,living,no,0.0,0.0,0.0,0.0,2436,0,2436.0,0.0
+413,no,,2789,living,living,no,0.0,0.0,0.0,0.0,2789,0,2789.0,0.0
+414,no,,960,living,living,no,,0.0,,,960,0,960.0,0.0
+415,yes,353.0,705,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,353,1,705.0,1.0
+416,no,,24,living,living,no,,0.0,,,24,0,24.0,0.0
+417,no,,145,deceased,deceased tumor specific,no,,1.0,1.0,1.0,145,0,145.0,1.0
+418,yes,388.0,548,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,388,1,548.0,1.0
+419,no,,2669,living,living,yes,0.0,0.0,0.0,0.0,2669,0,2669.0,0.0
+420,no,,2853,living,living,no,0.0,0.0,0.0,0.0,2853,0,2853.0,0.0
+421,yes,405.0,891,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,405,1,891.0,1.0
+422,no,,1185,living,living,no,0.0,0.0,0.0,0.0,1185,0,1185.0,0.0
+423,no,,3037,living,living,yes,0.0,0.0,0.0,0.0,3037,0,3037.0,0.0
+424,yes,135.0,414,deceased,deceased not tumor specific,yes,1.0,,,,135,1,,
+425,no,,261,living,living,no,,0.0,,,261,0,261.0,0.0
+426,no,,415,living,living,no,,0.0,,,415,0,415.0,0.0
+427,no,,2810,living,living,yes,0.0,0.0,0.0,0.0,2810,0,2810.0,0.0
+428,no,,1121,living,living,no,0.0,0.0,0.0,0.0,1121,0,1121.0,0.0
+429,yes,696.0,1835,living,living,no,1.0,0.0,0.0,0.0,696,1,1835.0,0.0
+430,no,,1720,living,living,no,0.0,0.0,0.0,0.0,1720,0,1720.0,0.0
+431,no,,1323,living,living,no,0.0,0.0,0.0,0.0,1323,0,1323.0,0.0
+432,yes,237.0,1230,living,living,no,1.0,0.0,0.0,0.0,237,1,1230.0,0.0
+433,yes,1118.0,2194,deceased,deceased tumor specific,yes,,1.0,,0.0,1118,1,2194.0,1.0
+434,yes,683.0,1418,deceased,deceased tumor specific,yes,1.0,1.0,,0.0,683,1,1418.0,1.0
+435,no,,413,deceased,deceased tumor specific,no,,1.0,1.0,1.0,413,0,413.0,1.0
+436,yes,250.0,515,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,250,1,515.0,1.0
+439,yes,309.0,392,living,living,yes,1.0,0.0,,,309,1,392.0,0.0
+441,no,,2807,living,living,yes,0.0,0.0,0.0,0.0,2807,0,2807.0,0.0
+442,no,,729,living,living,yes,,0.0,,,729,0,729.0,0.0
+443,no,,2744,living,living,no,0.0,0.0,0.0,0.0,2744,0,2744.0,0.0
+444,no,,2038,deceased,deceased tumor specific,no,0.0,1.0,,0.0,2038,0,2038.0,1.0
+445,no,,660,living,living,no,,0.0,,,660,0,660.0,0.0
+446,no,,1811,living,living,yes,0.0,0.0,0.0,0.0,1811,0,1811.0,0.0
+447,no,,1641,living,living,yes,0.0,0.0,0.0,0.0,1641,0,1641.0,0.0
+449,no,,842,living,living,no,,0.0,,,842,0,842.0,0.0
+450,no,,510,living,living,no,,0.0,,,510,0,510.0,0.0
+451,no,,2167,deceased,deceased not tumor specific,yes,0.0,,,,2167,0,,
+452,no,,2695,living,living,no,0.0,0.0,0.0,0.0,2695,0,2695.0,0.0
+453,no,,2310,living,living,yes,0.0,0.0,0.0,0.0,2310,0,2310.0,0.0
+454,no,,3053,living,living,no,0.0,0.0,0.0,0.0,3053,0,3053.0,0.0
+455,no,,47,living,living,no,,0.0,,,47,0,47.0,0.0
+456,no,,1041,living,living,no,,0.0,,,1041,0,1041.0,0.0
+457,no,,117,living,living,no,,0.0,,,117,0,117.0,0.0
+458,no,,290,living,living,yes,,0.0,,,290,0,290.0,0.0
+459,no,,1160,deceased,deceased not tumor specific,no,0.0,,,,1160,0,,
+460,no,,38,deceased,deceased not tumor specific,no,,,,,38,0,,
+461,yes,1919.0,2751,living,living,yes,,0.0,0.0,0.0,1919,1,2751.0,0.0
+462,no,,2169,living,living,yes,0.0,0.0,0.0,0.0,2169,0,2169.0,0.0
+463,no,,939,deceased,deceased not tumor specific,no,,,,,939,0,,
+464,yes,129.0,2147,deceased,deceased tumor specific,no,1.0,1.0,,0.0,129,1,2147.0,1.0
+465,no,,1955,living,living,yes,0.0,0.0,0.0,0.0,1955,0,1955.0,0.0
+466,yes,224.0,692,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,224,1,692.0,1.0
+467,no,,2260,living,living,no,0.0,0.0,0.0,0.0,2260,0,2260.0,0.0
+468,yes,1807.0,1873,living,living,no,,0.0,0.0,0.0,1807,1,1873.0,0.0
+469,no,,1496,living,living,yes,0.0,0.0,0.0,0.0,1496,0,1496.0,0.0
+470,yes,1279.0,2996,living,living,yes,,0.0,0.0,0.0,1279,1,2996.0,0.0
+471,no,,98,living,living,no,,0.0,,,98,0,98.0,0.0
+472,no,,1771,living,living,yes,0.0,0.0,0.0,0.0,1771,0,1771.0,0.0
+473,no,,242,living,living,no,,0.0,,,242,0,242.0,0.0
+474,no,,155,living,living,no,,0.0,,,155,0,155.0,0.0
+475,no,,3275,living,living,no,0.0,0.0,0.0,0.0,3275,0,3275.0,0.0
+476,no,,1092,living,living,no,,0.0,,,1092,0,1092.0,0.0
+477,yes,926.0,1440,living,living,yes,1.0,0.0,0.0,0.0,926,1,1440.0,0.0
+478,no,,1673,living,living,no,0.0,0.0,0.0,0.0,1673,0,1673.0,0.0
+479,no,,2040,living,living,no,0.0,0.0,0.0,0.0,2040,0,2040.0,0.0
+480,no,,1011,living,living,no,,0.0,,,1011,0,1011.0,0.0
+481,no,,154,living,living,no,,0.0,,,154,0,154.0,0.0
+482,no,,3222,living,living,no,0.0,0.0,0.0,0.0,3222,0,3222.0,0.0
+483,no,,4118,living,living,yes,0.0,0.0,0.0,0.0,4118,0,4118.0,0.0
+485,no,,2512,living,living,no,0.0,0.0,0.0,0.0,2512,0,2512.0,0.0
+486,no,,4500,deceased,deceased not tumor specific,no,0.0,,,,4500,0,,
+487,no,,1045,living,living,no,,0.0,,,1045,0,1045.0,0.0
+488,no,,2584,living,living,yes,0.0,0.0,0.0,0.0,2584,0,2584.0,0.0
+489,no,,49,living,living,no,,0.0,,,49,0,49.0,0.0
+490,no,,1494,living,living,yes,0.0,0.0,0.0,0.0,1494,0,1494.0,0.0
+491,no,,1129,living,living,yes,0.0,0.0,0.0,0.0,1129,0,1129.0,0.0
+492,no,,3124,living,living,yes,0.0,0.0,0.0,0.0,3124,0,3124.0,0.0
+493,no,,1843,living,living,yes,0.0,0.0,0.0,0.0,1843,0,1843.0,0.0
+494,no,,2312,living,living,no,0.0,0.0,0.0,0.0,2312,0,2312.0,0.0
+495,no,,1059,living,living,no,,0.0,,,1059,0,1059.0,0.0
+496,no,,1106,living,living,no,0.0,0.0,0.0,0.0,1106,0,1106.0,0.0
+498,no,,1347,living,living,no,0.0,0.0,0.0,0.0,1347,0,1347.0,0.0
+499,no,,775,living,living,no,,0.0,,,775,0,775.0,0.0
+500,no,,2502,living,living,yes,0.0,0.0,0.0,0.0,2502,0,2502.0,0.0
+501,no,,48,deceased,deceased not tumor specific,no,,,,,48,0,,
+502,yes,518.0,3077,living,living,no,1.0,0.0,0.0,0.0,518,1,3077.0,0.0
+503,no,,1941,living,living,yes,0.0,0.0,0.0,0.0,1941,0,1941.0,0.0
+504,no,,1581,living,living,yes,0.0,0.0,0.0,0.0,1581,0,1581.0,0.0
+505,no,,334,living,living,no,,0.0,,,334,0,334.0,0.0
+506,yes,947.0,1711,deceased,deceased tumor specific,no,1.0,1.0,,0.0,947,1,1711.0,1.0
+507,yes,58.0,175,deceased,deceased not tumor specific,yes,1.0,,,,58,1,,
+508,no,,306,living,living,no,,0.0,,,306,0,306.0,0.0
+509,no,,3337,living,living,yes,0.0,0.0,0.0,0.0,3337,0,3337.0,0.0
+510,yes,356.0,454,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,356,1,454.0,1.0
+511,no,,982,living,living,yes,,0.0,,,982,0,982.0,0.0
+512,no,,103,deceased,deceased tumor specific,no,,1.0,1.0,1.0,103,0,103.0,1.0
+513,no,,1022,deceased,deceased not tumor specific,no,,,,,1022,0,,
+514,no,,595,living,living,yes,,0.0,,,595,0,595.0,0.0
+516,no,,207,deceased,deceased not tumor specific,no,,,,,207,0,,
+517,no,,282,living,living,no,,0.0,,,282,0,282.0,0.0
+518,no,,99,living,living,no,,0.0,,,99,0,99.0,0.0
+519,no,,1357,living,living,yes,0.0,0.0,0.0,0.0,1357,0,1357.0,0.0
+520,yes,285.0,823,living,living,no,1.0,0.0,,,285,1,823.0,0.0
+521,yes,49.0,133,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,49,1,133.0,1.0
+522,no,,247,living,living,yes,,0.0,,,247,0,247.0,0.0
+523,no,,1358,living,living,yes,0.0,0.0,0.0,0.0,1358,0,1358.0,0.0
+524,no,,1090,living,living,no,,0.0,,,1090,0,1090.0,0.0
+525,no,,1675,living,living,no,0.0,0.0,0.0,0.0,1675,0,1675.0,0.0
+527,no,,3728,deceased,deceased not tumor specific,no,0.0,,,,3728,0,,
+528,no,,3178,living,living,no,0.0,0.0,0.0,0.0,3178,0,3178.0,0.0
+529,no,,1003,living,living,no,,0.0,,,1003,0,1003.0,0.0
+530,yes,460.0,1453,living,living,yes,1.0,0.0,0.0,0.0,460,1,1453.0,0.0
+531,no,,2578,living,living,no,0.0,0.0,0.0,0.0,2578,0,2578.0,0.0
+532,no,,3232,living,living,yes,0.0,0.0,0.0,0.0,3232,0,3232.0,0.0
+533,no,,89,deceased,deceased not tumor specific,no,,,,,89,0,,
+534,no,,2455,living,living,no,0.0,0.0,0.0,0.0,2455,0,2455.0,0.0
+535,no,,1004,living,living,no,,0.0,,,1004,0,1004.0,0.0
+536,no,,1133,living,living,no,0.0,0.0,0.0,0.0,1133,0,1133.0,0.0
+538,yes,138.0,141,living,living,no,1.0,0.0,,,138,1,141.0,0.0
+539,yes,132.0,661,living,living,yes,1.0,0.0,,,132,1,661.0,0.0
+540,no,,1409,living,living,yes,0.0,0.0,0.0,0.0,1409,0,1409.0,0.0
+541,yes,286.0,299,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,286,1,299.0,1.0
+542,no,,1546,deceased,deceased not tumor specific,no,0.0,,,,1546,0,,
+543,no,,2055,living,living,yes,0.0,0.0,0.0,0.0,2055,0,2055.0,0.0
+544,no,,47,deceased,deceased not tumor specific,no,,,,,47,0,,
+545,no,,2400,living,living,no,0.0,0.0,0.0,0.0,2400,0,2400.0,0.0
+546,no,,441,living,living,no,,0.0,,,441,0,441.0,0.0
+547,no,,2540,living,living,yes,0.0,0.0,0.0,0.0,2540,0,2540.0,0.0
+548,no,,770,living,living,yes,,0.0,,,770,0,770.0,0.0
+549,yes,370.0,370,living,living,no,1.0,0.0,,,370,1,370.0,0.0
+550,no,,104,deceased,deceased not tumor specific,no,,,,,104,0,,
+551,yes,1192.0,1543,living,living,no,,0.0,0.0,0.0,1192,1,1543.0,0.0
+552,no,,4515,living,living,no,0.0,0.0,0.0,0.0,4515,0,4515.0,0.0
+553,yes,2200.0,2326,living,living,no,,0.0,0.0,0.0,2200,1,2326.0,0.0
+554,yes,189.0,256,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,189,1,256.0,1.0
+555,yes,100.0,642,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,100,1,642.0,1.0
+556,no,,1447,living,living,no,0.0,0.0,0.0,0.0,1447,0,1447.0,0.0
+557,no,,1329,living,living,no,0.0,0.0,0.0,0.0,1329,0,1329.0,0.0
+558,no,,926,living,living,no,,0.0,,,926,0,926.0,0.0
+559,no,,965,living,living,no,,0.0,,,965,0,965.0,0.0
+560,no,,3549,living,living,no,0.0,0.0,0.0,0.0,3549,0,3549.0,0.0
+561,no,,44,living,living,no,,0.0,,,44,0,44.0,0.0
+562,no,,776,living,living,no,,0.0,,,776,0,776.0,0.0
+563,no,,1885,living,living,yes,0.0,0.0,0.0,0.0,1885,0,1885.0,0.0
+564,no,,1363,living,living,no,0.0,0.0,0.0,0.0,1363,0,1363.0,0.0
+565,no,,1798,living,living,no,0.0,0.0,0.0,0.0,1798,0,1798.0,0.0
+566,no,,405,living,living,no,,0.0,,,405,0,405.0,0.0
+567,no,,2876,living,living,no,0.0,0.0,0.0,0.0,2876,0,2876.0,0.0
+568,no,,2786,living,living,no,0.0,0.0,0.0,0.0,2786,0,2786.0,0.0
+569,no,,75,living,living,no,,0.0,,,75,0,75.0,0.0
+570,yes,412.0,433,living,living,no,1.0,0.0,,,412,1,433.0,0.0
+572,yes,1069.0,2771,living,living,yes,1.0,0.0,0.0,0.0,1069,1,2771.0,0.0
+573,yes,892.0,955,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,892,1,955.0,1.0
+574,no,,1299,living,living,no,0.0,0.0,0.0,0.0,1299,0,1299.0,0.0
+575,no,,3486,living,living,no,0.0,0.0,0.0,0.0,3486,0,3486.0,0.0
+576,no,,983,deceased,deceased not tumor specific,no,,,,,983,0,,
+577,no,,3031,living,living,no,0.0,0.0,0.0,0.0,3031,0,3031.0,0.0
+578,no,,914,living,living,no,,0.0,,,914,0,914.0,0.0
+579,yes,510.0,694,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,510,1,694.0,1.0
+580,no,,1735,living,living,yes,0.0,0.0,0.0,0.0,1735,0,1735.0,0.0
+581,no,,1771,living,living,yes,0.0,0.0,0.0,0.0,1771,0,1771.0,0.0
+583,yes,68.0,342,living,living,yes,1.0,0.0,,,68,1,342.0,0.0
+584,no,,1189,deceased,deceased not tumor specific,no,0.0,,,,1189,0,,
+585,no,,1311,living,living,no,0.0,0.0,0.0,0.0,1311,0,1311.0,0.0
+586,yes,504.0,1219,living,living,yes,1.0,0.0,0.0,0.0,504,1,1219.0,0.0
+587,no,,530,living,living,no,,0.0,,,530,0,530.0,0.0
+588,yes,153.0,153,living,living,no,1.0,0.0,,,153,1,153.0,0.0
+589,no,,1474,deceased,deceased not tumor specific,no,0.0,,,,1474,0,,
+590,no,,3973,living,living,no,0.0,0.0,0.0,0.0,3973,0,3973.0,0.0
+591,yes,230.0,1159,living,living,no,1.0,0.0,0.0,0.0,230,1,1159.0,0.0
+592,no,,54,living,living,no,,0.0,,,54,0,54.0,0.0
+593,no,,1069,living,living,no,,0.0,,,1069,0,1069.0,0.0
+594,yes,1123.0,1419,living,living,yes,,0.0,0.0,0.0,1123,1,1419.0,0.0
+595,no,,644,living,living,no,,0.0,,,644,0,644.0,0.0
+596,no,,344,living,living,yes,,0.0,,,344,0,344.0,0.0
+597,no,,222,living,living,yes,,0.0,,,222,0,222.0,0.0
+598,no,,798,living,living,yes,,0.0,,,798,0,798.0,0.0
+599,no,,2693,living,living,no,0.0,0.0,0.0,0.0,2693,0,2693.0,0.0
+600,no,,3198,living,living,no,0.0,0.0,0.0,0.0,3198,0,3198.0,0.0
+601,no,,3017,living,living,no,0.0,0.0,0.0,0.0,3017,0,3017.0,0.0
+602,yes,254.0,640,living,living,no,1.0,0.0,,,254,1,640.0,0.0
+603,no,,1848,deceased,deceased not tumor specific,no,0.0,,,,1848,0,,
+604,yes,398.0,584,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,398,1,584.0,1.0
+605,no,,1271,living,living,no,0.0,0.0,0.0,0.0,1271,0,1271.0,0.0
+606,no,,1359,deceased,deceased not tumor specific,no,0.0,,,,1359,0,,
+607,yes,1083.0,1522,deceased,deceased tumor specific,no,1.0,1.0,,0.0,1083,1,1522.0,1.0
+608,no,,2379,living,living,yes,0.0,0.0,0.0,0.0,2379,0,2379.0,0.0
+609,no,,3571,living,living,no,0.0,0.0,0.0,0.0,3571,0,3571.0,0.0
+610,no,,1498,living,living,no,0.0,0.0,0.0,0.0,1498,0,1498.0,0.0
+611,no,,2327,living,living,yes,0.0,0.0,0.0,0.0,2327,0,2327.0,0.0
+612,no,,222,living,living,no,,0.0,,,222,0,222.0,0.0
+613,no,,1625,deceased,deceased not tumor specific,yes,0.0,,,,1625,0,,
+614,yes,1021.0,2131,deceased,deceased not tumor specific,no,1.0,,,,1021,1,,
+615,no,,3352,living,living,no,0.0,0.0,0.0,0.0,3352,0,3352.0,0.0
+616,yes,304.0,577,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,304,1,577.0,1.0
+617,yes,1190.0,1436,living,living,yes,,0.0,0.0,0.0,1190,1,1436.0,0.0
+618,no,,2436,living,living,no,0.0,0.0,0.0,0.0,2436,0,2436.0,0.0
+619,no,,1775,living,living,yes,0.0,0.0,0.0,0.0,1775,0,1775.0,0.0
+620,no,,460,living,living,yes,,0.0,,,460,0,460.0,0.0
+621,yes,476.0,1023,living,living,yes,1.0,0.0,,,476,1,1023.0,0.0
+622,yes,2056.0,3716,living,living,no,,0.0,0.0,0.0,2056,1,3716.0,0.0
+623,no,,2861,living,living,yes,0.0,0.0,0.0,0.0,2861,0,2861.0,0.0
+624,no,,2640,living,living,no,0.0,0.0,0.0,0.0,2640,0,2640.0,0.0
+625,yes,344.0,374,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,344,1,374.0,1.0
+626,no,,21,living,living,no,,0.0,,,21,0,21.0,0.0
+627,no,,2463,living,living,yes,0.0,0.0,0.0,0.0,2463,0,2463.0,0.0
+628,no,,3302,living,living,no,0.0,0.0,0.0,0.0,3302,0,3302.0,0.0
+630,yes,79.0,3073,living,living,no,1.0,0.0,0.0,0.0,79,1,3073.0,0.0
+631,yes,259.0,707,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,259,1,707.0,1.0
+632,yes,1967.0,2163,living,living,yes,,0.0,0.0,0.0,1967,1,2163.0,0.0
+634,no,,2569,living,living,no,0.0,0.0,0.0,0.0,2569,0,2569.0,0.0
+635,yes,160.0,1383,living,living,no,1.0,0.0,0.0,0.0,160,1,1383.0,0.0
+636,no,,3202,living,living,yes,0.0,0.0,0.0,0.0,3202,0,3202.0,0.0
+637,no,,175,living,living,no,,0.0,,,175,0,175.0,0.0
+638,no,,2901,living,living,no,0.0,0.0,0.0,0.0,2901,0,2901.0,0.0
+639,no,,801,living,living,no,,0.0,,,801,0,801.0,0.0
+640,no,,23,living,living,no,,0.0,,,23,0,23.0,0.0
+641,no,,2913,living,living,no,0.0,0.0,0.0,0.0,2913,0,2913.0,0.0
+642,no,,1203,living,living,no,0.0,0.0,0.0,0.0,1203,0,1203.0,0.0
+643,no,,540,deceased,deceased,yes,,1.0,1.0,1.0,540,0,540.0,1.0
+644,no,,1145,living,living,yes,0.0,0.0,0.0,0.0,1145,0,1145.0,0.0
+645,yes,287.0,379,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,287,1,379.0,1.0
+646,no,,3517,living,living,yes,0.0,0.0,0.0,0.0,3517,0,3517.0,0.0
+647,no,,1747,living,living,yes,0.0,0.0,0.0,0.0,1747,0,1747.0,0.0
+648,yes,247.0,511,living,living,no,1.0,0.0,,,247,1,511.0,0.0
+649,no,,4221,deceased,deceased not tumor specific,yes,0.0,,,,4221,0,,
+650,no,,1617,deceased,deceased not tumor specific,yes,0.0,,,,1617,0,,
+651,no,,323,living,living,no,,0.0,,,323,0,323.0,0.0
+652,no,,3169,living,living,no,0.0,0.0,0.0,0.0,3169,0,3169.0,0.0
+653,yes,1345.0,2959,deceased,deceased tumor specific,yes,,1.0,,0.0,1345,1,2959.0,1.0
+654,no,,1954,deceased,deceased not tumor specific,no,0.0,,,,1954,0,,
+655,no,,1064,living,living,yes,,0.0,,,1064,0,1064.0,0.0
+656,no,,651,deceased,deceased not tumor specific,no,,,,,651,0,,
+657,no,,2366,living,living,no,0.0,0.0,0.0,0.0,2366,0,2366.0,0.0
+658,no,,1706,living,living,no,0.0,0.0,0.0,0.0,1706,0,1706.0,0.0
+659,no,,1959,living,living,yes,0.0,0.0,0.0,0.0,1959,0,1959.0,0.0
+660,no,,2605,living,living,no,0.0,0.0,0.0,0.0,2605,0,2605.0,0.0
+661,no,,3600,living,living,yes,0.0,0.0,0.0,0.0,3600,0,3600.0,0.0
+662,yes,95.0,857,deceased,deceased,yes,1.0,1.0,1.0,1.0,95,1,857.0,1.0
+663,no,,1803,living,living,yes,0.0,0.0,0.0,0.0,1803,0,1803.0,0.0
+664,no,,142,living,living,yes,,0.0,,,142,0,142.0,0.0
+665,no,,2474,deceased,deceased not tumor specific,yes,0.0,,,,2474,0,,
+666,no,,888,living,living,yes,,0.0,,,888,0,888.0,0.0
+667,no,,728,deceased,deceased tumor specific,no,,1.0,1.0,1.0,728,0,728.0,1.0
+668,no,,1142,deceased,deceased not tumor specific,yes,0.0,,,,1142,0,,
+669,no,,2383,living,living,no,0.0,0.0,0.0,0.0,2383,0,2383.0,0.0
+670,no,,1805,living,living,no,0.0,0.0,0.0,0.0,1805,0,1805.0,0.0
+671,yes,285.0,890,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,285,1,890.0,1.0
+672,no,,866,deceased,deceased tumor specific,yes,,1.0,1.0,1.0,866,0,866.0,1.0
+673,no,,3295,deceased,deceased not tumor specific,no,0.0,,,,3295,0,,
+674,no,,9,living,living,no,,0.0,,,9,0,9.0,0.0
+675,no,,1862,deceased,deceased not tumor specific,yes,0.0,,,,1862,0,,
+676,no,,238,living,living,no,,0.0,,,238,0,238.0,0.0
+677,no,,575,living,living,no,,0.0,,,575,0,575.0,0.0
+678,no,,1432,living,living,yes,0.0,0.0,0.0,0.0,1432,0,1432.0,0.0
+679,yes,434.0,664,living,living,no,1.0,0.0,,,434,1,664.0,0.0
+680,yes,345.0,408,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,345,1,408.0,1.0
+681,yes,300.0,733,living,living,yes,1.0,0.0,,,300,1,733.0,0.0
+682,no,,276,deceased,deceased not tumor specific,yes,,,,,276,0,,
+683,no,,709,living,living,no,,0.0,,,709,0,709.0,0.0
+684,no,,1651,living,living,no,0.0,0.0,0.0,0.0,1651,0,1651.0,0.0
+685,no,,706,living,living,no,,0.0,,,706,0,706.0,0.0
+687,no,,1540,living,living,no,0.0,0.0,0.0,0.0,1540,0,1540.0,0.0
+688,no,,811,living,living,yes,,0.0,,,811,0,811.0,0.0
+689,no,,2625,living,living,yes,0.0,0.0,0.0,0.0,2625,0,2625.0,0.0
+690,no,,1400,living,living,no,0.0,0.0,0.0,0.0,1400,0,1400.0,0.0
+691,yes,1169.0,1669,deceased,deceased tumor specific,yes,,1.0,,0.0,1169,1,1669.0,1.0
+692,no,,25,living,living,no,,0.0,,,25,0,25.0,0.0
+693,yes,3002.0,3085,deceased,deceased tumor specific,yes,,1.0,,0.0,3002,1,3085.0,1.0
+695,no,,1357,living,living,yes,0.0,0.0,0.0,0.0,1357,0,1357.0,0.0
+696,no,,763,living,living,no,,0.0,,,763,0,763.0,0.0
+697,no,,374,living,living,no,,0.0,,,374,0,374.0,0.0
+698,no,,1834,living,living,no,0.0,0.0,0.0,0.0,1834,0,1834.0,0.0
+699,no,,203,living,living,no,,0.0,,,203,0,203.0,0.0
+700,yes,398.0,1492,deceased,deceased tumor specific,yes,1.0,1.0,,0.0,398,1,1492.0,1.0
+701,yes,1430.0,1582,living,living,no,,0.0,0.0,0.0,1430,1,1582.0,0.0
+702,yes,269.0,2282,living,living,yes,1.0,0.0,0.0,0.0,269,1,2282.0,0.0
+703,yes,659.0,823,living,living,no,1.0,0.0,,,659,1,823.0,0.0
+704,yes,311.0,1626,deceased,deceased tumor specific,no,1.0,1.0,,0.0,311,1,1626.0,1.0
+705,no,,2106,living,living,no,0.0,0.0,0.0,0.0,2106,0,2106.0,0.0
+706,no,,1517,living,living,yes,0.0,0.0,0.0,0.0,1517,0,1517.0,0.0
+707,no,,1784,living,living,yes,0.0,0.0,0.0,0.0,1784,0,1784.0,0.0
+708,no,,368,deceased,deceased not tumor specific,no,,,,,368,0,,
+709,yes,199.0,424,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,199,1,424.0,1.0
+711,no,,1914,living,living,yes,0.0,0.0,0.0,0.0,1914,0,1914.0,0.0
+712,no,,2189,living,living,yes,0.0,0.0,0.0,0.0,2189,0,2189.0,0.0
+713,yes,1372.0,2107,living,living,yes,,0.0,0.0,0.0,1372,1,2107.0,0.0
+714,yes,778.0,1087,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,778,1,1087.0,1.0
+715,no,,1031,living,living,yes,,0.0,,,1031,0,1031.0,0.0
+716,no,,2332,living,living,no,0.0,0.0,0.0,0.0,2332,0,2332.0,0.0
+717,no,,373,deceased,deceased not tumor specific,yes,,,,,373,0,,
+718,no,,728,living,living,no,,0.0,,,728,0,728.0,0.0
+719,yes,91.0,1363,living,living,yes,1.0,0.0,0.0,0.0,91,1,1363.0,0.0
+720,no,,1237,deceased,deceased,no,0.0,1.0,,0.0,1237,0,1237.0,1.0
+721,yes,852.0,1330,deceased,deceased,yes,1.0,1.0,,0.0,852,1,1330.0,1.0
+722,yes,590.0,605,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,590,1,605.0,1.0
+723,no,,751,living,living,yes,,0.0,,,751,0,751.0,0.0
+724,no,,1276,deceased,deceased tumor specific,no,0.0,1.0,,0.0,1276,0,1276.0,1.0
+725,yes,250.0,997,living,living,yes,1.0,0.0,,,250,1,997.0,0.0
+726,no,,1988,living,living,yes,0.0,0.0,0.0,0.0,1988,0,1988.0,0.0
+727,yes,447.0,788,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,447,1,788.0,1.0
+728,no,,206,deceased,deceased not tumor specific,no,,,,,206,0,,
+730,no,,1091,living,living,no,,0.0,,,1091,0,1091.0,0.0
+731,yes,362.0,908,living,living,yes,1.0,0.0,,,362,1,908.0,0.0
+732,no,,2660,deceased,deceased not tumor specific,no,0.0,,,,2660,0,,
+733,no,,5163,living,living,no,0.0,0.0,0.0,0.0,5163,0,5163.0,0.0
+734,yes,548.0,1576,living,living,no,1.0,0.0,0.0,0.0,548,1,1576.0,0.0
+735,yes,356.0,372,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,356,1,372.0,1.0
+736,yes,187.0,1667,living,living,no,1.0,0.0,0.0,0.0,187,1,1667.0,0.0
+737,no,,716,living,living,yes,,0.0,,,716,0,716.0,0.0
+738,no,,1967,living,living,yes,0.0,0.0,0.0,0.0,1967,0,1967.0,0.0
+739,no,,463,living,living,yes,,0.0,,,463,0,463.0,0.0
+740,yes,252.0,537,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,252,1,537.0,1.0
+741,no,,167,deceased,deceased not tumor specific,no,,,,,167,0,,
+742,no,,1999,living,living,yes,0.0,0.0,0.0,0.0,1999,0,1999.0,0.0
+743,no,,3072,deceased,deceased not tumor specific,yes,0.0,,,,3072,0,,
+744,no,,431,living,living,yes,,0.0,,,431,0,431.0,0.0
+745,no,,1855,living,living,yes,0.0,0.0,0.0,0.0,1855,0,1855.0,0.0
+746,no,,1646,living,living,yes,0.0,0.0,0.0,0.0,1646,0,1646.0,0.0
+747,yes,579.0,1654,living,living,no,1.0,0.0,0.0,0.0,579,1,1654.0,0.0
+748,yes,363.0,474,deceased,deceased tumor specific,yes,1.0,1.0,1.0,1.0,363,1,474.0,1.0
+749,no,,38,living,living,no,,0.0,,,38,0,38.0,0.0
+750,no,,758,living,living,no,,0.0,,,758,0,758.0,0.0
+751,no,,2270,deceased,deceased not tumor specific,no,0.0,,,,2270,0,,
+752,no,,2848,living,living,no,0.0,0.0,0.0,0.0,2848,0,2848.0,0.0
+753,no,,920,deceased,deceased not tumor specific,yes,,,,,920,0,,
+754,no,,174,deceased,deceased tumor specific,yes,,1.0,1.0,1.0,174,0,174.0,1.0
+755,no,,511,living,living,no,,0.0,,,511,0,511.0,0.0
+756,no,,336,living,living,no,,0.0,,,336,0,336.0,0.0
+757,no,,292,living,living,no,,0.0,,,292,0,292.0,0.0
+758,no,,3253,living,living,no,0.0,0.0,0.0,0.0,3253,0,3253.0,0.0
+760,yes,132.0,484,deceased,deceased,yes,1.0,1.0,1.0,1.0,132,1,484.0,1.0
+761,yes,606.0,1082,deceased,deceased tumor specific,no,1.0,1.0,1.0,1.0,606,1,1082.0,1.0
+762,no,,1644,living,living,no,0.0,0.0,0.0,0.0,1644,0,1644.0,0.0
+763,no,,1689,living,living,no,0.0,0.0,0.0,0.0,1689,0,1689.0,0.0

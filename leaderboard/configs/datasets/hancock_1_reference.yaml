@@ -1,0 +1,199 @@
+# HANCOCK PD-L1 Dataset Configuration — 3-year recurrence (MIL, binary)
+# Dataset: patient-level MIL over PD-L1 TMA cores, head-and-neck cancer.
+# Tile size: 256x256 RGB @ 0.5 um/px  |  722 patients, ~200k tiles.
+#
+# Endpoint: `recurrence_3y_label` — the paper's 3-year landmark.
+#   positive = recurred within 3 years
+#   negative = no recurrence AND at least 3 years of follow-up
+#   excluded = everyone else, i.e. no recurrence
+#              with < 3 years of follow-up (235), AND recurrence after 3
+#              years (27; 20 train / 4 val / 3 test). The latter were
+#              recurrence-free at the landmark but are NaN rather than 0
+#              (the Hub mirror's `recurrence_3y_label`),
+#              which likely drops some harder negatives.
+# On the published 722-patient cohort: 136 positive / 324 negative /
+# 262 excluded -> usable n = 460 (train 293 / val 78 / test 89).
+#
+# The 262 excluded patients are NaN in this column and are dropped by
+# HancockDataset itself; `DatasetSplitProvider` then restricts the
+# manifest's split lists to the survivors. Splits derive from HANCOCK's
+# official `dataset_split_in` partition, with val carved out of train.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+max_tiles: &max_tiles 1000
+
+dataset:
+  source: sepia.datasets.hancock
+  type: HancockDataset
+
+  metadata_name: "metadata.csv"
+
+  # Endpoint selection. One dataset class serves every HANCOCK endpoint;
+  # patients with no value for this column are excluded from this task.
+  label_column: "recurrence_3y_label"
+  label_as_str: true
+
+  # data_dir and splits_path — set in the model client config.
+
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   applied before model_transform. Defined here for feature extraction
+  #   only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing.
+  #   Defined here for feature extraction only; overwritten at benchmark time.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [256, 256]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+    label_processor:
+      source: sepia.transforms.label
+      type: LabelEncoderTransform
+      label_to_idx:
+        "0": 0
+        "1": 1
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+# The dataset owns the splits: it reads the manifest and intersects it
+# with the patients this endpoint actually covers. A plain
+# JsonSplitProvider would reference the 262 excluded patients and fail.
+splits_provider:
+  source: sepia.splits.provider
+  type: DatasetSplitProvider
+  dataset: {}
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# ABMIL head for WSI classification.
+head:
+  # in_features: to be overridden in model client config.
+  hidden_features: 256
+  nb_classes: 2
+  dropout: 0.5
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  source: sepia.tasks.wsi_classification
+  type: WSIClassificationTask
+  max_tiles: *max_tiles
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.00005
+  weight_decay: 0.001
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.001]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
+
+runner:
+  # 3 seeds, the benchmark-wide floor. Measured on the
+  # committed multi-model results: seed noise is small against the spread
+  # across models (ratio 0.00-0.33) but LARGE against the gap between
+  # adjacent models -- 49-95% of adjacent pairs on cish / ftu / deepliif /
+  # her2 / lynsec / lysto sit inside seed noise, so a ranking is not
+  # readable without an error bar. 3 is the floor that produces one.
+  n_models_per_split: 3
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 300
+  # 293 train patients / batch 8 = 37 steps per epoch.
+  nb_steps: 11100
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 30
+  monitor_metric: "loss"
+  monitor_mode: "min"

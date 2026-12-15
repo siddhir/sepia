@@ -1,0 +1,631 @@
+/* Sepia's documentation: MkDocs's readthedocs theme (a port of
+   sphinx_rtd_theme, so the wy-* and rst-content classes) restyled after
+   Waiv's other documentation sites, in Waiv's palette and the Funnel
+   typeface (fonts.css). Loaded after the theme's own CSS (mkdocs.yml,
+   extra_css); the leaderboard page (docs/leaderboard/template.html) uses
+   the same palette and type. */
+
+:root {
+  /* Waiv's palette: core */
+  --waiv-purple: #1a094e;
+  --waiv-lilac: #b4b5db;
+  --waiv-white: #ffffff;
+  --waiv-charcoal: #222222;
+  /* tints */
+  --waiv-dark-lilac: #7477b8;
+  --waiv-light-lilac: #d9daec;
+  --waiv-light-grey: #f4f3f6;
+  /* highlights, used sparingly */
+  --waiv-coral: #ff5a60;
+  --waiv-mustard: #e9ac37;
+  --waiv-teal: #1b96a3;
+
+  /* A purple-grey for secondary text: 7.5:1 on white. */
+  --ink-soft: #55526a;
+  --sepia-brown: #835330;
+
+  --font-title: "Funnel Display", "Funnel Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Funnel Sans", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono: SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+/* ---- Page and type ---------------------------------------------------- */
+
+body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  color: var(--waiv-charcoal);
+  background: var(--waiv-white);
+}
+
+.wy-body-for-nav,
+.wy-nav-content-wrap,
+.wy-nav-content {
+  background: var(--waiv-white);
+}
+
+::selection {
+  background: var(--waiv-light-lilac);
+}
+
+/* The theme sets its own face on form controls. */
+input,
+input[type=text],
+input[type=search],
+button,
+select,
+textarea {
+  font-family: var(--font-body);
+}
+
+/* One content column on every page, as wide as the screen allows: the
+   leaderboard's matrix and the Models table are wide, and the other pages
+   keep the same width. */
+.wy-nav-content {
+  max-width: none;
+  padding: 2em 3.2em 3em;
+}
+
+@media screen and (min-width: 1100px) {
+  .wy-nav-content-wrap {
+    background: var(--waiv-white);
+  }
+
+  .wy-nav-content {
+    margin-left: 60px;
+  }
+}
+
+.rst-content p,
+.rst-content ul,
+.rst-content ol,
+.rst-content dl {
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0 0 1.2em;
+}
+
+.rst-content li > ul,
+.rst-content li > ol {
+  margin-bottom: 0.3em;
+}
+
+.rst-content .section ul li,
+.rst-content .section ol li {
+  margin-bottom: 0.3em;
+}
+
+h1, h2, h3, h4, h5, h6,
+.rst-content h1, .rst-content h2, .rst-content h3,
+.rst-content h4, .rst-content h5, .rst-content h6 {
+  font-family: var(--font-title);
+  font-weight: 700;
+  color: var(--waiv-purple);
+  letter-spacing: -0.01em;
+}
+
+.rst-content h1 {
+  font-size: 52px;
+  line-height: 1.08;
+  margin: 0.3em 0 0.6em;
+}
+
+.rst-content h2 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 2em 0 0.7em;
+}
+
+.rst-content h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  margin: 1.8em 0 0.6em;
+}
+
+.rst-content h4 {
+  font-size: 19px;
+  line-height: 1.35;
+  margin: 1.6em 0 0.5em;
+}
+
+/* ---- Links ------------------------------------------------------------ */
+
+a,
+a:visited {
+  color: var(--waiv-purple);
+}
+
+a:hover,
+a:visited:hover {
+  color: var(--waiv-purple);
+}
+
+/* Dark purple reads close to the charcoal text, so links in the text are
+   underlined, in dark lilac; a hover thickens the line. */
+.rst-content .section a {
+  text-decoration: underline;
+  text-decoration-color: var(--waiv-dark-lilac);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.rst-content .section a:hover {
+  text-decoration-color: var(--waiv-purple);
+  text-decoration-thickness: 2px;
+}
+
+.rst-content a.headerlink {
+  text-decoration: none;
+  color: var(--waiv-dark-lilac);
+}
+
+.rst-content a code,
+a code {
+  color: var(--waiv-purple);
+}
+
+a:hover code,
+a:visited code {
+  color: var(--waiv-purple);
+}
+
+/* ---- Code ------------------------------------------------------------- */
+
+.rst-content code,
+.rst-content tt,
+code {
+  font-family: var(--font-mono);
+  font-size: 84%;
+  color: var(--waiv-charcoal);
+  background: var(--waiv-light-grey);
+  border: 1px solid var(--waiv-light-lilac);
+  border-radius: 2px;
+  padding: 1px 5px;
+}
+
+.rst-content .highlight {
+  background: var(--waiv-light-grey);
+  border: 1px solid var(--waiv-light-lilac);
+  margin: 0 0 1.5em;
+  overflow-x: auto;
+}
+
+.rst-content .highlight pre {
+  margin: 0;
+  padding: 14px 18px;
+  font-family: var(--font-mono);
+  font-size: 13.5px;
+  line-height: 1.5;
+  white-space: pre;
+  background: transparent;
+  border: 0;
+}
+
+.rst-content pre code,
+.rst-content .highlight pre code {
+  display: block;
+  padding: 0;
+  font-size: inherit;
+  color: var(--waiv-charcoal);
+  background: transparent;
+  border: 0;
+  white-space: pre;
+}
+
+/* ---- Tables: thin rules, a lilac rule under the header, grey zebra ---- */
+
+.rst-content table.docutils {
+  border: 0;
+  margin-bottom: 1.6em;
+}
+
+.rst-content table.docutils th,
+.rst-content table.docutils td,
+td, th {
+  border: 0 !important;
+  border-bottom: 1px solid var(--waiv-light-lilac) !important;
+}
+
+.rst-content table.docutils thead th {
+  font-weight: 700;
+  color: var(--waiv-purple);
+  background: var(--waiv-white);
+  border-bottom: 2px solid var(--waiv-lilac) !important;
+}
+
+.rst-content table.docutils td,
+.rst-content table.docutils th {
+  font-size: 15px;
+  line-height: 1.45;
+  padding: 9px 14px;
+  white-space: normal;
+}
+
+.rst-content table.docutils:not(.field-list) tr:nth-child(2n-1) td {
+  background-color: var(--waiv-light-grey);
+}
+
+/* ---- Admonitions and details ------------------------------------------ */
+
+.rst-content .admonition,
+.rst-content details {
+  background: var(--waiv-light-grey);
+  border: 1px solid var(--waiv-light-lilac);
+  padding: 12px 16px;
+  margin-bottom: 1.5em;
+}
+
+.rst-content .admonition-title {
+  font-size: 14px;
+  color: var(--waiv-purple);
+  background: var(--waiv-light-lilac);
+  margin: -12px -16px 12px;
+  padding: 6px 16px;
+}
+
+.rst-content .admonition-title::before {
+  content: none;
+}
+
+/* ---- Chips: the board's size, stain and access tags (Models page) ----- */
+
+.rst-content .chip {
+  display: inline-block;
+  min-width: 16px;
+  padding: 0 5px;
+  border: 1px solid var(--waiv-lilac);
+  border-radius: 2px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-align: center;
+  white-space: nowrap;
+  color: #55526a;
+}
+
+.rst-content .chip-st-he { color: #4d4f95; }
+.rst-content .chip-st-ihc { color: #8a5a00; }
+.rst-content .chip-st-both { color: #0d6a74; }
+.rst-content .chip-st-unk { color: #6f6b85; border-style: dashed; }
+.rst-content .chip-access-public { color: #0d6a74; }
+.rst-content .chip-access-gated { color: #8a5a00; }
+.rst-content .chip-access-internal { color: #6f6b85; border-style: dashed; }
+
+/* ---- Buttons: pills with a thin rule ---------------------------------- */
+
+.btn,
+.rst-content .btn,
+.rst-content .section a.btn {
+  display: inline-block;
+  padding: 7px 22px;
+  margin: 0 10px 12px 0;
+  border: 1px solid var(--waiv-purple);
+  border-radius: 30px;
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 2;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-align: center;
+  color: var(--waiv-purple);
+  background: transparent;
+}
+
+.btn:active,
+.btn:focus {
+  padding: 7px 22px;
+  box-shadow: none;
+}
+
+.btn:focus-visible {
+  outline: 2px solid var(--waiv-dark-lilac);
+  outline-offset: 2px;
+}
+
+.btn-primary,
+.btn-primary:visited,
+.rst-content .section a.btn-primary {
+  color: var(--waiv-white) !important;
+  background: var(--waiv-purple) !important;
+}
+
+.btn-primary:hover,
+.rst-content .section a.btn-primary:hover {
+  color: var(--waiv-white) !important;
+  background: var(--waiv-charcoal) !important;
+  border-color: var(--waiv-charcoal);
+}
+
+.btn-neutral,
+.btn-neutral:visited {
+  color: var(--waiv-purple) !important;
+  background: transparent !important;
+}
+
+.btn-neutral:hover,
+.btn-neutral:visited:hover,
+.rst-content .section a.btn-neutral:hover {
+  color: var(--waiv-purple) !important;
+  background: var(--waiv-light-lilac) !important;
+}
+
+/* ---- Breadcrumbs and footer ------------------------------------------- */
+
+.wy-breadcrumbs {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.wy-breadcrumbs a,
+.wy-breadcrumbs a:visited {
+  color: var(--waiv-purple);
+  text-decoration: none;
+}
+
+.wy-breadcrumbs a:hover {
+  text-decoration: underline;
+}
+
+.rst-content hr,
+hr {
+  border-top: 1px solid var(--waiv-light-lilac);
+}
+
+footer,
+.rst-content footer p {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+/* ---- Sidebar ---------------------------------------------------------- */
+
+.wy-nav-side,
+.wy-side-nav-search {
+  background: var(--waiv-light-grey) !important;
+  color: var(--waiv-charcoal);
+}
+
+.wy-nav-side {
+  border-right: 1px solid var(--waiv-light-lilac);
+}
+
+.wy-side-nav-search {
+  padding: 26px 0 6px;
+  margin-bottom: 0;
+}
+
+/* The logo, the wordmark and the tagline (docs/overrides/main.html). */
+.wy-side-nav-search > a.sepia-brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 0;
+  margin: 0 auto;
+  color: var(--waiv-purple);
+  text-decoration: none;
+}
+
+.wy-side-nav-search > a.sepia-brand:hover {
+  background: transparent;
+}
+
+.wy-side-nav-search > a.sepia-brand::before {
+  display: none;
+}
+
+/* The theme draws a logo as a 45px disc on its blue; ours is shown as is. */
+.wy-side-nav-search img.sepia-logo {
+  display: block;
+  width: 72px;
+  height: 72px;
+  margin: 0;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.sepia-wordmark {
+  font-family: var(--font-title);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sepia-brown);
+}
+
+.wy-side-nav-search p.sepia-tagline {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+
+.wy-side-nav-search input[type=text] {
+  width: calc(100% - 32px);
+  margin: 20px 16px 0;
+  padding: 7px 18px;
+  border: 1px solid var(--waiv-lilac);
+  border-radius: 30px;
+  box-shadow: none;
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--waiv-charcoal);
+  background: var(--waiv-white);
+}
+
+.wy-side-nav-search input[type=text]:focus {
+  border-color: var(--waiv-purple);
+  outline: 2px solid var(--waiv-light-lilac);
+  outline-offset: 0;
+}
+
+.wy-side-nav-search input[type=text]::placeholder {
+  color: var(--ink-soft);
+}
+
+.wy-menu-vertical {
+  padding-top: 14px;
+}
+
+.wy-menu-vertical header,
+.wy-menu-vertical p.caption {
+  height: auto;
+  margin: 18px 0 4px;
+  padding: 0 24px;
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--waiv-purple);
+}
+
+.wy-menu-vertical a,
+.wy-menu-vertical li.current a,
+.wy-menu-vertical li.toctree-l2 a,
+.wy-menu-vertical li.toctree-l3 a {
+  font-size: 15px;
+  line-height: 1.35;
+  color: var(--waiv-charcoal);
+  border: 0;
+  background: transparent;
+}
+
+.wy-menu-vertical a {
+  padding: 7px 24px;
+}
+
+.wy-menu-vertical li.current a {
+  padding: 6px 24px 6px 36px;
+}
+
+.wy-menu-vertical li.toctree-l3 a,
+.wy-menu-vertical li.current li.toctree-l3 a {
+  padding-left: 48px;
+  font-size: 14px;
+}
+
+.wy-menu-vertical li.current,
+.wy-menu-vertical li.toctree-l2.current,
+.wy-menu-vertical li.toctree-l2.current li.toctree-l3 > a,
+.wy-menu-vertical li.toctree-l2.current > a {
+  background: transparent;
+}
+
+.wy-menu-vertical a:hover,
+.wy-menu-vertical li.current a:hover,
+.wy-menu-vertical li.toctree-l2 a:hover,
+.wy-menu-vertical li.toctree-l2.current > a:hover {
+  color: var(--waiv-purple);
+  background: var(--waiv-light-lilac);
+}
+
+/* The page being read. */
+.wy-menu-vertical li.current > a,
+.wy-menu-vertical li.toctree-l1.current > a,
+.wy-menu-vertical li.on a {
+  padding: 7px 24px;
+  font-weight: 700;
+  color: var(--waiv-purple);
+  background: var(--waiv-light-lilac);
+  border: 0;
+}
+
+.wy-menu-vertical li.current > a:hover {
+  background: var(--waiv-light-lilac);
+}
+
+.wy-menu-vertical .current-section p {
+  color: var(--waiv-purple);
+  background: var(--waiv-light-lilac);
+}
+
+.wy-menu-vertical li button.toctree-expand,
+.wy-menu-vertical li.current > a button.toctree-expand {
+  color: var(--waiv-dark-lilac);
+}
+
+/* The bar at the foot of the sidebar: the repository, previous and next. */
+.rst-versions {
+  font-family: var(--font-body);
+  background: var(--waiv-purple);
+  border-top: 0;
+}
+
+.rst-versions .rst-current-version {
+  font-size: 14px;
+  color: var(--waiv-white);
+  background: var(--waiv-purple);
+}
+
+.rst-versions a {
+  color: var(--waiv-white);
+}
+
+/* ---- Small screens: the bar that opens the sidebar --------------------- */
+
+.wy-nav-top {
+  font-family: var(--font-title);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--waiv-purple);
+}
+
+.wy-nav-top a,
+.wy-nav-top a:visited,
+.wy-nav-top a:hover {
+  color: var(--waiv-white);
+}
+
+@media screen and (max-width: 768px) {
+  .wy-nav-content {
+    padding: 1.4em 16px 2em;
+  }
+
+  .rst-content h1 {
+    font-size: 38px;
+  }
+
+  .rst-content h2 {
+    font-size: 28px;
+  }
+}
+
+/* ---- Search results --------------------------------------------------- */
+
+.search-results article {
+  border-top: 1px solid var(--waiv-light-lilac);
+}
+
+.search-results article h3 a {
+  text-decoration: none;
+}
+
+form .search-query,
+.rst-content form .search-query {
+  padding: 7px 18px;
+  border: 1px solid var(--waiv-lilac);
+  border-radius: 30px;
+  box-shadow: none;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Two diagrams side by side (docs/tasks.md); stacked on narrow screens. */
+.diagram-row { display: flex; flex-wrap: wrap; gap: 1.5em; align-items: flex-start; }
+.diagram-row > .diagram { flex: 1 1 300px; min-width: 0; }
+.diagram-row .mermaid svg { max-width: 100%; height: auto; }

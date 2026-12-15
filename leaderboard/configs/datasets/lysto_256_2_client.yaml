@@ -1,0 +1,20 @@
+dataset:
+  # Tiles of the wearewaiv/lysto_256 Hub mirror, downloaded by
+  # scripts/download/lysto.py.
+  data_dir: !output datasets/lysto_256
+
+split_transform: &split_transform
+  source: sepia.splits.transform
+  type: SubsampleSplitUniform
+  max_samples:
+    train: 1000
+    val: 100
+    test: 200
+  seed: 42
+
+dataset_benchmark:
+  transform: null # *split_transform  # No-op when splits are smaller than the limits (e.g. fake dataset).
+
+runner:
+  # Opt into multi-seed variance reporting (cheap offline head -> 3 seeds).
+  n_models_per_split: 3

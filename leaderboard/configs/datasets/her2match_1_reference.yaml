@@ -1,0 +1,129 @@
+# HER2Match Dataset Configuration for WSI Classification (MIL)
+# Dataset: Multi-class IHC WSI slide-level HER2 classification (4 classes)
+# Tile size: 256x256 RGB  |  17 slides, predefined slide-level splits
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+max_tiles: &max_tiles 1000
+
+dataset:
+  source: sepia.datasets.her2match
+  type: Her2MatchDataset
+
+  metadata_name: "metadata.csv"
+
+  # initial_transform — owned by the benchmark. Structural preprocessing
+  #   applied before model_transform. Defined here for feature extraction
+  #   only; overwritten by the Runner at benchmark time.
+  #
+  # model_transform — owned by the client. Model-specific preprocessing
+  #   (normalization, optional resize). Set in the model client config.
+  #
+  # final_transform — owned by the benchmark. Deterministic post-processing.
+  #   Defined here for feature extraction only; overwritten at benchmark time.
+
+  initial_transform:
+    source: sepia.transforms.structural
+    type: StructuralTransform
+    target_size: [256, 256]
+  model_transform: null  # To be overridden in model client config.
+  final_transform:
+    source: sepia.transforms.base
+    type: TaskTransform
+    transform:
+      source: sepia.transforms.structural
+      type: Permute
+    label_processor:
+      source: sepia.transforms.label
+      type: LabelEncoderTransform
+      label_to_idx:
+        "0": 0
+        "1": 1
+        "2": 2
+        "3": 3
+
+dataset_features:
+  source: sepia.datasets.features
+  type: FeaturesDataset
+  dataset: {}
+  storage: {}
+
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# ABMIL head for WSI classification.
+head:
+  # in_features: to be overridden in model client config.
+  hidden_features: 256
+  nb_classes: 4
+  dropout: 0.5
+
+model:
+  source: sepia.model.offline
+  type: OfflineModel
+  task: {}
+
+task:
+  source: sepia.tasks.wsi_classification
+  type: WSIClassificationTask
+  max_tiles: *max_tiles
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.00005
+  weight_decay: 0.001
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+runner:
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 300
+  nb_steps: 2100
+  device: "cuda"  # To be overridden in model client config.
+  early_stopping_patience: 30

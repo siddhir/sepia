@@ -1,0 +1,112 @@
+# The documentation site: About on the landing page, the leaderboard and
+# the guides under docs/. The leaderboard is the committed page under
+# docs/leaderboard/ (`make page`), which docs/hooks.py embeds in
+# leaderboard.md; the committed file itself stays out of the site.
+# .github/workflows/docs.yml builds it and deploys it to GitHub Pages.
+#   uv run --only-group docs mkdocs serve
+#   uv run --only-group docs mkdocs build --strict   # writes site/
+site_name: Sepia
+site_description: >-
+  A benchmark of frozen pathology foundation models on immunohistochemistry.
+site_url: https://wearewaiv.github.io/sepia/
+# The theme's "Edit on GitHub" link and GitHub icon key on this name.
+repo_name: GitHub
+repo_url: https://github.com/wearewaiv/sepia
+edit_uri: blob/main/docs/
+copyright: >-
+  Developed by <a href="https://waiv.com/">Waiv</a> in collaboration with the <a href="https://schuefflerlab.org/">Schüffler Lab</a>.
+
+nav:
+  - About: index.md
+  # The board. docs/hooks.py lists its sections (rankings, by task,
+  # robustness) under this entry.
+  - Leaderboard: leaderboard.md
+  - Quickstart: quickstart.md
+  - Running the benchmark: running.md
+  - Datasets: datasets.md
+  # Generated from the model facts by docs/hooks.py.
+  - Models: models.md
+  - Tasks: tasks.md
+  - Guides:
+      - Adding a model: adding_a_model.md
+      - Results format: results_format.md
+  # Generated from the root CONTRIBUTING.md by docs/hooks.py.
+  - Contributing: contributing.md
+
+# MkDocs's own readthedocs theme (the Read the Docs layout: a sidebar with
+# the search box and the navigation, breadcrumbs, one content column) in
+# Waiv's colours and its Funnel typeface, self-hosted (docs/assets/fonts/,
+# SIL OFL). docs/overrides/ puts the Sepia wordmark at the top of the
+# sidebar; docs/assets/css/ holds the fonts, the theme overrides and the
+# code colours.
+theme:
+  name: readthedocs
+  custom_dir: docs/overrides
+  locale: en
+  # Pygments colours the code at build time (assets/css/pygments.css);
+  # highlight.js would load from a CDN.
+  highlightjs: false
+  include_homepage_in_sidebar: true
+  prev_next_buttons_location: bottom
+  navigation_depth: 3
+  collapse_navigation: true
+  sticky_navigation: true
+
+extra_css:
+  - assets/css/fonts.css
+  - assets/css/sepia.css
+  - assets/css/pygments.css
+
+# Renders the ```mermaid diagrams (docs/tasks.md).
+extra_javascript:
+  - https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js
+
+plugins:
+  - search
+
+# Embeds the leaderboard in leaderboard.md and lists its tabs in the
+# navigation, points the links that leave docs/ at the repository on GitHub,
+# and serves CONTRIBUTING.md as a page.
+hooks:
+  - docs/hooks.py
+
+# Built from a file outside docs/: `mkdocs serve` rebuilds when it changes.
+watch:
+  - CONTRIBUTING.md
+
+# docs/ is also the Python package `docs`: the leaderboard's builders, its
+# template and its content (docs/leaderboard/) stay out of the site; its
+# data and docs/assets/ are copied as they are.
+exclude_docs: |
+  /leaderboard/index.html
+  /hooks.py
+  /__init__.py
+  /overrides/
+  /leaderboard/*.py
+  /leaderboard/template.html
+  /leaderboard/content/
+  __pycache__/
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_div_format
+  # GitHub's heading anchors, which the docs link to, so a link resolves on
+  # GitHub and on the site alike.
+  - toc:
+      permalink: true
+      slugify: !!python/object/apply:pymdownx.slugs.slugify
+        kwds:
+          case: lower
+
+validation:
+  links:
+    anchors: warn

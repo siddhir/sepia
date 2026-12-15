@@ -1,0 +1,12 @@
+dataset:
+  # data_dir: !output datasets/msk_lung_pdl1_fake  # fake data for local testing
+  data_dir: !output datasets/msk_lung_pdl1
+
+folds_provider:
+  # path: !path ../../../data/in/fake/msk_lung_pdl1/splits.json  # fake splits for local testing
+  # Nested CV (the test fold rotates too); splits.json, a fixed-test
+  # manifest, is not read.
+  path: !path ../../../data/in/msk_lung_pdl1/splits_nested.json
+
+runner:
+  save_checkpoint: true

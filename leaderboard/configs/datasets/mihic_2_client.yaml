@@ -1,0 +1,23 @@
+dataset:
+  # data_dir: !output datasets/mihic_fake
+  data_dir: !output datasets/mihic
+
+split_transform: &split_transform
+  source: sepia.splits.transform
+  type: SubsampleSplitUniform
+  max_samples:
+    train: 1000
+    val: 100
+    test: 200
+  seed: 42
+
+dataset_benchmark:
+  transform: null # *split_transform  # No-op when splits are smaller than the limits (e.g. fake dataset).
+
+runner:
+  # Opt into multi-seed variance reporting: trains 3 independently-seeded
+  # models, scores each on test on its own and reports the mean with its
+  # std and t-based interval (no task ensembles probabilities). Cheap to
+  # repeat here, since this is a lightweight offline head on frozen
+  # features. 3 is what every dataset in the matrix uses.
+  n_models_per_split: 3

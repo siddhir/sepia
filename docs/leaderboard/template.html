@@ -1,0 +1,401 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IHC public benchmark</title>
+<link rel="icon" type="image/png" href="../assets/logo.png">
+<style>
+/* The documentation's look (docs/assets/css/sepia.css): Waiv's palette and
+   the Funnel typeface, served by the site beside this page (docs/assets/,
+   SIL OFL; build_page.py --embed-assets inlines them). */
+@font-face{font-family:"Funnel Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url("../assets/fonts/funnel-sans-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Funnel Sans";font-style:normal;font-weight:300 800;font-display:swap;src:url("../assets/fonts/funnel-sans-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Funnel Sans";font-style:italic;font-weight:300 800;font-display:swap;src:url("../assets/fonts/funnel-sans-latin-wght-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Funnel Sans";font-style:italic;font-weight:300 800;font-display:swap;src:url("../assets/fonts/funnel-sans-latin-ext-wght-italic.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Funnel Display";font-style:normal;font-weight:300 800;font-display:swap;src:url("../assets/fonts/funnel-display-latin-wght-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Funnel Display";font-style:normal;font-weight:300 800;font-display:swap;src:url("../assets/fonts/funnel-display-latin-ext-wght-normal.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root,:host{
+  /* Waiv's palette: core, tints, highlights (the highlights sparingly). */
+  --waiv-purple:#1a094e; --waiv-lilac:#b4b5db; --waiv-charcoal:#222222;
+  --waiv-dark-lilac:#7477b8; --waiv-light-lilac:#d9daec; --waiv-light-grey:#f4f3f6;
+  --waiv-coral:#ff5a60; --waiv-mustard:#e9ac37; --waiv-teal:#1b96a3;
+  /* Roles; the script reads --dab, --dab-tint, --haem and --ink-faint.
+     Text colours keep 4.5:1 on white: the highlights are darkened for text. */
+  --paper:#fff; --card:#fff; --ink:var(--waiv-charcoal); --ink-soft:#55526a; --ink-faint:#6f6b85;
+  --dab:var(--waiv-purple);          /* accents: best summary, top group */
+  --dab-tint:var(--waiv-dark-lilac); /* column shading, weakest to strongest */
+  --haem:var(--waiv-purple);         /* ext tags */
+  --rust:#b8323a;                    /* coral for text: a model's missing columns */
+  --moss:var(--waiv-teal);           /* a rising line */
+  --moss-ink:#0d6a74;                /* teal for text */
+  --rule:var(--waiv-light-lilac); --rule-strong:var(--waiv-lilac); --pend:var(--waiv-light-grey);
+  --lead-bg:var(--waiv-light-lilac);
+  --st-he:#4d4f95; --st-ihc:#8a5a00; --st-both:var(--moss-ink);
+  --c-he:var(--waiv-dark-lilac); --c-ihc:var(--waiv-mustard); --c-both:var(--waiv-teal);
+  --font-title:"Funnel Display","Funnel Sans","Helvetica Neue",Arial,sans-serif;
+  --font-body:"Funnel Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --font-mono:SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono","Courier New",monospace;
+}
+*{box-sizing:border-box}
+body,:host{display:block;margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);font-size:15.5px;line-height:1.55}
+::selection{background:var(--waiv-light-lilac)}
+a{color:var(--dab);text-decoration-color:var(--waiv-dark-lilac);text-underline-offset:3px} a:hover{color:var(--dab);text-decoration-color:var(--dab);text-decoration-thickness:2px}
+code{font-family:var(--font-mono);font-size:.86em;background:var(--pend);border:1px solid var(--rule);border-radius:2px;padding:0 4px}
+.wrap{max-width:1280px;margin:0 auto;padding:22px 32px 72px}
+/* On the documentation's landing page (docs/hooks.py puts the page in a shadow root there), the
+   theme's breadcrumbs and content column take the place of the topbar and the page margins. */
+:host .topbar{display:none} :host .wrap{max-width:none;padding:0 0 24px}
+/* the way back to the documentation, as its breadcrumbs */
+.topbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding-bottom:14px;border-bottom:1px solid var(--rule);margin-bottom:30px}
+.topbar a{color:var(--dab);text-decoration:none} .topbar a:hover{text-decoration:underline}
+.topbar .sep{color:var(--ink-faint);font-weight:400} .topbar .aside{margin-left:auto}
+h1{font-family:var(--font-title);font-weight:700;font-size:clamp(34px,5vw,52px);line-height:1.08;color:var(--dab);margin:8px 0 0;letter-spacing:-.01em;text-wrap:balance}
+/* one section at a time, opened from the documentation's sidebar (docs/hooks.py) or the hash */
+section.tab{display:none} section.tab.on{display:block}
+h2{font-family:var(--font-title);font-weight:700;font-size:30px;line-height:1.2;color:var(--dab);margin:40px 0 10px;letter-spacing:-.01em}
+h3{font-family:var(--font-title);font-weight:700;font-size:21px;line-height:1.3;color:var(--dab);margin:34px 0 6px}
+/* Prose notes quote model ids, which can be longer than a phone's column: let them break anywhere rather than widen the page (the matrix keeps its own horizontal scroll). */
+.note{color:var(--ink-soft);font-size:15px;margin:0 0 16px;max-width:75ch;overflow-wrap:anywhere}
+.howto{background:var(--pend);padding:14px 20px;margin:6px 0 14px;max-width:82ch;font-size:15px;color:var(--ink-soft)}
+.howto>strong{font-family:var(--font-title);font-size:16.5px;color:var(--dab)}
+.scroll{overflow-x:auto;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);background:var(--card)}
+table{border-collapse:collapse;font-family:var(--font-body);font-size:12px;font-variant-numeric:tabular-nums;width:100%}
+th,td{padding:0;text-align:center;white-space:nowrap}
+thead th{font-weight:600;font-size:11px;color:var(--ink-soft);padding:8px 5px;border-bottom:1px solid var(--rule-strong);position:relative;vertical-align:bottom}
+thead th .metric{display:block;font-size:10px;font-weight:400;color:var(--ink-faint);letter-spacing:.02em;margin-top:2px}
+thead th.group{font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dab);font-weight:700;padding-bottom:3px;border-bottom:none}
+tbody th{text-align:left;font-family:var(--font-body);font-size:12.5px;font-weight:500;padding:0 14px 0 12px;position:sticky;left:0;background:var(--card);border-right:1px solid var(--rule);border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent);z-index:1;white-space:nowrap}
+tbody tr:hover td{background:color-mix(in srgb,var(--dab) 5%,transparent)}
+/* The name column is pinned: its cells stay opaque (also on hover) so scrolled cells never show
+   through, and the header's corner cells are pinned with it so scrolled header labels pass under. */
+tbody tr:hover th{background:color-mix(in srgb,var(--dab) 5%,var(--card))}
+table.board thead tr>th:first-child{position:sticky;left:0;z-index:2;background:var(--card);border-right:1px solid var(--rule)}
+td{height:26px;border-bottom:1px solid color-mix(in srgb,var(--rule) 70%,transparent)}
+td.v,td.pending{min-width:60px;padding:0 6px}
+td.v{font-weight:500}
+td.pending{color:var(--ink-faint)}
+td.rk{color:var(--ink-faint);font-size:10.5px;min-width:26px}
+.groupline{border-left:1px solid var(--rule)}
+tr.incomplete th{color:var(--ink-soft)} tr.firstmiss th,tr.firstmiss td{border-top:2px solid var(--rule-strong)}
+td.sumcell{font-weight:600;background:var(--pend);padding:0 8px}
+td.sumcell.lead{color:var(--dab);font-weight:700;background:var(--lead-bg)}
+.chip{display:inline-block;min-width:14px;margin-right:6px;padding:0 4px;border:1px solid var(--rule-strong);border-radius:2px;font-family:var(--font-body);font-size:9.5px;font-weight:700;line-height:1.5;text-align:center;vertical-align:1px;letter-spacing:.04em;color:var(--ink-soft)}
+.chip.st-he{color:var(--st-he)} .chip.st-ihc{color:var(--st-ihc)} .chip.st-both{color:var(--st-both)} .chip.st-unk{color:var(--ink-faint);border-style:dashed}
+.miss{margin-left:7px;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:var(--rust)}
+/* robustness */
+table.rob{font-size:12.5px} table.rob thead th{text-align:right;padding:9px 14px 9px 10px} table.rob thead th:first-child,table.rob thead th:nth-child(2){text-align:left}
+table.rob tbody th{padding:2px 20px 2px 12px;font-size:12.5px} table.rob td{height:auto;padding:2px 14px 2px 10px;text-align:right;line-height:1.3}
+table.rob td.dim{color:var(--ink-soft)} table.rob td.rank{color:var(--ink-faint)}
+.rwrap{position:relative;display:flex;justify-content:flex-end;align-items:center;min-width:132px;padding:1px 0}
+.rwrap .rbar{position:absolute;left:0;top:3px;bottom:3px;opacity:.4} .rwrap span{position:relative;font-weight:600}
+svg.slope{display:block;width:100%;max-width:760px;margin:6px auto 0;overflow:visible}
+svg.slope text{font-family:var(--font-body);font-size:11px;fill:var(--ink-soft);font-variant-numeric:tabular-nums}
+svg.slope text.ax{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;fill:var(--dab)}
+svg.slope line.link{stroke-width:1.5;opacity:.8} svg.slope line.up{stroke:var(--moss)} svg.slope line.down{stroke:var(--waiv-coral)} svg.slope line.flat{stroke:var(--ink-faint)}
+svg.slope circle{stroke:var(--card);stroke-width:1.2} svg.slope circle.up{fill:var(--moss)} svg.slope circle.down{fill:var(--waiv-coral)} svg.slope circle.flat{fill:var(--ink-faint)}
+.test-ci{display:block;white-space:nowrap;font-size:0.85em;color:var(--ink-soft)}
+
+.ci-controls{display:flex;align-items:center;gap:12px;margin:16px 0}
+.ci-controls select{font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--rule-strong);border-radius:4px;padding:7px 12px;max-width:100%}
+svg.forest{display:block;width:100%;min-width:960px;font-family:var(--font-body);font-size:13px;font-variant-numeric:tabular-nums}
+svg.forest text{fill:var(--ink-soft)}
+svg.forest .grid{stroke:var(--rule);stroke-width:1}
+svg.forest .ci{stroke:var(--dab);stroke-width:2}
+svg.forest circle{fill:var(--dab)}
+
+/* significance */
+#sigAcross td{padding:0 12px;text-align:right;font-variant-numeric:tabular-nums} #sigAcross td.mark{text-align:center}
+td.top{color:var(--dab);font-weight:700} td.nottop{color:var(--ink-faint)}
+footer{margin-top:56px;padding-top:18px;border-top:1px solid var(--rule);color:var(--ink-soft);font-size:13px}
+@media (max-width:640px){.wrap{padding:18px 16px 50px}}
+</style>
+
+<div class="wrap">
+<h1>Sepia leaderboard</h1>
+<nav class="topbar" aria-label="breadcrumbs"><a href="../">Sepia</a><span class="sep">/</span><span>Leaderboard</span><a class="aside" href="../">Documentation</a></nav>
+<section class="tab" id="tab-leaderboard" data-nav="Rankings">
+  <h2>Rankings</h2>
+  <div class="howto" role="note"><strong>How to read</strong>
+    <ul style="margin:6px 0 0;padding-left:20px">
+      <li>Cells show the mean score, column rank and 95% test-set bootstrap interval in brackets. The fitted heads are held fixed. A score added or updated before a matching interval is available shows [—]. <span id="ciPending"></span></li>
+      <li>Column headers name the resampling unit. † means fewer than 20 units and ‡ means unverified grouping. Both can yield intervals that are too narrow. § means the interval uses only draws with a defined score; hover over a score for the count.</li>
+      <li>Rows are ordered by mean rank across <span id="howtoN"></span> evaluation columns, with equal weight per column. Exact ties are ordered by descending mean score rounded to four decimals, then by model identifier. ● marks the top group.</li>
+      <li><span class="chip" style="color:var(--haem);border-color:var(--haem)">ext</span> columns are external test sets that re-score a head trained on another dataset; they are ranked like every other column and count in the mean rank, the rank sum and the top group.</li>
+      <li><span class="chip st-he">H&amp;E</span> <span class="chip st-ihc">IHC</span> <span class="chip st-both">H&amp;E+IHC</span> is the stain domain of the model's pretraining corpus.</li>
+    </ul>
+  </div>
+  <div class="scroll"><table id="matrix"></table></div>
+  <h2 id="significance">Statistical significance</h2>
+  <p class="note">Friedman’s test assesses differences in model ranks across columns. Following rejection at 0.05, two-sided Wilcoxon signed-rank tests compare each model with the observed mean-rank leader using paired score differences across columns. Holm correction covers the comparisons with that leader. The top group contains the leader and models with adjusted p ≥ 0.05. If Friedman’s test does not reject, it includes all ranked models. The tests assume independent columns. The main and HER2 cross-scanner robustness rankings also share the GT450 and AT2 reference-grade QWK columns. ADEL, HER2match, GT450 and AT2 use the same fitted ADEL heads. GT450 and AT2 also score the same 200 cases. DeepLIIF and BC-DeepLIIF share fitted heads, and both RUMC tasks draw on IGNITE. These dependencies and selection of the leader on the same results limit inference from both inclusion and exclusion. The table reports the leader’s wins, losses and ties, the Wilcoxon statistic T, and raw and adjusted p-values.</p>
+  <div class="scroll"><table id="sigAcross"></table></div>
+  <h2 id="by-task" data-nav="By task">By task</h2>
+  <div id="bytask"></div>
+</section>
+
+<section class="tab" id="tab-confidence-intervals" data-nav="Confidence intervals">
+  <h2>Confidence intervals</h2>
+  <p class="note">Each point is the mean score of the fitted heads on the original test data. Bars show the 95% test-set bootstrap interval, conditional on those heads. Models are ordered by their score on the selected dataset.</p>
+  <div class="ci-controls"><label for="ciDataset">Dataset</label><select id="ciDataset"></select></div>
+  <p class="note" id="ciDatasetNote"></p>
+  <div class="scroll"><svg class="forest" id="ciForest" role="img" aria-label="Model scores and 95% confidence intervals"></svg></div>
+</section>
+
+<section class="tab" id="tab-robustness" data-nav="Robustness">
+  <h2>HER2 cross-scanner robustness</h2>
+  <p class="note">The benchmark combines four equally weighted ranks: ADEL quadratic-weighted kappa (QWK) against reference grades on the GT450 and AT2 external cohorts, QWK agreement between each model’s paired scanner predictions, and global Recall@1 (R@1) for own-slide tile retrieval across the two scanners. Lower mean rank is better. Both this ranking and the main ranking include the two reference-grade QWK columns for GT450 and AT2. QWK intervals resample cases; retrieval has no interval.</p>
+  <div class="scroll"><table class="rob" id="rob"></table></div>
+  <h3>Main performance rank against HER2 cross-scanner robustness rank</h3>
+  <p class="note">Left, each model's main benchmark position; right, its position by the mean of four equally weighted HER2 cross-scanner robustness ranks. Both rankings include the GT450 and AT2 reference-grade QWK columns. A line that rises indicates a stronger robustness position than its main benchmark position. The number beside each right-hand label is its four-metric mean rank. Models without an HER2 evaluation are omitted, so the left-hand rank numbers can skip.</p>
+  <div class="scroll" style="padding:14px"><svg class="slope" id="slope"></svg></div>
+</section>
+
+<footer><p>Developed by <a href="https://waiv.com/">Waiv</a> in collaboration with the <a href="https://schuefflerlab.org/">Schüffler Lab</a>.</p>Sepia · results committed under <code>data/out/results/</code> · page built by <code>docs/leaderboard/build_page.py</code> at {{COMMIT}} on {{BUILT}} · <a href="../">documentation</a></footer>
+</div>
+
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+(function(){
+  // On the documentation's landing page the board sits in a shadow root (docs/hooks.py), so its
+  // styles and the theme's stay apart, and the host says where the documentation is relative to
+  // that page; opened on its own, the page is the document and the documentation is one level up.
+  // A browser without declarative shadow DOM gets the root attached here.
+  const HOST = document.getElementById('sepia-board');
+  if (HOST && !HOST.shadowRoot) { const t = HOST.querySelector('template'); if (t) HOST.attachShadow({mode: 'open'}).appendChild(t.content); }
+  const ROOT = HOST ? HOST.shadowRoot : document;
+  const DOCS = HOST ? (HOST.dataset.docs || '') : '../';
+  const D = JSON.parse(document.getElementById('payload').textContent);
+  const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const f4 = v => v == null ? '—' : Number(v).toFixed(4);
+  const fmtP = p => p == null ? '—' : p < 0.001 ? Number(p).toExponential(1) : Number(p).toFixed(3);
+  // One model against the leader across the ranked columns (D.across_tasks, a row's vs_leader).
+  const vsLeaderText = (v, A) => !v ? '' : `against ${A.leader} over ${A.n_columns} columns: the leader is better on ${v.better}, worse on ${v.worse}${v.ties ? `, equal on ${v.ties}` : ''}; ${A.test === 'sign' ? 'sign test' : 'Wilcoxon'} p = ${fmtP(v.p)}${v.p_method ? ` (${v.p_method})` : ''}, Holm p = ${fmtP(v.p_holm)}`;
+  // Linear axis ticks: a 1/2/5 x 10^k step, no more ticks than labels of
+  // labelPx fit across plotPx. Returns [{v, s}] with s formatted to the step's precision.
+  function niceTicks(lo, hi, plotPx, labelPx){
+    const n = Math.max(2, Math.floor(plotPx / labelPx)), raw = (hi - lo) / n, mag = Math.pow(10, Math.floor(Math.log10(raw)));
+    const step = [1, 2, 5, 10].map(k => k * mag).find(st => st >= raw);
+    const dec = Math.max(0, -Math.floor(Math.log10(step) + 1e-9)), out = [];
+    for (let i = Math.ceil(lo / step - 1e-9); i * step <= hi + 1e-9; i++) out.push({ v: i * step, s: (i * step).toFixed(dec) });
+    return out;
+  }
+  // One renderer failing must never blank the page: each block runs on its own.
+  const safe = (name, fn) => { try { fn(); } catch (e) { console.error('[page] ' + name + ' failed:', e); } };
+  const stainCls = s => s === 'H&E' ? 'st-he' : s === 'IHC' ? 'st-ihc' : s === 'H&E+IHC' ? 'st-both' : 'st-unk';
+  const stainChip = m => `<span class="chip ${stainCls(m.stain)}" title="pretraining stain domain: ${esc(m.stain)}">${m.stain === 'unknown' ? '?' : esc(m.stain)}</span>`;
+  const shade = (v, lo, hi) => { const p = hi > lo ? 10 + 42*(v-lo)/(hi-lo) : 31; return `background:color-mix(in srgb,var(--dab-tint) ${Math.round(p)}%,transparent)`; };
+  const byId = Object.fromEntries(D.models.map(m => [m.id, m]));
+  const colMeta = D.col_meta;
+
+  safe('how to read', () => {
+    ROOT.getElementById('howtoN').textContent = D.meta.n_ranked_datasets;
+    const pending = D.models.filter(m => m.coverage && !Object.keys(m.intervals).length);
+    if (pending.length) ROOT.getElementById('ciPending').textContent = 'Models awaiting intervals for all scores: ' + pending.map(m => m.display).join(', ') + '.';
+  });
+
+  /* ---- shared matrix renderer ---- */
+  // groups: [{title, cols}] in display order; rows already ordered; the summary block leads.
+  // opts.link(c) -> href for a dataset column header.
+  // A dataset's own section on the documentation's datasets page (docs/datasets.md, anchored by key).
+  const dsHref = c => `${DOCS}datasets/#${esc(c)}`;
+  const hfHref = c => { const d = D.datasets.find(x => x.id === c); return (d && d.hf_url) ? d.hf_url : dsHref(c); };
+  // One dataset column's header: its name linked, its metric, the ext chip.
+  const colHead = (c, i, link) => { const cm = colMeta[c], u = cm.bootstrap;
+    const flags = u ? (u.count < 20 ? '†' : '') + (u.verified ? '' : '‡') + (u.undefined ? '§' : '') : '';
+    const unit = u ? ` · Bootstrap units: ${u.count} × ${esc(u.name)}${u.verified ? '' : ' (unverified grouping)'}` : '';
+    return `<th class="${i === 0 ? 'groupline' : ''}" title="${esc(cm.display_name || c)} (${esc(c)})${unit} — ${esc(cm.task_type)}, ${esc(cm.metric)} (${cm.mode === 'min' ? 'lower' : 'higher'} is better)${cm.test_set_size ? ' — test set: ' + esc(cm.test_set_size) : ''}${cm.external ? ' — external test set of ' + esc(cm.source_dataset) + ', ranked with the trained datasets' : ''}">` +
+           `${cm.external ? '<span class="chip" style="color:var(--haem);border-color:var(--haem)">ext</span>' : ''}<a href="${esc(link(c))}" style="color:inherit;text-decoration:none">${esc(cm.display_name || c)}</a>${flags}<span class="metric">${esc(cm.metric)}</span></th>`; };
+  function matrixTable(el, groups, rows, opts){
+    el.classList.add('board');
+    const cols = groups.flatMap(g => g.cols);
+    const lo = {}, hi = {};
+    cols.forEach(c => { const vs = rows.map(r => r.vals[c]).filter(v => v != null); lo[c] = Math.min(...vs); hi[c] = Math.max(...vs); });
+    const complete = rows.filter(r => r.complete);
+    const bestRank = Math.min(...complete.map(r => r.avg_rank)), bestMean = Math.max(...complete.map(r => r.mean));
+    // The top-group mark: the main board only, when the test across tasks ran.
+    const A = opts.across || null;
+    const hasTop = !!A && complete.some(r => r.top_group != null);
+    const nSum = 3 + (hasTop ? 1 : 0);
+    let h = '<thead><tr><th></th>' +
+      `<th class="group" colspan="${nSum}">summary</th>` +
+      groups.map(g => `<th class="group groupline" colspan="${g.cols.length}">${esc(g.title)}</th>`).join('') +
+      '</tr><tr><th></th>' +
+      `<th title="mean per-column rank over the ranked columns (trained and external), among the models that cover all of them; lower is better; ties share the average rank${A ? '; the board\'s order' : ''}">mean&nbsp;rank</th>` +
+      (hasTop ? `<th title="${A.friedman_rejects === false ? `● every ranked model: the Friedman test does not reject (p = ${fmtP(A.friedman_p)}), so no model is separated from the leader` : `● the leader and every model a Wilcoxon signed-rank test across the ${A.n_columns} ranked columns cannot separate from it (Holm over ${A.n_models - 1} comparisons, α = ${A.alpha}), after a Friedman test that rejects; ○ separated from the leader`}">top&nbsp;group</th>` : '') +
+      `<th title="sum of the per-column ranks: mean rank times the number of ranked columns">rank&nbsp;sum</th>` +
+      `<th title="mean of the raw values over the ranked columns: a guide, not a composite">mean</th>`;
+    groups.forEach(g => g.cols.forEach((c, i) => { h += colHead(c, i, opts.link); }));
+    h += '</tr></thead><tbody>';
+    let firstMiss = true;
+    rows.forEach(r => {
+      const m = byId[r.model];
+      const cls = r.complete ? '' : ('incomplete' + (firstMiss ? ' firstmiss' : '')); if (!r.complete) firstMiss = false;
+      h += `<tr class="${cls}"><th title="${esc(m.display)} — ${esc(m.arch || '')}">${esc(m.id)} ${stainChip(m)}${r.complete ? '' : `<span class="miss">${r.coverage}/${opts.nRanked}</span>`}</th>`;
+      if (r.complete) {
+        h += `<td class="sumcell ${r.avg_rank === bestRank ? 'lead':''}">${Number(r.avg_rank).toFixed(2)}</td>`;
+        if (hasTop) h += r.model === A.leader ? `<td class="sumcell top" title="the leader: best mean rank">●</td>`
+          : r.top_group ? `<td class="sumcell top" title="${esc(vsLeaderText(r.vs_leader, A))}; in the top group${A.friedman_rejects === false ? ' (Friedman does not reject, so no model is separated)' : ''}">●</td>`
+          : `<td class="sumcell nottop" title="${esc(vsLeaderText(r.vs_leader, A))}; separated from the leader">○</td>`;
+        h += `<td class="sumcell">${r.rank_sum}</td><td class="sumcell ${r.mean === bestMean ? 'lead':''}">${f4(r.mean)}</td>`;
+      } else {
+        h += `<td class="sumcell" title="incomplete">—</td>`.repeat(hasTop ? 4 : 3);
+      }
+      groups.forEach(g => g.cols.forEach((c, i) => {
+        const v = r.vals[c], first = i === 0;
+        if (v == null) { h += `<td class="pending ${first?'groupline':''}" title="${esc(r.model)} · ${esc(c)} — no result yet">—</td>`; return; }
+        const ci = m.intervals[c];
+        const bounds = ci ? `[${f4(ci[0])}, ${f4(ci[1])}]` : '[—]';
+        const drawInfo = ci ? ` · test-set 95% CI ${bounds} from ${ci[2]} of ${colMeta[c].bootstrap.draws} draws` : '';
+        const rk = r.ranks[c], n = rows.filter(x => x.complete && x.vals[c] != null).length;
+        h += `<td class="v ${first?'groupline':''}" style="${shade(v, lo[c], hi[c])}" title="${esc(r.model)} · ${esc(c)} = ${f4(v)}${drawInfo} · ${esc(colMeta[c].metric)}${rk != null ? ` · rank ${rk} of ${n}` : ' · not ranked'}">${f4(v)}${rk != null ? `<sub class="rk" style="font-size:8.5px;color:var(--ink-faint);margin-left:3px">${rk}</sub>` : ''}<span class="test-ci">${bounds}</span></td>`;
+      }));
+      h += '</tr>';
+    });
+    el.innerHTML = h + '</tbody>';
+  }
+
+  safe('matrix', () => matrixTable(ROOT.getElementById('matrix'), D.col_groups,
+    D.models.map(m => ({model: m.id, vals: m.vals, ranks: m.ranks, rank_sum: m.rank_sum, avg_rank: m.avg_rank, top_group: m.top_group, vs_leader: m.vs_leader, mean: m.mean, complete: m.complete, coverage: m.coverage})),
+    {across: D.across_tasks, nRanked: D.meta.n_ranked_datasets, link: dsHref}));
+  /* ---- by task: trained / external / summary headers kept, dataset links go to Hugging Face ---- */
+  const bt = ROOT.getElementById('bytask');
+  safe('by-task', () => D.by_task.forEach(t => {
+    const cols = t.trained.concat(t.external);
+    const rows = t.ranked.map(e => { const m = byId[e.id]; return {model: e.id, vals: Object.fromEntries(cols.map(c => [c, m.vals[c]])), ranks: Object.assign({}, e.ranks), rank_sum: e.rank_sum, avg_rank: e.avg_rank, mean: e.mean, complete: true}; })
+      .concat(t.partial.map(id => { const m = byId[id]; return {model: id, vals: Object.fromEntries(cols.map(c => [c, m.vals[c]])), ranks: {}, rank_sum: null, avg_rank: null, mean: null, complete: false, coverage: cols.filter(c => m.vals[c] != null).length}; }));
+    const h3 = document.createElement('h3'); h3.textContent = t.title;
+    const p = document.createElement('p'); p.className = 'note';
+    p.innerHTML = `Internal test sets: ${t.trained.map(c => `<a href="${esc(hfHref(c))}">${esc(c)}</a>`).join(', ')}${t.external.length ? '<br />External test sets: ' + t.external.map(c => `<a href="${esc(hfHref(c))}">${esc(c)}</a>`).join(', ') : ''}.<br /><br />Leads on mean rank: <strong>${esc(t.ranked[0] ? t.ranked[0].id : '—')}</strong>.`;
+    const div = document.createElement('div'); div.className = 'scroll'; const tb = document.createElement('table'); div.appendChild(tb);
+    bt.append(h3, p, div);
+    const groups = [{title: `${t.trained.length} trained dataset${t.trained.length > 1 ? 's' : ''}`, cols: t.trained}];
+    if (t.external.length) groups.push({title: 'external', cols: t.external});
+    matrixTable(tb, groups, rows, {nRanked: cols.length, link: hfHref});
+  }));
+
+  /* ---- confidence intervals for one dataset ---- */
+  safe('confidence intervals', () => {
+    const select = ROOT.getElementById('ciDataset');
+    select.innerHTML = D.col_groups.map(group =>
+      `<optgroup label="${esc(group.title)}">` + group.cols.map(column =>
+        `<option value="${esc(column)}">${esc(column)}${colMeta[column].external ? ' (external)' : ''}</option>`
+      ).join('') + '</optgroup>'
+    ).join('');
+
+    function showIntervals() {
+      const column = select.value;
+      const meta = colMeta[column];
+      if (!meta) return;
+      const direction = meta.mode === 'min' ? 1 : -1;
+      const models = D.models.filter(model => Number.isFinite(model.vals[column]))
+        .sort((a, b) => direction * (a.vals[column] - b.vals[column]) || a.display.localeCompare(b.display));
+      const unit = meta.bootstrap;
+      const notes = [`${meta.metric}: ${meta.mode === 'min' ? 'lower' : 'higher'} is better.`];
+      if (unit) {
+        notes.push(`Resampling unit: ${unit.name}; ${unit.count} test units; ${unit.draws} bootstrap draws.`);
+        if (unit.count < 20) notes.push('Fewer than 20 units; interval coverage may be poor.');
+        if (!unit.verified) notes.push('Grouping is unverified; dependence can make intervals too narrow.');
+      }
+      const pending = models.filter(model => !model.intervals[column]).length;
+      if (pending) notes.push(`${pending} models await matching intervals; their point scores are shown.`);
+      ROOT.getElementById('ciDatasetNote').textContent = notes.join(' ');
+      const svg = ROOT.getElementById('ciForest');
+      if (!models.length) {
+        svg.setAttribute('viewBox', '0 0 1040 60');
+        svg.innerHTML = '<text x="12" y="30">No scores available for this dataset.</text>';
+        return;
+      }
+      const values = models.flatMap(model => [model.vals[column], ...(model.intervals[column] || []).slice(0, 2)]);
+      const low = Math.min(...values), high = Math.max(...values);
+      const pad = (high - low) * 0.06 || 0.01;
+      const left = 230, right = 770, top = 48, rowHeight = 28;
+      const height = top + models.length * rowHeight + 12;
+      const x = value => left + (right - left) * (value - low + pad) / (high - low + 2 * pad);
+      let content = `<title>${esc(column)}: ${esc(meta.metric)} with 95% test-set intervals</title>`;
+      content += '<text x="12" y="21">Model</text><text x="790" y="21">Score [95% CI]</text>';
+      for (const tick of niceTicks(low - pad, high + pad, right - left, 70)) {
+        content += `<line class="grid" x1="${x(tick.v)}" x2="${x(tick.v)}" y1="32" y2="${height - 12}"/>`;
+        content += `<text x="${x(tick.v)}" y="21" text-anchor="middle">${tick.s}</text>`;
+      }
+      models.forEach((model, index) => {
+        const y = top + index * rowHeight;
+        const score = model.vals[column], interval = model.intervals[column];
+        const bounds = interval ? `[${f4(interval[0])}, ${f4(interval[1])}]` : '[pending]';
+        const draws = interval && unit ? `; ${interval[2]} of ${unit.draws} defined draws` : '';
+        content += `<g><title>${esc(model.display)}: ${f4(score)} ${bounds}${draws}</title>`;
+        const name = model.display.split(' (')[0];
+        const label = name.length > 29 ? name.slice(0, 28) + '…' : name;
+        content += `<text x="12" y="${y + 4}">${esc(label)}</text>`;
+        if (interval) {
+          content += `<line class="ci" x1="${x(interval[0])}" x2="${x(interval[1])}" y1="${y}" y2="${y}"/>`;
+          for (const bound of interval.slice(0, 2)) {
+            content += `<line class="ci" x1="${x(bound)}" x2="${x(bound)}" y1="${y - 4}" y2="${y + 4}"/>`;
+          }
+        }
+        content += `<circle cx="${x(score)}" cy="${y}" r="4"/>`;
+        content += `<text x="790" y="${y + 4}">${f4(score)} ${bounds}</text></g>`;
+      });
+      svg.setAttribute('viewBox', `0 0 1040 ${height}`);
+      svg.setAttribute('aria-label', `${column}: model scores and 95% test-set confidence intervals`);
+      svg.innerHTML = content;
+    }
+    select.addEventListener('change', showIntervals);
+    showIntervals();
+  });
+
+  /* ---- robustness ---- */
+  const rob = ROOT.getElementById('rob');
+  safe('robustness', () => { rob.innerHTML = '<thead><tr><th>#</th><th></th><th>TUM-HER2 GT450 QWK</th><th>TUM-HER2 AT2 QWK</th><th>Agreement QWK</th><th>Global R@1</th><th title="Equal-weight mean of the four component ranks">Mean rank</th></tr></thead><tbody>' +
+    D.robustness.map(r => { const m = byId[r.id] || {id: r.id, stain: 'unknown', rank: null};
+      const cell = (value, low, high, rank) => `${f4(value)} <small>[${f4(low)}, ${f4(high)}] · r${Number(rank).toFixed(1)}</small>`;
+      return `<tr><td class="rank" style="text-align:left">${r.display_rank}</td><th>${esc(r.id)} ${stainChip(m)}</th>` +
+        `<td class="dim">${cell(r.gt450_qwk, r.gt450_qwk_low, r.gt450_qwk_high, r.gt450_qwk_rank)}</td>` +
+        `<td class="dim">${cell(r.at2_qwk, r.at2_qwk_low, r.at2_qwk_high, r.at2_qwk_rank)}</td>` +
+        `<td class="dim">${cell(r.agreement_qwk, r.agreement_qwk_low, r.agreement_qwk_high, r.agreement_qwk_rank)}</td>` +
+        `<td class="dim">${f4(r.global_r1)} <small>· r${Number(r.global_r1_rank).toFixed(1)}</small></td>` +
+        `<td class="sumcell">${Number(r.mean_rank).toFixed(2)}</td></tr>`; }).join('') + '</tbody>'; });
+
+  safe('slope', function slope(){
+    const rows = D.slope.slice().sort((a,b) => a.bench_rank - b.bench_rank);
+    const N = rows.length; if (!N) return;
+    const step = 20, top = 34, padB = 14, H = top + (N-1)*step + padB, W = 760, xL = 270, xR = 490;
+    const y = r => top + (r-1)*step;
+    // right-hand positions are the rob ranks re-densified over the shown set so both columns share one scale
+    const robOrder = rows.slice().sort((a,b) => a.rob_rank - b.rob_rank); const robPos = {}; robOrder.forEach((r,i) => robPos[r.id] = i+1);
+    // left-hand positions are densified the same way: the label keeps the main-board rank, which skips models without this evaluation
+    const benchPos = {}; rows.forEach((r,i) => benchPos[r.id] = i+1);
+    const cls = r => robPos[r.id] < benchPos[r.id] ? 'up' : robPos[r.id] > benchPos[r.id] ? 'down' : 'flat';
+    let g = `<text class="ax" x="${xL}" y="16" text-anchor="middle">main benchmark rank</text><text class="ax" x="${xR}" y="16" text-anchor="middle">HER2 cross-scanner robustness rank</text>`;
+    rows.forEach(r => { g += `<line class="link ${cls(r)}" x1="${xL}" y1="${y(benchPos[r.id])}" x2="${xR}" y2="${y(robPos[r.id])}"></line>`; });
+    rows.forEach(r => { const c = cls(r), y1 = y(benchPos[r.id]), y2 = y(robPos[r.id]);
+      g += `<circle class="${c}" cx="${xL}" cy="${y1}" r="3"></circle><circle class="${c}" cx="${xR}" cy="${y2}" r="3"></circle>` +
+           `<text x="${xL-10}" y="${y1+3.5}" text-anchor="end">${r.bench_rank}</text><text x="${xL-26}" y="${y1+3.5}" text-anchor="end">${esc(r.id)}</text>` +
+           `<text x="${xR+10}" y="${y2+3.5}">${robPos[r.id]}</text><text x="${xR+26}" y="${y2+3.5}">${esc(r.id)} <tspan style="fill:var(--ink-faint)">${f4(r.mean_rank)}</tspan></text>`; });
+    const svg = ROOT.getElementById('slope'); svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.setAttribute('height', H); svg.innerHTML = g;
+  });
+
+  /* ---- comparisons across evaluation columns ---- */
+  safe('across', () => {
+    const A = D.across_tasks, el = ROOT.getElementById('sigAcross');
+    if (!A) { el.innerHTML = '<tbody><tr><td>The test across evaluation columns needs at least two ranked models.</td></tr></tbody>'; return; }
+    const rows = D.models.filter(m => m.complete);
+    let x = `<thead><tr><th></th><th title="mean per-column rank over the ranked columns">mean rank</th><th title="ranked columns where the leader's value is better / worse / equal">leader better / worse / equal</th><th title="${A.test === 'sign' ? 'sign test: the leader\'s wins' : 'Wilcoxon T: the smaller of the two signed-rank sums'}">${A.test === 'sign' ? 'wins' : 'T'}</th><th title="two-sided p, ${A.test === 'sign' ? 'binomial' : 'exact where the test allows it'}">p</th><th title="Holm over the ${A.n_models - 1} comparisons with the leader">Holm p</th><th title="the leader and every model whose Holm p is at least ${A.alpha}">top group</th></tr></thead><tbody>`;
+    rows.forEach(r => { const m = byId[r.id], v = r.vs_leader, lead = r.id === A.leader;
+      x += `<tr><th title="${esc(m.display)}">${esc(r.id)} ${stainChip(m)}</th>` +
+        `<td class="sumcell ${lead ? 'lead' : ''}">${Number(r.avg_rank).toFixed(2)}</td>` +
+        (lead ? '<td colspan="4" style="text-align:left">leader</td>'
+          : `<td>${v.better} / ${v.worse} / ${v.ties}</td><td>${v.statistic == null ? '—' : v.statistic}</td><td title="${esc(v.p_method || '')}">${fmtP(v.p)}</td><td class="sumcell">${fmtP(v.p_holm)}</td>`) +
+        `<td class="mark ${r.top_group ? 'top' : 'nottop'}">${r.top_group ? '●' : '○'}</td></tr>`; });
+    el.classList.add('board');
+    el.innerHTML = x + '</tbody>';
+  });
+
+  /* ---- routing: one section at a time, from the hash (#by-task) or an anchor inside one (#significance) ---- */
+  function route(){
+    const key = location.hash.replace(/^#/, '').split('/')[0] || 'leaderboard';
+    let sec = ROOT.getElementById('tab-' + key), target = null;
+    if (!sec) { target = ROOT.getElementById(key); sec = target && target.closest('section.tab'); }
+    if (!sec) sec = ROOT.getElementById('tab-leaderboard');
+    ROOT.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s === sec));
+    if (target) target.scrollIntoView(); else if (key !== 'leaderboard') window.scrollTo({top: 0});
+  }
+  window.addEventListener('hashchange', route); safe('route', route);
+})();
+</script>

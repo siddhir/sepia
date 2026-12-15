@@ -1,0 +1,210 @@
+# RUMC PD-L1 Dataset Configuration for Point Detection
+# Dataset: RUMC PD-L1 (IGNITE toolkit, Zenodo 15674785) -- tumor-cell
+# PD-L1 detection on NSCLC PD-L1 IHC.
+# Image size: 256x256 RGB tiles at ~0.478 um/px (measured, see task.mpp).
+# Model mode: online (OnlineModel) -- feature extraction made on-the-fly.
+#
+# 344 ROIs / 75 patients / 3 classes, 18,218 tiles after adaptive-stride
+# tiling and background filtering. Annotations are POINTS, not masks:
+# RUMC marks each cell with a fixed-size 16x16 box, so there is a location
+# and a class but no traced boundary. The parquet stores the bare points
+# and RumcPdl1Dataset renders the Gaussian heatmap target at load time.
+#
+# The original authors trained a YOLOv5 detector; this benchmark's frozen
+# backbone + light head paradigm substitutes CenterNet-style heatmap
+# regression, peak-detected into points at inference.
+
+# Read the tile at its native 256px for every model, rather than
+# letting each backbone's own `optimal_size` decide -- that would make the
+# physical resolution a property of the encoder. Each model floors this
+# to its own patch grid, so the residual spread is the patch size alone.
+tile_target_size: 256
+
+# ------------------------------------------------------------------------------
+# Dataset and splits.
+# ------------------------------------------------------------------------------
+
+dataset:
+  source: sepia.datasets.rumc_pdl1
+  type: RumcPdl1Dataset
+
+  # MUST equal head.nb_classes below. The dataset renders the target
+  # heatmap and the task builds the head; nothing cross-checks them at
+  # runtime because they are constructed independently.
+  nb_classes: 3
+  # Gaussian peak width in pixels. Kept at hit_radius_px / 3 so the peak's
+  # ~3-sigma support matches the task's matching tolerance:
+  # (10.0 um / 0.478 um/px) / 3 = 6.97.
+  gaussian_sigma_px: 7.0
+  # Fixed width of the -1-padded GT point arrays (default_collate cannot
+  # stack ragged arrays). Measured max is 296 points per tile across the
+  # cohort, so this truncates nothing.
+  max_points: 512
+
+  initial_transform: null
+  model_transform: null  # To be overridden in model client config.
+  final_transform: null
+
+# The split is resolved at preprocessing time and baked into each tile's
+# `usage` column, then aggregated into splits.json by `generate-manifest`
+# -- the same "usage column is the manifest source of truth" convention
+# lynsec/deepliif use. RUMC's own train+validation patients are pooled and
+# re-carved patient-aware (unstratified, mirroring CISH's splitter choice);
+# RUMC's own `test` patients pass through untouched, so the test split
+# stays comparable to the authors' published numbers.
+splits_provider:
+  source: sepia.splits.provider
+  type: JsonSplitProvider
+  key_path: ["splits"]
+
+dataset_benchmark:
+  source: sepia.datasets.benchmark
+  type: SplitBenchmarkDataset
+  dataset: {}
+  splits: {}
+
+# No dataset_features -- inline model, images are fed directly to the backbone.
+
+# ------------------------------------------------------------------------------
+# Model and task.
+# ------------------------------------------------------------------------------
+
+# This whole block is passed to the task as `head_config` (see
+# sepia/benchmark.py). encoder_channels/decoder_channels come from the model
+# client config.
+head:
+  # One heatmap channel per REAL class -- 0 = PD-L1-negative tumour cell,
+  # 1 = PD-L1-positive tumour cell, 2 = non-tumour cell. Deliberately NOT
+  # InstanceSegmentationTask's fixed 4-class background/boundary/core
+  # scheme: there is no background channel here, peaks carry the signal.
+  # All 3 classes are kept -- RUMC trains and scores on all 3, so dropping
+  # the non-tumour class would make results incomparable to their baselines.
+  nb_classes: 3
+
+model:
+  source: sepia.model.online
+  type: OnlineModel
+  task: {}
+  backbone: {}  # Overridden by cli.
+
+task:
+  source: sepia.tasks.point_detection
+  type: PointDetectionTask
+
+  # Matching tolerance in MICRONS, converted to pixels as
+  # hit_radius_um / mpp at match time -- never a bare pixel constant.
+  # 10 um is RUMC's own tumour-cell hit radius (their src/eval_utils.py).
+  hit_radius_um: 10.0
+  # Measured, not assumed: backed out of data_overview.csv's
+  # area_mm2/shape columns over all 344 pdl1_detection ROIs (mean 0.4783,
+  # std 0.0101). The nuclei cohort's value differs -- see
+  # rumc_nuclei_1_reference.yaml.
+  mpp: 0.478
+
+  # Max-pool NMS window: peaks closer than this collapse to the strongest.
+  # Must be odd.
+  nms_kernel_size: 3
+  # RUMC's own CONF_THRES for tumour-cell inference.
+  conf_threshold: 0.5
+
+  # Native tile size, so the initial Pad is a no-op. The target heatmap and
+  # GT points bypass the transform pipeline and stay at 256x256, and the
+  # task interpolates logits back to that size.
+  target_size: [256, 256]
+  class_names: ["tumor_neg", "tumor_pos", "non_tumor"]
+
+  device: "cuda"  # To be overridden in model client config.
+  head_config: {}
+
+# ------------------------------------------------------------------------------
+# Benchmark.
+# ------------------------------------------------------------------------------
+
+benchmark_logger:
+  source: sepia.logging
+  type: BenchmarkLogger
+
+dataloader:
+  source: sepia.runner
+  type: DataloaderConfig
+  batch_size: 8
+
+optimizer:
+  source: sepia.runner
+  type: OptimizerConfig
+  optimizer_class: "AdamW"
+  lr: 0.0003
+  weight_decay: 0.0
+
+# T_max, if not set here, is the effective step budget -- min(runner.nb_steps,
+# runner.max_epochs x steps per epoch) less any warm-up -- so the cosine
+# decays fully whichever limit ends training.
+scheduler:
+  source: sepia.runner
+  type: SchedulerConfig
+  scheduler_class: "CosineAnnealingLR"
+  extra_params:
+    eta_min: 0.0
+
+runner:
+  # 3 seeds, the benchmark-wide floor. Measured on the
+  # committed multi-model results: seed noise is small against the spread
+  # across models (ratio 0.00-0.33) but LARGE against the gap between
+  # adjacent models -- 49-95% of adjacent pairs on cish / ftu / deepliif /
+  # her2 / lynsec / lysto sit inside seed noise, so a ranking is not
+  # readable without an error bar. 3 is the floor that produces one.
+  n_models_per_split: 3
+  source: sepia.runner
+  type: RunnerConfig
+  max_epochs: 10
+  nb_steps: 12500
+  device: "cuda"  # To be overridden in model client config.
+  # Early stopping is deliberately OFF for the point-detection entries. A
+  # patience of 20 with `max_epochs: 10` could never fire -- a stopper
+  # needs more epochs without improvement than the run has epochs -- so it
+  # would only look like a control; null says what the run does: train
+  # the whole budget, whichever of `max_epochs` and `nb_steps` binds
+  # first. Validation still selects: `EarlyStopper` restores the best
+  # `monitor_metric` epoch regardless of `patience`, so what is scored is
+  # the best validation epoch, not the last one.
+  early_stopping_patience: null
+  # Mean F1 over the 3 classes -- the exact metric RUMC's paper reports.
+  monitor_metric: mf1
+  monitor_mode: max
+
+# Enabled: 54 pooled train+val patients is closer to CISH's scale than
+# her2match's, so a search has enough data to mean something.
+# ------------------------------------------------------------------------------
+# Hyperparameter search: 5 learning rates, weight decay NOT searched
+# ------------------------------------------------------------------------------
+# The same search on every trained entry: an entry without one would rank
+# models by how well each backbone happens to work at its configured
+# default lr -- an arbitrary advantage.
+#
+# The lr ladder is half-decade (sqrt(10)) and evidence-based. Across the 19
+# HP selections on record for baseline models:
+#   lr=1e-03 won 12x, lr=1e-04 won 7x;
+#   1e-01, 1e-02 and 1e-05 were all on offer and NEVER won.
+# So the live region is closed on both sides, and the four values spanning it
+# are 3e-03 / 1e-03 / 3e-04 / 1e-04. Two additions to that core:
+#   - 3e-04 is the dense/online family's own default, so those entries'
+#     default is itself one of the values tried;
+#   - 3e-05 brackets the WSI-bag family's 5e-05 default, which a 1e-04 floor
+#     would otherwise have excluded.
+# 3e-03 is deliberately one step ABOVE the modal winner: 1e-03 sits at the top
+# of the live region in two of the three grid shapes on record, so this is
+# what distinguishes a peak from a boundary. Watch the per-trial log -- if an
+# entry pins at 3e-03, the grid needs extending upward for it.
+#
+# weight_decay is fixed to this entry's own `optimizer.weight_decay` rather
+# than searched. It looked near-inert in the record: 1e-03 won 14x and 0.0 won
+# 5x while the intermediate 1e-04 never won, which is the signature of a
+# winner chosen by validation noise. Fixing it per-entry spends the whole
+# budget on lr and changes no entry's regularisation -- a single global value
+# would silently add weight decay to the entries that run 0.0.
+hp_search:
+  source: sepia.runner
+  type: HPSearchConfig
+  lr_values: [0.003, 0.001, 0.0003, 0.0001, 0.00003]
+  weight_decay_values: [0.0]  # this entry's own optimizer.weight_decay -- fixed, not searched
+  nb_search_steps: null  # defaults to nb_steps // 5
