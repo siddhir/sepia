@@ -1,0 +1,37 @@
+SEPIA IHC benchmark, METTLE 1.5
+
+Benchmark and preprocessing by WAIV, https://github.com/wearewaiv/sepia
+Research benchmarking only. The result archive excludes the underlying data.
+
+HER2-IHC-40x — Nabi et al., Data in Brief 62, 111922 (2025).
+https://doi.org/10.1016/j.dib.2025.111922
+https://creativecommons.org/licenses/by-sa/4.0/
+
+LYSTO — Jiao et al., LYSTO: The Lymphocyte Assessment Hackathon and
+Benchmark Dataset, IEEE JBHI 28(3), 1161–1172 (2024).
+https://doi.org/10.1109/JBHI.2023.3327489
+
+EndoNuke — Naumov et al., Data 7(6), 75 (2022).
+https://doi.org/10.3390/data7060075
+
+FTU-HPA — Jain et al., Nature Communications 14, 4656 (2023).
+https://doi.org/10.1038/s41467-023-40291-0
+
+DeepLIIF and BC-DeepLIIF — Ghahremani et al., Nature Machine Intelligence 4,
+401–412 (2022). https://doi.org/10.1038/s42256-022-00471-x
+
+ADEL — Dunenova et al., Data in Brief 62, 112052 (2025).
+https://doi.org/10.1016/j.dib.2025.112052
+
+LYSTO, EndoNuke, FTU-HPA, both DeepLIIF cohorts and ADEL use CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+
+DLBCL-Morphology — Vrabac et al., Scientific Data 8, 135 (2021).
+https://doi.org/10.1038/s41597-021-00915-w
+TCIA collection https://doi.org/10.7937/NVA3-N783
+https://creativecommons.org/licenses/by-nc/4.0/
+
+HER2match — Klöckner et al., DGM4MICCAI 2025, LNCS 16128 (2026).
+https://doi.org/10.1007/978-3-032-05472-2_12
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+

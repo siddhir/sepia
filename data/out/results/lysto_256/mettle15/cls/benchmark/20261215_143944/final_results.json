@@ -1,0 +1,727 @@
+{
+  "val_mae_mean": 1.2269694780156104,
+  "val_mae_std": 0.0007932296525610206,
+  "val_mae_n": 3,
+  "val_mae_ci95": 0.0019704916940054434,
+  "val_mae_ci95_unit": "seeds",
+  "val_mae_ci95_n": 3,
+  "val_mae_ci95_std": 0.0007932296525610206,
+  "val_rmse_mean": 1.9270554065001952,
+  "val_rmse_std": 0.0015255108607276744,
+  "val_rmse_n": 3,
+  "val_rmse_ci95": 0.0037895790588183213,
+  "val_rmse_ci95_unit": "seeds",
+  "val_rmse_ci95_n": 3,
+  "val_rmse_ci95_std": 0.0015255108607276744,
+  "val_r2_mean": 0.8269090814318464,
+  "val_r2_std": 0.0002740302776953505,
+  "val_r2_n": 3,
+  "val_r2_ci95": 0.0006807289469844357,
+  "val_r2_ci95_unit": "seeds",
+  "val_r2_ci95_n": 3,
+  "val_r2_ci95_std": 0.0002740302776953505,
+  "val_spearman_mean": 0.8147604583072084,
+  "val_spearman_std": 0.0008680011021686133,
+  "val_spearman_n": 3,
+  "val_spearman_ci95": 0.0021562342717379034,
+  "val_spearman_ci95_unit": "seeds",
+  "val_spearman_ci95_n": 3,
+  "val_spearman_ci95_std": 0.0008680011021686133,
+  "val_qwk_mean": 0.7695767546297478,
+  "val_qwk_std": 0.001821160527216651,
+  "val_qwk_n": 3,
+  "val_qwk_ci95": 0.004524013544809996,
+  "val_qwk_ci95_unit": "seeds",
+  "val_qwk_ci95_n": 3,
+  "val_qwk_ci95_std": 0.001821160527216651,
+  "val_loss_mean": 3.713544074887997,
+  "val_loss_std": 0.005879172609328513,
+  "val_loss_n": 3,
+  "mae": 1.3375561947514363,
+  "rmse": 2.252401743362007,
+  "r2": 0.868571449718495,
+  "spearman": 0.8189743823519141,
+  "qwk": 0.8300367746551158,
+  "loss": 5.073409666115022,
+  "mae_seed_mean": 1.3375561947514363,
+  "mae_seed_std": 0.012062672809158353,
+  "mae_seed_n": 3,
+  "mae_seed_ci95": 0.02996534042973556,
+  "mae_seed_ci95_unit": "seeds",
+  "mae_seed_ci95_n": 3,
+  "mae_seed_ci95_std": 0.012062672809158353,
+  "rmse_seed_mean": 2.252401743362007,
+  "rmse_seed_std": 0.011997808749837472,
+  "rmse_seed_n": 3,
+  "rmse_seed_ci95": 0.029804209173839347,
+  "rmse_seed_ci95_unit": "seeds",
+  "rmse_seed_ci95_n": 3,
+  "rmse_seed_ci95_std": 0.011997808749837472,
+  "r2_seed_mean": 0.868571449718495,
+  "r2_seed_std": 0.0013981549348079689,
+  "r2_seed_n": 3,
+  "r2_seed_ci95": 0.0034732094004263,
+  "r2_seed_ci95_unit": "seeds",
+  "r2_seed_ci95_n": 3,
+  "r2_seed_ci95_std": 0.0013981549348079689,
+  "spearman_seed_mean": 0.8189743823519141,
+  "spearman_seed_std": 0.0017691784055395604,
+  "spearman_seed_n": 3,
+  "spearman_seed_ci95": 0.004394882796015141,
+  "spearman_seed_ci95_unit": "seeds",
+  "spearman_seed_ci95_n": 3,
+  "spearman_seed_ci95_std": 0.0017691784055395604,
+  "qwk_seed_mean": 0.8300367746551158,
+  "qwk_seed_std": 0.0004788763965004328,
+  "qwk_seed_n": 3,
+  "qwk_seed_ci95": 0.001189594915813829,
+  "qwk_seed_ci95_unit": "seeds",
+  "qwk_seed_ci95_n": 3,
+  "qwk_seed_ci95_std": 0.0004788763965004328,
+  "loss_seed_mean": 5.073409666115022,
+  "loss_seed_std": 0.053971649785939685,
+  "loss_seed_n": 3,
+  "provenance": {
+    "git_commit": "0bf4ef4d6900259c61a598e234c309f04cfb4531",
+    "git_commit_source": "git",
+    "git_dirty": false,
+    "git_tree": "68e16d5cfe09fc4b6d7fa9c4d80ef917cc1adedf",
+    "git_code_tree": "69eeefc344f7c283a73faa512656a3d99d5702b6078a1eac5633e1b7060518bc",
+    "git_unpushed": null,
+    "git_diff": null,
+    "source_dir": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia",
+    "frozen_code_dir": null,
+    "python_env_sha256": "4ad1c374c29150acdac5315117d27055a097a6ba429fc9e78d7ea480d59b75d3",
+    "python_env_sha256_at_submit": null,
+    "allow_env_drift": false,
+    "protocol_version": "2026-10-03",
+    "config_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/master.yaml",
+    "run_kind": "benchmark",
+    "package_versions": {
+      "torch": "2.11.0",
+      "torchvision": "0.26.0",
+      "timm": "1.0.26",
+      "transformers": "4.57.6",
+      "numpy": "2.4.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "scikit-image": "0.26.0",
+      "h5py": "3.16.0",
+      "pillow": "11.3.0",
+      "pyarrow": "23.0.1"
+    },
+    "runtime": {
+      "python": "3.12.14",
+      "cuda": "13.0",
+      "cudnn": 91900,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+    },
+    "timing": {
+      "started_at": "2026-12-15T20:39:44+00:00",
+      "finished_at": "2026-12-15T20:41:20+00:00",
+      "duration_seconds": 96.1
+    },
+    "split_manifest_path": null,
+    "split_manifest_sha256": null,
+    "dataset_metadata_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/out/datasets/lysto_256/metadata.csv",
+    "dataset_metadata_sha256": "3955f8fd8c6db56fe4324e03bf690d798a74161e6eeb8b46668840534603df6f",
+    "config": {
+      "use_fake": false,
+      "benchmark_logger": {
+        "use_wandb": true,
+        "wandb_project": "sepia",
+        "source": "sepia.logging",
+        "type": "BenchmarkLogger",
+        "experiment_name": "benchmark",
+        "output_dir": ""
+      },
+      "config_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/master.yaml",
+      "external_test_selection": null,
+      "run_kind": "benchmark",
+      "configs": [
+        "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/models/mettle15_client.yaml"
+      ],
+      "tile_target_size": 256,
+      "dataset": {
+        "source": "sepia.datasets.lysto",
+        "type": "Lysto256Dataset",
+        "initial_transform": {
+          "source": "sepia.transforms.structural",
+          "type": "StructuralTransform",
+          "target_size": [
+            224,
+            224
+          ]
+        },
+        "model_transform": {
+          "source": "sepia.transforms.base",
+          "type": "Compose",
+          "transforms": [
+            {
+              "source": "sepia.transforms.structural",
+              "type": "ResizeToPatchGrid",
+              "patch_size": 14,
+              "optimal_size": 256
+            },
+            {
+              "source": "sepia.transforms.photometric",
+              "type": "Normalize",
+              "mean": [
+                0.707223,
+                0.578729,
+                0.703617
+              ],
+              "std": [
+                0.211883,
+                0.230117,
+                0.177517
+              ]
+            }
+          ]
+        },
+        "final_transform": {
+          "source": "sepia.transforms.base",
+          "type": "TaskTransform",
+          "transform": {
+            "source": "sepia.transforms.structural",
+            "type": "Permute"
+          }
+        },
+        "data_dir": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/out/datasets/lysto_256",
+        "metadata_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/out/datasets/lysto_256/metadata.csv"
+      },
+      "dataset_features": {
+        "source": "sepia.datasets.features",
+        "type": "FeaturesDataset",
+        "dataset": {},
+        "storage": {}
+      },
+      "splits_provider": {
+        "source": "sepia.splits.provider",
+        "type": "DatasetSplitProvider",
+        "dataset": {}
+      },
+      "dataset_benchmark": {
+        "source": "sepia.datasets.benchmark",
+        "type": "SplitBenchmarkDataset",
+        "dataset": {},
+        "splits": {},
+        "transform": null
+      },
+      "head": {
+        "hidden_dims": [],
+        "nb_classes": 1,
+        "dropout": 0.0,
+        "in_features": 1536,
+        "layer_indices": [
+          9,
+          19,
+          29,
+          39
+        ],
+        "encoder_channels": [
+          96,
+          192,
+          384,
+          768
+        ],
+        "decoder_channels": [
+          192,
+          384,
+          768
+        ]
+      },
+      "model": {
+        "source": "sepia.model.offline",
+        "type": "OfflineModel",
+        "task": {}
+      },
+      "task": {
+        "output_activation": "softplus",
+        "source": "sepia.tasks.tile_regression",
+        "type": "TileRegressionTask",
+        "device": "cuda",
+        "head_config": {}
+      },
+      "dataloader": {
+        "source": "sepia.runner",
+        "type": "DataloaderConfig",
+        "batch_size": 256,
+        "pin_memory": true,
+        "num_workers": 16
+      },
+      "optimizer": {
+        "source": "sepia.runner",
+        "type": "OptimizerConfig",
+        "optimizer_class": "AdamW",
+        "lr": 0.001,
+        "weight_decay": 0.0
+      },
+      "scheduler": {
+        "source": "sepia.runner",
+        "type": "SchedulerConfig",
+        "scheduler_class": "CosineAnnealingLR",
+        "warmup_steps": 500,
+        "eta_min": 0.0
+      },
+      "runner": {
+        "source": "sepia.runner",
+        "type": "RunnerConfig",
+        "max_epochs": 100,
+        "nb_steps": 12500,
+        "device": "cuda",
+        "early_stopping_patience": 20,
+        "monitor_metric": "mae",
+        "monitor_mode": "min",
+        "n_models_per_split": 3,
+        "verbose": true
+      },
+      "hp_search": {
+        "source": "sepia.runner",
+        "type": "HPSearchConfig",
+        "lr_values": [
+          0.003,
+          0.001,
+          0.0003,
+          0.0001,
+          3e-05
+        ],
+        "weight_decay_values": [
+          0.0
+        ],
+        "nb_search_steps": null
+      },
+      "split_transform": {
+        "source": "sepia.splits.transform",
+        "type": "SubsampleSplitUniform",
+        "max_samples": {
+          "train": 1000,
+          "val": 100,
+          "test": 200
+        },
+        "seed": 42
+      },
+      "dataset_entry": {
+        "configs": [
+          "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/datasets/lysto_256_1_reference.yaml",
+          "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/datasets/lysto_256_2_client.yaml"
+        ]
+      },
+      "device": "cuda",
+      "storage": {
+        "source": "sepia.storage.hdf5",
+        "type": "HDF5FeaturesStorage",
+        "path": "",
+        "mode": "a",
+        "compression": "gzip",
+        "compression_opts": 4
+      },
+      "extract": {
+        "device": "cuda",
+        "batch_size": 32,
+        "num_workers": 16,
+        "extract_mode": "cls",
+        "resume_mode": "resume"
+      },
+      "model_entry": {
+        "configs": [
+          "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/models/mettle15_client.yaml"
+        ]
+      },
+      "dataset_key": "lysto_256",
+      "evaluated_external_test_datasets": [],
+      "external_test_dataset": [],
+      "declared_external_test_datasets": []
+    },
+    "split_identity": {
+      "folds": [
+        {
+          "fold": null,
+          "train": {
+            "n": 12517,
+            "sha256": "63b88aa25ba88f3657150fb1f63485ef24d34942c64d69f77c0c69c4b9551318"
+          },
+          "val": {
+            "n": 2503,
+            "sha256": "7ab21583d499d22fc7d5553a2aacbbe9588c34ac785dc5af87761c32d5a2fa12"
+          },
+          "test": {
+            "n": 4980,
+            "sha256": "436dc31e2953450c8a9cd0df32d27cae5ca2b1a758dca9216309addbe1ab2037"
+          }
+        }
+      ],
+      "external": {}
+    },
+    "features_files": {
+      "primary": {
+        "path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/out/features/lysto_256/mettle15/cls/features.h5",
+        "pipeline_fingerprint": "212b0357ef8c23d2fd9ce48ac4eaaebe2b0e1a6224585b2809fe5d4e0ab17cc0",
+        "created_at": "2026-12-15T14:38:31.146595",
+        "format_version": "0.1.0",
+        "extraction_library_versions": {
+          "timm": "1.0.26",
+          "torch": "2.11.0",
+          "torchvision": "0.26.0",
+          "transformers": "4.57.6"
+        },
+        "dataset_identity": {
+          "hub_revision": "1b9c8d86567b8dc03d490177961664b454c76a90"
+        },
+        "extraction_sessions": [
+          {
+            "started_at": "2026-12-15T20:38:33.015303+00:00",
+            "finished_at": "2026-12-15T20:39:44.587745+00:00",
+            "resume_mode": "resume",
+            "git_commit": "0bf4ef4d6900259c61a598e234c309f04cfb4531",
+            "git_commit_source": "git",
+            "device": "cuda",
+            "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition",
+            "pipeline_fingerprint": "212b0357ef8c23d2fd9ce48ac4eaaebe2b0e1a6224585b2809fe5d4e0ab17cc0",
+            "fingerprint_status": "new",
+            "allow_stale_features": false,
+            "samples_before": 0,
+            "samples_written": 20000
+          }
+        ],
+        "fingerprint_matched": true,
+        "allow_stale_features": false
+      }
+    }
+  },
+  "per_model_metrics": [
+    {
+      "scope": "val",
+      "entries": [
+        {
+          "fold": 0,
+          "seed": 0,
+          "index": 0,
+          "metrics": {
+            "mae": 1.2277871376293725,
+            "rmse": 1.9272148653259533,
+            "r2": 0.826880506925913,
+            "spearman": 0.8137650668132046,
+            "qwk": 0.7701181201627038,
+            "loss": 3.7141571104931344
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 1,
+          "index": 1,
+          "metrics": {
+            "mae": 1.2269181224717451,
+            "rmse": 1.9254564295602934,
+            "r2": 0.827196279322755,
+            "spearman": 0.8151565531505996,
+            "qwk": 0.7675462939836251,
+            "loss": 3.707382404561334
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 2,
+          "index": 2,
+          "metrics": {
+            "mae": 1.2262031739457133,
+            "rmse": 1.9284949246143384,
+            "r2": 0.8266504580468714,
+            "spearman": 0.8153597549578211,
+            "qwk": 0.7710658497429149,
+            "loss": 3.719092709609522
+          }
+        }
+      ]
+    },
+    {
+      "scope": "test_seed",
+      "entries": [
+        {
+          "fold": 0,
+          "seed": 0,
+          "index": 0,
+          "metrics": {
+            "mae": 1.3426466360947054,
+            "rmse": 2.2609059179129307,
+            "r2": 0.8675796369655406,
+            "spearman": 0.8191493095364925,
+            "qwk": 0.8303740965217019,
+            "loss": 5.111695673379553
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 1,
+          "index": 1,
+          "metrics": {
+            "mae": 1.323782722635393,
+            "rmse": 2.2386782952443407,
+            "r2": 0.8701705640622366,
+            "spearman": 0.8206495992725653,
+            "qwk": 0.8294886627080313,
+            "loss": 5.011680570663697
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 2,
+          "index": 2,
+          "metrics": {
+            "mae": 1.34623922552421,
+            "rmse": 2.2576210169287494,
+            "r2": 0.8679641481277077,
+            "spearman": 0.8171242382466849,
+            "qwk": 0.8302475647356145,
+            "loss": 5.096852754301814
+          }
+        }
+      ]
+    }
+  ],
+  "task_metadata": {
+    "task": "TileRegressionTask",
+    "hp_search": {
+      "selected": {
+        "lr": 0.003,
+        "weight_decay": 0.0
+      },
+      "lr_values": [
+        0.003,
+        0.001,
+        0.0003,
+        0.0001,
+        3e-05
+      ],
+      "weight_decay_values": [
+        0.0
+      ],
+      "nb_search_steps": 2500,
+      "monitor_metric": "mae",
+      "monitor_mode": "min",
+      "effective_search_steps": 2500,
+      "search_warmup_steps": 255,
+      "search_early_stopping_patience": 11,
+      "trials": [
+        {
+          "lr": 0.003,
+          "weight_decay": 0.0,
+          "val_mae": 1.2340198553550377,
+          "best_epoch": 36,
+          "steps": 2352
+        },
+        {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "val_mae": 1.2891249205635895,
+          "best_epoch": 44,
+          "steps": 2500
+        },
+        {
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "val_mae": 1.4139324555404114,
+          "best_epoch": 51,
+          "steps": 2500
+        },
+        {
+          "lr": 0.0001,
+          "weight_decay": 0.0,
+          "val_mae": 1.5431600732790605,
+          "best_epoch": 50,
+          "steps": 2500
+        },
+        {
+          "lr": 3e-05,
+          "weight_decay": 0.0,
+          "val_mae": 1.9460635626739946,
+          "best_epoch": 51,
+          "steps": 2500
+        }
+      ]
+    },
+    "budget_fold0": {
+      "steps_per_epoch": 49,
+      "max_epochs": 100,
+      "nb_steps": 12500,
+      "effective_steps": 4900,
+      "effective_epochs": 100.0,
+      "early_stopping_patience": 20
+    },
+    "selected_epochs": [
+      {
+        "fold": 0,
+        "seed": 0,
+        "best_epoch": 36,
+        "last_epoch": 56
+      },
+      {
+        "fold": 0,
+        "seed": 1,
+        "best_epoch": 38,
+        "last_epoch": 58
+      },
+      {
+        "fold": 0,
+        "seed": 2,
+        "best_epoch": 38,
+        "last_epoch": 58
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "file": "train__fold0__seed0.parquet",
+      "split": "train",
+      "fold": 0,
+      "seed": 0,
+      "tag": null,
+      "rows": 12517,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "18f88750e0220c266aabfaf374d5fc0ed9c62b2d689fef43393dd8b2f56ea375"
+    },
+    {
+      "file": "val__fold0__seed0.parquet",
+      "split": "val",
+      "fold": 0,
+      "seed": 0,
+      "tag": null,
+      "rows": 2503,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "77fb7531aabd4c72fbcdd1e511610ed9df3c97caa85284fb515ba2780ae0d1ee"
+    },
+    {
+      "file": "train__fold0__seed1.parquet",
+      "split": "train",
+      "fold": 0,
+      "seed": 1,
+      "tag": null,
+      "rows": 12517,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "93de35036285ef32cf9fd00f3b3517a017b06b0b9d1c8c7bf32e97adc06fded5"
+    },
+    {
+      "file": "val__fold0__seed1.parquet",
+      "split": "val",
+      "fold": 0,
+      "seed": 1,
+      "tag": null,
+      "rows": 2503,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "8b2fc4574fce52c66ed83c9c76ceaf58fbfe651736ee545f108396fe34d8120c"
+    },
+    {
+      "file": "train__fold0__seed2.parquet",
+      "split": "train",
+      "fold": 0,
+      "seed": 2,
+      "tag": null,
+      "rows": 12517,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "43c11c20e28f7b96832438dc9345bdcfd1dc06bd46f1ee28b8fa12599c2faf35"
+    },
+    {
+      "file": "val__fold0__seed2.parquet",
+      "split": "val",
+      "fold": 0,
+      "seed": 2,
+      "tag": null,
+      "rows": 2503,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "4acf99ad8aafd44d53e0801e35f4db994a043bec612e2ca9358a84e0320875c0"
+    },
+    {
+      "file": "test__fold0__seed0.parquet",
+      "split": "test",
+      "fold": 0,
+      "seed": 0,
+      "tag": null,
+      "rows": 4980,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "59385d21d452c1fef2b14b840eaa335e86c62527e6bcb9e7bd98905bc93b452a"
+    },
+    {
+      "file": "test__fold0__seed1.parquet",
+      "split": "test",
+      "fold": 0,
+      "seed": 1,
+      "tag": null,
+      "rows": 4980,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "869812fe2f2e834ac5e3faf540467a72a13c906cfefae46f403d0d5997a7d628"
+    },
+    {
+      "file": "test__fold0__seed2.parquet",
+      "split": "test",
+      "fold": 0,
+      "seed": 2,
+      "tag": null,
+      "rows": 4980,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "preds",
+        "targets"
+      ],
+      "sha256": "f1540a417a62950b32b40b046895fe10383d358db4f4395be4ac81297d4787c1"
+    }
+  ]
+}

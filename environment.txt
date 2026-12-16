@@ -1,0 +1,32 @@
+SEPIA IHC benchmark, METTLE 1.5
+Source https://github.com/siddhir/sepia at 0bf4ef4d6900259c61a598e234c309f04cfb4531
+Model slideflow-labs/mettle-1.5 at b42db8a590109c59cfa89d074c40d16e3053e0db
+Model and client config match upstream 4390e9cc.
+No benchmark config edits. Extraction batch size 32. W&B logging disabled.
+Local launcher stages the public task separately, appends to the log, checks
+completed tasks, and tests scanner access before training ADEL once.
+name, driver_version, memory.total [MiB]
+NVIDIA RTX PRO 6000 Blackwell Workstation Edition, 595.99.02, 97887 MiB
+NVIDIA-SMI version  : 595.99.02
+NVML version        : 595.99
+DRIVER version      : 595.99.02
+CUDA Version        : 13.2
+Python 3.12.14 torch 2.11.0+cu130 torch CUDA 13.0
+
+The 2026-12-15 pre-ADEL download of SchuefflerLab/tum-her2-twoscans
+at 033b494bb8da4593dddb933fd60f682035cc33d7 returned HTTP 404.
+ADEL command option --external-test her2match. No scanner cohorts, agreement
+or retrieval metrics. DeepLIIF includes the external BC-DeepLIIF cohort.
+The authenticated Hugging Face client staged public data. SEPIA rehashed
+the eight WAIV datasets, checked the HER2-IHC-40x split counts, and ran
+from local files. No new token or .env file was needed.
+
+Verified WAIV dataset revisions
+wearewaiv/lysto_256 1b9c8d86567b8dc03d490177961664b454c76a90
+wearewaiv/endonuke c32dd9073cf889486c108cfd95dbd5e1b18fb9d6
+wearewaiv/ftu_256_mpp1_nolung 6b37c8f313f5d18fb0a9bf4d0a051da65423144c
+wearewaiv/dlbcl_morph_tma 4c88e07ba055328340d8af56a753871fce9062fd
+wearewaiv/deepliif_256_20X 014fb51418a9bf369e0e7f4e2350573f3d003a05
+wearewaiv/deepliif_bc_256_20X fd0f310bf0980ab68ffcbab1a9766515238d0c1a
+wearewaiv/adel-her2 25231c0245f512fe85ed0d20e54fff03f4da151d
+wearewaiv/her2match f2fd2a8ff43a77f2aa11eeb831bd9d910430c25c

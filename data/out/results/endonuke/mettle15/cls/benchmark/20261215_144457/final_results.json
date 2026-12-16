@@ -1,0 +1,838 @@
+{
+  "val_precision_stroma_mean": 0.8305092378904413,
+  "val_precision_stroma_std": 0.002547224283051074,
+  "val_precision_stroma_n": 3,
+  "val_precision_stroma_ci95": 0.006327655901813371,
+  "val_precision_stroma_ci95_unit": "seeds",
+  "val_precision_stroma_ci95_n": 3,
+  "val_precision_stroma_ci95_std": 0.002547224283051074,
+  "val_precision_epithelium_mean": 0.7469549850619558,
+  "val_precision_epithelium_std": 0.0037833839746238738,
+  "val_precision_epithelium_n": 3,
+  "val_precision_epithelium_ci95": 0.00939844680939502,
+  "val_precision_epithelium_ci95_unit": "seeds",
+  "val_precision_epithelium_ci95_n": 3,
+  "val_precision_epithelium_ci95_std": 0.0037833839746238738,
+  "val_recall_stroma_mean": 0.8728340675472112,
+  "val_recall_stroma_std": 0.0030526370537864436,
+  "val_recall_stroma_n": 3,
+  "val_recall_stroma_ci95": 0.007583170825597325,
+  "val_recall_stroma_ci95_unit": "seeds",
+  "val_recall_stroma_ci95_n": 3,
+  "val_recall_stroma_ci95_std": 0.0030526370537864436,
+  "val_recall_epithelium_mean": 0.8398692810445226,
+  "val_recall_epithelium_std": 0.005868310123645659,
+  "val_recall_epithelium_n": 3,
+  "val_recall_epithelium_ci95": 0.014577690482394422,
+  "val_recall_epithelium_ci95_unit": "seeds",
+  "val_recall_epithelium_ci95_n": 3,
+  "val_recall_epithelium_ci95_std": 0.005868310123645659,
+  "val_f1_stroma_mean": 0.8511446903790049,
+  "val_f1_stroma_std": 0.0025284176169103854,
+  "val_f1_stroma_n": 3,
+  "val_f1_stroma_ci95": 0.006280937553220988,
+  "val_f1_stroma_ci95_unit": "seeds",
+  "val_f1_stroma_ci95_n": 3,
+  "val_f1_stroma_ci95_std": 0.0025284176169103854,
+  "val_f1_epithelium_mean": 0.7906762277987092,
+  "val_f1_epithelium_std": 0.002074509489934914,
+  "val_f1_epithelium_n": 3,
+  "val_f1_epithelium_ci95": 0.00515336725733126,
+  "val_f1_epithelium_ci95_unit": "seeds",
+  "val_f1_epithelium_ci95_n": 3,
+  "val_f1_epithelium_ci95_std": 0.002074509489934914,
+  "val_mf1_mean": 0.8209104590888571,
+  "val_mf1_std": 0.001301387723957275,
+  "val_mf1_n": 3,
+  "val_mf1_ci95": 0.0032328263226911952,
+  "val_mf1_ci95_unit": "seeds",
+  "val_mf1_ci95_n": 3,
+  "val_mf1_ci95_std": 0.001301387723957275,
+  "val_mean_distance_stroma_mean": 1.9412531001922317,
+  "val_mean_distance_stroma_std": 0.0023309072679887047,
+  "val_mean_distance_stroma_n": 3,
+  "val_mean_distance_epithelium_mean": 2.1484906231524863,
+  "val_mean_distance_epithelium_std": 0.009978164056147255,
+  "val_mean_distance_epithelium_n": 3,
+  "val_loss_mean": 0.005814754775715897,
+  "val_loss_std": 6.334077290161355e-06,
+  "val_loss_n": 3,
+  "precision_stroma": 0.8251798962688826,
+  "precision_epithelium": 0.7330840120176004,
+  "recall_stroma": 0.8675655430708825,
+  "recall_epithelium": 0.8138580621087254,
+  "f1_stroma": 0.8458393538235417,
+  "f1_epithelium": 0.771355734186976,
+  "mf1": 0.8085975440052589,
+  "mean_distance_stroma": 1.9896345109496554,
+  "mean_distance_epithelium": 2.0834418092785456,
+  "loss": 0.007825048014212037,
+  "precision_stroma_seed_mean": 0.8251798962688826,
+  "precision_stroma_seed_std": 0.0010762411991152888,
+  "precision_stroma_seed_n": 3,
+  "precision_stroma_seed_ci95": 0.0026735313496616853,
+  "precision_stroma_seed_ci95_unit": "seeds",
+  "precision_stroma_seed_ci95_n": 3,
+  "precision_stroma_seed_ci95_std": 0.0010762411991152888,
+  "precision_epithelium_seed_mean": 0.7330840120176004,
+  "precision_epithelium_seed_std": 0.0021484737847017273,
+  "precision_epithelium_seed_n": 3,
+  "precision_epithelium_seed_ci95": 0.0053371047512845195,
+  "precision_epithelium_seed_ci95_unit": "seeds",
+  "precision_epithelium_seed_ci95_n": 3,
+  "precision_epithelium_seed_ci95_std": 0.0021484737847017273,
+  "recall_stroma_seed_mean": 0.8675655430708825,
+  "recall_stroma_seed_std": 0.004222129272659053,
+  "recall_stroma_seed_n": 3,
+  "recall_stroma_seed_ci95": 0.010488350550097345,
+  "recall_stroma_seed_ci95_unit": "seeds",
+  "recall_stroma_seed_ci95_n": 3,
+  "recall_stroma_seed_ci95_std": 0.004222129272659053,
+  "recall_epithelium_seed_mean": 0.8138580621087254,
+  "recall_epithelium_seed_std": 0.003404856152851207,
+  "recall_epithelium_seed_n": 3,
+  "recall_epithelium_seed_ci95": 0.00845813157238283,
+  "recall_epithelium_seed_ci95_unit": "seeds",
+  "recall_epithelium_seed_ci95_n": 3,
+  "recall_epithelium_seed_ci95_std": 0.003404856152851207,
+  "f1_stroma_seed_mean": 0.8458393538235417,
+  "f1_stroma_seed_std": 0.002332426013315625,
+  "f1_stroma_seed_n": 3,
+  "f1_stroma_seed_ci95": 0.005794067419544822,
+  "f1_stroma_seed_ci95_unit": "seeds",
+  "f1_stroma_seed_ci95_n": 3,
+  "f1_stroma_seed_ci95_std": 0.002332426013315625,
+  "f1_epithelium_seed_mean": 0.771355734186976,
+  "f1_epithelium_seed_std": 0.0003667205853407838,
+  "f1_epithelium_seed_n": 3,
+  "f1_epithelium_seed_ci95": 0.0009109844357201962,
+  "f1_epithelium_seed_ci95_unit": "seeds",
+  "f1_epithelium_seed_ci95_n": 3,
+  "f1_epithelium_seed_ci95_std": 0.0003667205853407838,
+  "mf1_seed_mean": 0.8085975440052589,
+  "mf1_seed_std": 0.0013000602453692054,
+  "mf1_seed_n": 3,
+  "mf1_seed_ci95": 0.0032295286830690308,
+  "mf1_seed_ci95_unit": "seeds",
+  "mf1_seed_ci95_n": 3,
+  "mf1_seed_ci95_std": 0.0013000602453692054,
+  "mean_distance_stroma_seed_mean": 1.9896345109496554,
+  "mean_distance_stroma_seed_std": 0.004233197466021326,
+  "mean_distance_stroma_seed_n": 3,
+  "mean_distance_epithelium_seed_mean": 2.0834418092785456,
+  "mean_distance_epithelium_seed_std": 0.018222000259036992,
+  "mean_distance_epithelium_seed_n": 3,
+  "loss_seed_mean": 0.007825048014212037,
+  "loss_seed_std": 1.2519492646471665e-05,
+  "loss_seed_n": 3,
+  "provenance": {
+    "git_commit": "0bf4ef4d6900259c61a598e234c309f04cfb4531",
+    "git_commit_source": "git",
+    "git_dirty": false,
+    "git_tree": "68e16d5cfe09fc4b6d7fa9c4d80ef917cc1adedf",
+    "git_code_tree": "69eeefc344f7c283a73faa512656a3d99d5702b6078a1eac5633e1b7060518bc",
+    "git_unpushed": null,
+    "git_diff": null,
+    "source_dir": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia",
+    "frozen_code_dir": null,
+    "python_env_sha256": "4ad1c374c29150acdac5315117d27055a097a6ba429fc9e78d7ea480d59b75d3",
+    "python_env_sha256_at_submit": null,
+    "allow_env_drift": false,
+    "protocol_version": "2026-10-03",
+    "config_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/master.yaml",
+    "run_kind": "benchmark",
+    "package_versions": {
+      "torch": "2.11.0",
+      "torchvision": "0.26.0",
+      "timm": "1.0.26",
+      "transformers": "4.57.6",
+      "numpy": "2.4.4",
+      "scikit-learn": "1.8.0",
+      "scipy": "1.17.1",
+      "scikit-image": "0.26.0",
+      "h5py": "3.16.0",
+      "pillow": "11.3.0",
+      "pyarrow": "23.0.1"
+    },
+    "runtime": {
+      "python": "3.12.14",
+      "cuda": "13.0",
+      "cudnn": 91900,
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Workstation Edition"
+    },
+    "timing": {
+      "started_at": "2026-12-15T20:44:57+00:00",
+      "finished_at": "2026-12-15T20:52:39+00:00",
+      "duration_seconds": 462.3
+    },
+    "split_manifest_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/in/endonuke/splits.json",
+    "split_manifest_sha256": "e9170a9cf8ff9ec579b1f092c2b2a981dcc5baf97a97f6e2af465550d48e2890",
+    "dataset_metadata_path": null,
+    "dataset_metadata_sha256": null,
+    "config": {
+      "use_fake": false,
+      "benchmark_logger": {
+        "use_wandb": true,
+        "wandb_project": "sepia",
+        "source": "sepia.logging",
+        "type": "BenchmarkLogger",
+        "experiment_name": "benchmark",
+        "output_dir": ""
+      },
+      "config_path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/master.yaml",
+      "external_test_selection": null,
+      "run_kind": "benchmark",
+      "configs": [
+        "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/models/mettle15_client.yaml"
+      ],
+      "tile_target_size": 200,
+      "dataset": {
+        "source": "sepia.datasets.endonuke",
+        "type": "EndonukeDataset",
+        "nb_classes": 2,
+        "gaussian_sigma_px": 1.87,
+        "max_points": 512,
+        "initial_transform": null,
+        "model_transform": {
+          "source": "sepia.transforms.base",
+          "type": "Compose",
+          "transforms": [
+            {
+              "source": "sepia.transforms.structural",
+              "type": "ResizeToPatchGrid",
+              "patch_size": 14,
+              "optimal_size": 200
+            },
+            {
+              "source": "sepia.transforms.photometric",
+              "type": "Normalize",
+              "mean": [
+                0.707223,
+                0.578729,
+                0.703617
+              ],
+              "std": [
+                0.211883,
+                0.230117,
+                0.177517
+              ]
+            }
+          ]
+        },
+        "final_transform": null,
+        "data_dir": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/out/datasets/endonuke"
+      },
+      "splits_provider": {
+        "source": "sepia.splits.provider",
+        "type": "JsonSplitProvider",
+        "key_path": [
+          "splits"
+        ],
+        "path": "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/data/in/endonuke/splits.json"
+      },
+      "dataset_benchmark": {
+        "source": "sepia.datasets.benchmark",
+        "type": "SplitBenchmarkDataset",
+        "dataset": {},
+        "splits": {}
+      },
+      "head": {
+        "nb_classes": 2,
+        "in_features": 1536,
+        "layer_indices": [
+          9,
+          19,
+          29,
+          39
+        ],
+        "encoder_channels": [
+          96,
+          192,
+          384,
+          768
+        ],
+        "decoder_channels": [
+          192,
+          384,
+          768
+        ]
+      },
+      "model": {
+        "source": "sepia.model.online",
+        "type": "OnlineModel",
+        "task": {},
+        "backbone": {}
+      },
+      "task": {
+        "source": "sepia.tasks.point_detection",
+        "type": "PointDetectionTask",
+        "hit_radius_um": 2.8,
+        "mpp": 0.5,
+        "nms_kernel_size": 3,
+        "conf_threshold": 0.5,
+        "target_size": [
+          200,
+          200
+        ],
+        "class_names": [
+          "stroma",
+          "epithelium"
+        ],
+        "ignore_class_indices": [
+          2
+        ],
+        "device": "cuda",
+        "head_config": {}
+      },
+      "dataloader": {
+        "source": "sepia.runner",
+        "type": "DataloaderConfig",
+        "batch_size": 8,
+        "num_workers": 16,
+        "pin_memory": true
+      },
+      "optimizer": {
+        "source": "sepia.runner",
+        "type": "OptimizerConfig",
+        "optimizer_class": "AdamW",
+        "lr": 0.0003,
+        "weight_decay": 0.0
+      },
+      "scheduler": {
+        "source": "sepia.runner",
+        "type": "SchedulerConfig",
+        "scheduler_class": "CosineAnnealingLR",
+        "extra_params": {
+          "eta_min": 0.0
+        }
+      },
+      "hp_search": {
+        "source": "sepia.runner",
+        "type": "HPSearchConfig",
+        "lr_values": [
+          0.003,
+          0.001,
+          0.0003,
+          0.0001,
+          3e-05
+        ],
+        "weight_decay_values": [
+          0.0
+        ],
+        "nb_search_steps": null
+      },
+      "runner": {
+        "n_models_per_split": 3,
+        "source": "sepia.runner",
+        "type": "RunnerConfig",
+        "max_epochs": 10,
+        "nb_steps": 12500,
+        "device": "cuda",
+        "early_stopping_patience": null,
+        "monitor_metric": "mf1",
+        "monitor_mode": "max",
+        "save_checkpoint": true,
+        "verbose": true
+      },
+      "dataset_entry": {
+        "configs": [
+          "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/datasets/endonuke_1_reference.yaml",
+          "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/datasets/endonuke_2_client.yaml"
+        ]
+      },
+      "device": "cuda",
+      "storage": {
+        "source": "sepia.storage.hdf5",
+        "type": "HDF5FeaturesStorage",
+        "path": "",
+        "mode": "a",
+        "compression": "gzip",
+        "compression_opts": 4
+      },
+      "extract": {
+        "device": "cuda",
+        "batch_size": 32,
+        "num_workers": 16,
+        "extract_mode": "cls",
+        "resume_mode": "resume"
+      },
+      "model_entry": {
+        "configs": [
+          "/home/kyler/research/runs/sepia-mettle15-20261215/sepia/leaderboard/configs/models/mettle15_client.yaml"
+        ]
+      },
+      "dataset_key": "endonuke",
+      "evaluated_external_test_datasets": [],
+      "external_test_dataset": [],
+      "declared_external_test_datasets": []
+    },
+    "split_identity": {
+      "folds": [
+        {
+          "fold": null,
+          "train": {
+            "n": 1163,
+            "sha256": "2778df32a4102cc2b0e597a34e249f7d6ef27868d824b0e47e32f823972b7215"
+          },
+          "val": {
+            "n": 264,
+            "sha256": "765b91516e0f1f2400fad0cea63c14d40c004c63afc59865c1e04aeb12422e73"
+          },
+          "test": {
+            "n": 353,
+            "sha256": "32853aa7ae777e30aad9a5bf59ebf4c75615194a93d381ddeda7915d6705f661"
+          }
+        }
+      ],
+      "external": {}
+    },
+    "features_files": null
+  },
+  "per_model_metrics": [
+    {
+      "scope": "val",
+      "entries": [
+        {
+          "fold": 0,
+          "seed": 0,
+          "index": 0,
+          "metrics": {
+            "precision_stroma": 0.8276035271789107,
+            "precision_epithelium": 0.7501306165089471,
+            "recall_stroma": 0.8710132158585192,
+            "recall_epithelium": 0.8403570383364934,
+            "f1_stroma": 0.848753679574797,
+            "f1_epithelium": 0.7926846050909112,
+            "mf1": 0.8207191423328541,
+            "mean_distance_stroma": 1.9401064903660377,
+            "mean_distance_epithelium": 2.137296476163518,
+            "loss": 0.005821793368368438
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 1,
+          "index": 1,
+          "metrics": {
+            "precision_stroma": 0.83235704323524,
+            "precision_epithelium": 0.7427689934429326,
+            "recall_stroma": 0.876358296622099,
+            "recall_epithelium": 0.8454784899021869,
+            "f1_stroma": 0.8537911251888071,
+            "f1_epithelium": 0.7908027049356561,
+            "mf1": 0.8222969150622316,
+            "mean_distance_stroma": 1.9397175919031173,
+            "mean_distance_epithelium": 2.1564503356002214,
+            "loss": 0.005809513795556444
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 2,
+          "index": 2,
+          "metrics": {
+            "precision_stroma": 0.8315671432571732,
+            "precision_epithelium": 0.7479653452339879,
+            "recall_stroma": 0.8711306901610154,
+            "recall_epithelium": 0.8337723148948877,
+            "f1_stroma": 0.8508892663734104,
+            "f1_epithelium": 0.7885413733695602,
+            "mf1": 0.8197153198714853,
+            "mean_distance_stroma": 1.9439352183075393,
+            "mean_distance_epithelium": 2.1517250576937195,
+            "loss": 0.005812957163222812
+          }
+        }
+      ]
+    },
+    {
+      "scope": "test_seed",
+      "entries": [
+        {
+          "fold": 0,
+          "seed": 0,
+          "index": 0,
+          "metrics": {
+            "precision_stroma": 0.8239432311736636,
+            "precision_epithelium": 0.7321548257366519,
+            "recall_stroma": 0.8647833065807817,
+            "recall_epithelium": 0.8149771519156812,
+            "f1_stroma": 0.8438694267425259,
+            "f1_epithelium": 0.7713491278085638,
+            "mf1": 0.8076092772755448,
+            "mean_distance_stroma": 1.9847695340660345,
+            "mean_distance_epithelium": 2.062604443334897,
+            "loss": 0.007831525895216901
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 1,
+          "index": 1,
+          "metrics": {
+            "precision_stroma": 0.8256919758147767,
+            "precision_epithelium": 0.7315565210120046,
+            "recall_stroma": 0.8724237560189816,
+            "recall_epithelium": 0.8165625291422022,
+            "f1_stroma": 0.8484148366437824,
+            "f1_epithelium": 0.7717257133292196,
+            "mf1": 0.810070274986501,
+            "mean_distance_stroma": 1.9916559510637646,
+            "mean_distance_epithelium": 2.091331771459496,
+            "loss": 0.0078106168670732815
+          }
+        },
+        {
+          "fold": 0,
+          "seed": 2,
+          "index": 2,
+          "metrics": {
+            "precision_stroma": 0.8259044818182073,
+            "precision_epithelium": 0.7355406893041446,
+            "recall_stroma": 0.8654895666128842,
+            "recall_epithelium": 0.8100345052682923,
+            "f1_stroma": 0.8452337980843166,
+            "f1_epithelium": 0.7709923614231448,
+            "mf1": 0.8081130797537307,
+            "mean_distance_stroma": 1.9924780477191668,
+            "mean_distance_epithelium": 2.096389213041244,
+            "loss": 0.00783300128034593
+          }
+        }
+      ]
+    }
+  ],
+  "task_metadata": {
+    "task": "PointDetectionTask",
+    "class_names": [
+      "stroma",
+      "epithelium"
+    ],
+    "nb_classes": 2,
+    "hp_search": {
+      "selected": {
+        "lr": 0.001,
+        "weight_decay": 0.0
+      },
+      "lr_values": [
+        0.003,
+        0.001,
+        0.0003,
+        0.0001,
+        3e-05
+      ],
+      "weight_decay_values": [
+        0.0
+      ],
+      "nb_search_steps": 2500,
+      "monitor_metric": "mf1",
+      "monitor_mode": "max",
+      "effective_search_steps": 1460,
+      "search_warmup_steps": 0,
+      "search_early_stopping_patience": null,
+      "trials": [
+        {
+          "lr": 0.003,
+          "weight_decay": 0.0,
+          "val_mf1": 0.813666463910788,
+          "best_epoch": 8,
+          "steps": 1460
+        },
+        {
+          "lr": 0.001,
+          "weight_decay": 0.0,
+          "val_mf1": 0.8202617034246115,
+          "best_epoch": 8,
+          "steps": 1460
+        },
+        {
+          "lr": 0.0003,
+          "weight_decay": 0.0,
+          "val_mf1": 0.8069186995283082,
+          "best_epoch": 8,
+          "steps": 1460
+        },
+        {
+          "lr": 0.0001,
+          "weight_decay": 0.0,
+          "val_mf1": 0.7885110511540356,
+          "best_epoch": 9,
+          "steps": 1460
+        },
+        {
+          "lr": 3e-05,
+          "weight_decay": 0.0,
+          "val_mf1": 0.6783092615947546,
+          "best_epoch": 7,
+          "steps": 1460
+        }
+      ]
+    },
+    "budget_fold0": {
+      "steps_per_epoch": 146,
+      "max_epochs": 10,
+      "nb_steps": 12500,
+      "effective_steps": 1460,
+      "effective_epochs": 10.0,
+      "early_stopping_patience": null
+    },
+    "selected_epochs": [
+      {
+        "fold": 0,
+        "seed": 0,
+        "best_epoch": 8,
+        "last_epoch": 9
+      },
+      {
+        "fold": 0,
+        "seed": 1,
+        "best_epoch": 9,
+        "last_epoch": 9
+      },
+      {
+        "fold": 0,
+        "seed": 2,
+        "best_epoch": 8,
+        "last_epoch": 9
+      }
+    ],
+    "calibration": [
+      {
+        "split": "test",
+        "fold": 0,
+        "seed": 0,
+        "thresholds": {
+          "stroma": 0.3,
+          "epithelium": 0.25
+        }
+      },
+      {
+        "split": "test",
+        "fold": 0,
+        "seed": 1,
+        "thresholds": {
+          "stroma": 0.3,
+          "epithelium": 0.25
+        }
+      },
+      {
+        "split": "test",
+        "fold": 0,
+        "seed": 2,
+        "thresholds": {
+          "stroma": 0.3,
+          "epithelium": 0.25
+        }
+      }
+    ]
+  },
+  "predictions": [
+    {
+      "file": "train__fold0__seed0.parquet",
+      "split": "train",
+      "fold": 0,
+      "seed": 0,
+      "tag": null,
+      "rows": 1163,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "42ffd63698d8e5f9fd1b65a49b84784697e14e457fceb386fd766e76fc75c4c2"
+    },
+    {
+      "file": "val__fold0__seed0.parquet",
+      "split": "val",
+      "fold": 0,
+      "seed": 0,
+      "tag": null,
+      "rows": 264,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "d8b6aa7ef2c0ad25adbc3870917bcd7e16530aa2292eb6bd94daa042519c99ab"
+    },
+    {
+      "file": "train__fold0__seed1.parquet",
+      "split": "train",
+      "fold": 0,
+      "seed": 1,
+      "tag": null,
+      "rows": 1163,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "e0abbd4b7c0a8bbe9e0bdbbe22033d107bf301462b689699b74d485d9442b5c0"
+    },
+    {
+      "file": "val__fold0__seed1.parquet",
+      "split": "val",
+      "fold": 0,
+      "seed": 1,
+      "tag": null,
+      "rows": 264,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "a076be55300462172ad1361e6cd652ccb6bae1befedf71d7b9070bc6e85ab28b"
+    },
+    {
+      "file": "train__fold0__seed2.parquet",
+      "split": "train",
+      "fold": 0,
+      "seed": 2,
+      "tag": null,
+      "rows": 1163,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "1c242f0fcc0029ad13292096127ec17b7ecf3e949ff3e973ca0c349d55a4f2db"
+    },
+    {
+      "file": "val__fold0__seed2.parquet",
+      "split": "val",
+      "fold": 0,
+      "seed": 2,
+      "tag": null,
+      "rows": 264,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "a98dfa6ab1c033d0a479adaf29c8a8e08fe69d6ebc562ad2ee3b906a811089d8"
+    },
+    {
+      "file": "test__fold0__seed0.parquet",
+      "split": "test",
+      "fold": 0,
+      "seed": 0,
+      "tag": null,
+      "rows": 353,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "ff807f41b74033dbc0224bc305c34eda39df8a84f32b5b92bf704eb3e00f0c4a"
+    },
+    {
+      "file": "test__fold0__seed1.parquet",
+      "split": "test",
+      "fold": 0,
+      "seed": 1,
+      "tag": null,
+      "rows": 353,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "5b1585c9f69017369569fb0e8d5d7ca7862670798bc55534a215cfd5c9f98544"
+    },
+    {
+      "file": "test__fold0__seed2.parquet",
+      "split": "test",
+      "fold": 0,
+      "seed": 2,
+      "tag": null,
+      "rows": 353,
+      "columns": [
+        "sample_id",
+        "split",
+        "fold",
+        "seed",
+        "fn_0",
+        "fn_1",
+        "fp_0",
+        "fp_1",
+        "sum_distance_0",
+        "sum_distance_1",
+        "tp_0",
+        "tp_1"
+      ],
+      "sha256": "49e2a4a696d27141779ac91ca5d09cb19ad276f5677fb8ca7f7d1e6ad827bcfc"
+    }
+  ]
+}
